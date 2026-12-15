@@ -23,6 +23,20 @@ markdown: kramdown
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
+
+sass:
+  style: compressed
+
+# Top-level pages live in _pages/ to keep the repository root tidy.
+include:
+  - _pages
+
+defaults:
+  - scope: { path: "_pages" }
+    values: { layout: page }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
 
 exclude:
   - README.md
@@ -30,4 +44,7 @@ exclude:
   - Gemfile.lock
   - vendor
   - .bundle
-  - docs
+  - .editorconfig
+  - .gitattributes
+  - .github
+  - .jekyll-cache

@@ -1,7 +1,9 @@
 ---
 layout: default
 title: Travel map
+permalink: /travel/
 full_width: true
+preconnect: [https://a.basemaps.cartocdn.com, https://commons.wikimedia.org, https://thumb.wikimedia.org]
 body_class: travel
 extra_css: [/assets/vendor/leaflet/leaflet.css]
 extra_js: [/assets/vendor/leaflet/leaflet.js, /assets/js/travel-map.js]
@@ -13,7 +15,6 @@ extra_js: [/assets/vendor/leaflet/leaflet.js, /assets/js/travel-map.js]
     <p class="legend"><span class="dot home"></span><span class="en">Lived</span><span class="zh">住过</span> <span class="dot trip"></span><span class="en">Visited</span><span class="zh">旅行</span></p>
     <ol class="place-list" id="place-list"></ol>
   </aside>
-  <div id="map" role="region" aria-label="World map"></div>
+  <div id="map" role="region" aria-label="World map" data-baseurl="{{ site.baseurl }}"></div>
 </div>
 <script id="places-data" type="application/json">{{ site.data.places | jsonify }}</script>
-<script>window.SITE_BASEURL = {{ site.baseurl | jsonify }};</script>

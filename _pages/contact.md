@@ -8,7 +8,7 @@ permalink: /contact/
 <p><span class="en">The best way to reach me is by email. I'm happy to talk about weak lensing, PhD opportunities, or travel tips.</span><span class="zh">最好通过邮件联系我。欢迎聊弱引力透镜、博士机会或者旅行。</span></p>
 
 <ul class="contact-list">
-  <li><span class="label">Email</span>{% if a.email != "" %}<a href="mailto:{{ a.email }}">{{ a.email }}</a>{% else %}<span class="placeholder">coming soon</span>{% endif %}</li>
+  <li><span class="label">Email</span>{% if a.email != "" %}{% assign e = a.email | split: "@" %}<a class="js-email" href="#" data-u="{{ e[0] }}" data-d="{{ e[1] }}">{{ e[0] }} [at] {{ e[1] }}</a>{% else %}<span class="placeholder">coming soon</span>{% endif %}</li>
   <li><span class="label">GitHub</span><a href="https://github.com/{{ a.github }}">github.com/{{ a.github }}</a></li>
   <li><span class="label">ORCID</span>{% if a.orcid != "" %}<a href="https://orcid.org/{{ a.orcid }}">{{ a.orcid }}</a>{% else %}<span class="placeholder">coming soon</span>{% endif %}</li>
   <li><span class="label">NASA ADS</span>{% if a.ads != "" %}<a href="{{ a.ads }}">publication list</a>{% else %}<span class="placeholder">coming soon</span>{% endif %}</li>

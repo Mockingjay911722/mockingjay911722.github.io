@@ -5,18 +5,22 @@ Siquan Chen 陈思全 的个人主页：学术（Research / CV / Publications / 
 
 ## 目录结构
 
-| 路径 | 作用 |
-| --- | --- |
-| `index.html` | 首页（简介、研究兴趣、最新游记） |
-| `research.md` / `cv.md` / `publications.md` / `contact.md` | 学术页面 |
-| `_config.yml` | 网站设置：邮箱、ORCID、ADS 链接、CV PDF 路径 |
-| `_data/places.yml` | **旅行地图的全部数据**（一条 = 一个标记） |
-| `_posts/` | **游记文章**（Markdown） |
-| `assets/img/travel/` | 旅行照片 |
-| `assets/video/` | 自己的短视频（需要时新建） |
-| `files/` | CV PDF 等下载文件 |
-| `travel/index.html` / `assets/js/travel-map.js` | 地图页（Leaflet，已放在 `assets/vendor/leaflet/`，不依赖外部 CDN） |
-| `assets/css/main.css` | 全部样式（含深色模式） |
+```
+.
+├── index.html              首页
+├── _pages/                 其他页面：research / cv / publications / contact / travel / blog / 404
+├── _posts/                 游记文章（Markdown）
+├── _data/places.yml        旅行地图的全部数据（一条 = 一个标记）
+├── _config.yml             网站设置：邮箱、ORCID、ADS、CV PDF 路径
+├── _layouts/ _includes/    页面模板（一般不用动）
+├── assets/
+│   ├── css/main.scss       全部样式（含深色模式），构建时自动压缩
+│   ├── js/                 主题/语言切换、地图逻辑
+│   ├── img/travel/         旅行照片
+│   └── vendor/leaflet/     地图库（放在本地，不依赖外部 CDN）
+├── files/                  CV PDF 等下载文件
+└── .github/                自动检查（每次推送/PR 构建并查死链）
+```
 
 ## 常见操作
 
@@ -69,17 +73,28 @@ cover_credit: 摄影：Siquan
 - **论文 / 报告**：`publications.md` 里有注释掉的模板，复制一行改即可。
 - **研究页**：`research.md`，中英文各一段（`<div class="en">` / `<div class="zh">`）。
 
-### 4. 中英文切换的写法
+### 4. 自动检查
+每次推送或开 PR，GitHub Actions 会自动：构建网站、检查 `places.yml` 里写的本地照片/视频是否存在、检查站内链接和图片。PR 页面出现红色 ❌ 就点进去看是哪一行出错（常见是照片文件名拼错或大小写不一致）。
+
+### 5. 中英文切换的写法
 右上角“中 / EN”按钮切换。页面里任何地方都可以写：
 ```html
 <span class="en">English text</span><span class="zh">中文</span>
 ```
 没有写双语的内容（如 CV）两种语言下都会显示。
 
+## 速度与安全（已经做了什么，以后注意什么）
+- **照片**：上传前压缩到长边 1600 px 以内、单张 < 500 KB，这是对速度影响最大的一项。自己的照片放在仓库里比外链加载更快。
+- **视频**：大于 25 MB 的视频放 YouTube（会以隐私增强模式嵌入），不要放进仓库。
+- **内容安全策略（CSP）**：`_includes/head.html` 里限制了网页只能运行本站的脚本，图片/视频只能来自本站、Wikimedia、地图服务和 YouTube。如果以后要嵌入别的网站的内容（如 Bilibili），要把它的域名加进去，否则会显示不出来。
+- **邮箱防爬虫**：联系页的邮箱以 “name [at] domain” 写在网页源码里，浏览器打开后才变成可点击的链接。
+- **账号安全**（需要你自己在 GitHub 设置）：开启两步验证（Settings → Password and authentication）；网站仓库 Settings → Pages 里勾选 “Enforce HTTPS”。
+
 ## 本地预览（可选）
 ```bash
 bundle install
 bundle exec jekyll serve      # 打开 http://localhost:4000
+bundle exec htmlproofer _site --disable-external   # 检查链接（可选）
 ```
 不想装 Ruby 的话，直接改完推到 GitHub 也行。
 

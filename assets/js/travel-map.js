@@ -1,6 +1,6 @@
 (function () {
   var places = JSON.parse(document.getElementById('places-data').textContent || '[]');
-  var base = window.SITE_BASEURL || '';
+  var base = document.getElementById('map').getAttribute('data-baseurl') || '';
   var url = function (u) { return /^https?:\/\//.test(u) ? u : base + u; };
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -29,7 +29,7 @@
       if (yt) return '<div class="pop-media video"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '" allowfullscreen loading="lazy" title="' + esc(p.name) + '"></iframe></div>';
       return '<div class="pop-media"><video src="' + esc(url(p.video)) + '" controls playsinline preload="metadata"' + (p.photo ? ' poster="' + esc(url(p.photo)) + '"' : '') + '></video></div>';
     }
-    if (p.photo) return '<div class="pop-media"><img src="' + esc(url(p.photo)) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.parentNode.classList.add(\'broken\')"></div>';
+    if (p.photo) return '<div class="pop-media"><img src="' + esc(url(p.photo)) + '" alt="' + esc(p.name) + '" loading="lazy"></div>';
     return '';
   }
   function popupHtml(p) {
@@ -51,6 +51,12 @@
   }
 
   var list = document.getElementById('place-list');
+  // Hide the media box if a photo fails to load (inline onerror is blocked by the CSP).
+  map.on('popupopen', function (e) {
+    var img = e.popup.getElement().querySelector('.pop-media img');
+    if (img) img.addEventListener('error', function () { img.parentNode.classList.add('broken'); });
+  });
+
   var markers = places.map(function (p, i) {
     var m = L.marker([p.lat, p.lng], { icon: icon(p), title: p.name }).addTo(map);
     m.bindPopup(function () { return popupHtml(p); }, { maxWidth: 320, minWidth: 260, className: 'place-popup' });

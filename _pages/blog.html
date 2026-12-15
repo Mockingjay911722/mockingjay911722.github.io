@@ -1,13 +1,14 @@
 ---
 layout: default
 title: Journal
+permalink: /blog/
 ---
 <h1 class="page-title"><span class="en">Travel journal</span><span class="zh">游记</span></h1>
 <p class="muted"><span class="en">Stories from the road. See where they happened on the <a href="{{ '/travel/' | relative_url }}">map</a>.</span><span class="zh">路上的故事。在<a href="{{ '/travel/' | relative_url }}">地图</a>上看它们发生在哪里。</span></p>
 <div class="post-list">
   {% for post in site.posts %}
   <a class="post-row" href="{{ post.url | relative_url }}">
-    {% if post.cover %}<img src="{{ post.cover | relative_url }}" alt="" loading="lazy">{% else %}<div class="ph"></div>{% endif %}
+    {% if post.cover %}<img src="{{ post.cover | replace: 'width=1280', 'width=640' | relative_url }}" alt="" loading="lazy" decoding="async">{% else %}<div class="ph"></div>{% endif %}
     <div>
       <p class="meta">{{ post.date | date: '%Y-%m-%d' }}{% if post.location %} · 📍 {{ post.location }}{% endif %}{% if post.lang == 'zh' %} · 中文{% endif %}</p>
       <h2>{{ post.title }}</h2>
