@@ -3,7 +3,7 @@ layout: post
 title: "Guide: navigating Japan's trains"
 location: Tokyo, Japan
 lang: en
-cover: https://commons.wikimedia.org/wiki/Special:FilePath/Colorful_neon_street_signs_in_Kabukichō,_Shinjuku,_Tokyo.jpg?width=1400
+cover: https://commons.wikimedia.org/wiki/Special:FilePath/Colorful_neon_street_signs_in_Kabukichō,_Shinjuku,_Tokyo.jpg?width=1280
 cover_credit: "Kabukichō, Shinjuku — Basile Morin, CC BY-SA 4.0, via Wikimedia Commons"
 ---
 

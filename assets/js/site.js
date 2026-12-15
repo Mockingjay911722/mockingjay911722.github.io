@@ -14,4 +14,11 @@
   nt && nt.addEventListener('click', function () {
     var open = nav.classList.toggle('open'); nt.setAttribute('aria-expanded', open);
   });
+
+  // Spam protection: the email is written as "name [at] domain" in the HTML and turned
+  // into a real mailto: link here, so simple address-harvesting bots don't see it.
+  Array.prototype.forEach.call(document.querySelectorAll('.js-email'), function (a) {
+    var addr = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
+    a.href = 'mailto:' + addr; a.textContent = addr;
+  });
 })();

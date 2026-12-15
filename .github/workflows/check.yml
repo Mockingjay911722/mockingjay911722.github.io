@@ -1,0 +1,39 @@
+# Builds the site and checks every internal link and image on each push / pull request.
+# A red ❌ on a PR means something is broken (e.g. a typo in a photo path in _data/places.yml).
+name: Build & check site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  LANG: C.UTF-8
+  LC_ALL: C.UTF-8
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Check photo/video paths in _data/places.yml exist
+        run: |
+          ruby -ryaml -e '
+            bad = YAML.load_file("_data/places.yml").flat_map { |p|
+              %w[photo video post].map { |k| v = p[k].to_s
+                next if v.empty? || v.start_with?("http") || k == "post"
+                "#{p["name"]}: #{k} #{v}" unless File.exist?(v.sub(%r{^/}, ""))
+              } }.compact
+            abort("Missing files:\n" + bad.join("\n")) unless bad.empty?
+            puts "All local media in places.yml found."'
+      - name: Build with Jekyll
+        run: bundle exec jekyll build
+      - name: Check links and images (internal only)
+        run: bundle exec htmlproofer _site --disable-external --ignore-missing-alt --ignore-empty-alt --no-enforce-https --ignore-urls "/^#/"

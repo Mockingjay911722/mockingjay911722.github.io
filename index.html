@@ -2,6 +2,7 @@
 layout: default
 title: Home
 body_class: home
+preconnect: [https://commons.wikimedia.org, https://thumb.wikimedia.org]
 ---
 <section class="hero">
   <div class="hero-text">
@@ -48,7 +49,7 @@ body_class: home
   <div class="grid three">
     {% for post in site.posts limit:3 %}
     <a class="post-card" href="{{ post.url | relative_url }}">
-      {% if post.cover %}<img src="{{ post.cover | relative_url }}" alt="" loading="lazy">{% endif %}
+      {% if post.cover %}<img src="{{ post.cover | replace: 'width=1280', 'width=640' | relative_url }}" alt="" loading="lazy" decoding="async">{% endif %}
       <div class="pc-body">
         <p class="meta">{{ post.date | date: '%Y-%m-%d' }}{% if post.location %} · {{ post.location }}{% endif %}</p>
         <h3>{{ post.title }}</h3>

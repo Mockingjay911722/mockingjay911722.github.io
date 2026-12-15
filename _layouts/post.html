@@ -8,7 +8,7 @@ layout: default
   </header>
   {% if page.cover %}
   <figure class="cover">
-    <img src="{{ page.cover | relative_url }}" alt="{{ page.title }}">
+    <img src="{{ page.cover | relative_url }}" alt="{{ page.title }}" fetchpriority="high" decoding="async">
     {% if page.cover_credit %}<figcaption>{{ page.cover_credit }}</figcaption>{% endif %}
   </figure>
   {% endif %}

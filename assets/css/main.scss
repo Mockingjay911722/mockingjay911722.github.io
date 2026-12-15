@@ -1,3 +1,6 @@
+---
+# Compiled to a minified main.css by Jekyll (see sass: in _config.yml)
+---
 /* ───────── Theme tokens ───────── */
 :root {
   --bg: #fbfbfa; --surface: #ffffff; --text: #1d2125; --muted: #5f6b76; --line: #e5e7eb;
@@ -154,3 +157,9 @@ main.full { padding: 0; }
 .pop-body .credit { font-size: .72rem; color: var(--muted); }
 [data-theme="dark"] .leaflet-control-zoom a, [data-theme="dark"] .leaflet-control-attribution { background: #171b21; color: #9aa4ae; }
 [data-theme="dark"] .leaflet-control-attribution a { color: #91a7ff; }
+
+/* ───────── Accessibility ───────── */
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 2000; background: var(--surface); color: var(--text); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); }
+.skip-link:focus { left: 8px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

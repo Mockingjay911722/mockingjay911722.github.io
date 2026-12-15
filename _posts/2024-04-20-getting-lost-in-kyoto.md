@@ -3,7 +3,7 @@ layout: post
 title: Getting lost in Kyoto
 location: Kyoto, Japan
 lang: en
-cover: https://commons.wikimedia.org/wiki/Special:FilePath/Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg?width=1400
+cover: https://commons.wikimedia.org/wiki/Special:FilePath/Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg?width=1280
 cover_credit: "Fushimi Inari Taisha — Basile Morin, CC BY-SA 4.0, via Wikimedia Commons"
 ---
 

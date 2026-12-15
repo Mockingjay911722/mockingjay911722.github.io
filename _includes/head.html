@@ -1,15 +1,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-  // Set theme + language before paint to avoid a flash.
-  (function () {
-    var d = document.documentElement, s = localStorage;
-    var t = s.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    d.setAttribute('data-theme', t);
-    var l = s.getItem('lang') || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-    d.setAttribute('data-lang', l);
-  })();
-</script>
+{%- comment -%}
+  Security: GitHub Pages can't send HTTP headers, so the Content-Security-Policy is a meta tag.
+  Only scripts from this site may run. If you embed something new (e.g. another video host),
+  add its domain to the matching directive below.
+{%- endcomment %}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://*.basemaps.cartocdn.com https://i.ytimg.com; media-src 'self' https://commons.wikimedia.org https://upload.wikimedia.org; frame-src https://www.youtube-nocookie.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<script src="{{ '/assets/js/theme-init.js' | relative_url }}"></script>
 {% seo %}
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+{%- for host in page.preconnect %}
+<link rel="preconnect" href="{{ host }}" crossorigin>
+{%- endfor %}
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 {% feed_meta %}

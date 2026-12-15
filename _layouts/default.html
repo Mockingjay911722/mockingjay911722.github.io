@@ -5,12 +5,13 @@
   {% for css in page.extra_css %}<link rel="stylesheet" href="{{ css | relative_url }}">{% endfor %}
 </head>
 <body class="{{ page.body_class }}">
+  <a class="skip-link" href="#content">Skip to content</a>
   {% include nav.html %}
-  <main class="{% if page.full_width %}full{% else %}wrap{% endif %}">
+  <main id="content" class="{% if page.full_width %}full{% else %}wrap{% endif %}">
     {{ content }}
   </main>
   {% unless page.full_width %}{% include footer.html %}{% endunless %}
-  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
-  {% for js in page.extra_js %}<script src="{{ js | relative_url }}"></script>{% endfor %}
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  {% for js in page.extra_js %}<script src="{{ js | relative_url }}" defer></script>{% endfor %}
 </body>
 </html>
