@@ -1,78 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Travelogue</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <!-- NAVIGATION MENU (Your Bookmarks) -->
-    <header>
-        <h1>My Travelogue</h1>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#countries">Destinations</a>
-            <a href="#stories">Stories</a>
-            <a href="#guidelines">Guides & Tips</a>
-        </nav>
-    </header>
-
-    <!-- SECTION 1: HOME -->
-    <section id="home">
-        <h2>Welcome to My Journey</h2>
-        <p>Hi! I'm SiquanChen陈思全, and this is my personal corner of the internet where I document my adventures around the globe. Grab a cup of coffee and explore the world with me!</p>
-    </section>
-
-    <!-- SECTION 2: COUNTRIES & PLACES -->
-    <section id="countries">
-        <h2>Countries Explored</h2>
-        
-    <div class="destination-card">
-        <h3><a href="japan.html" class="country-link">Japan</a></h3>
-        <p class="date">Travel Dates: April 10 - April 24, 2024</p>
-        <ul>
-            <li><strong>Tokyo:</strong> Explored the neon streets of Shinjuku and ate amazing ramen.</li>
-            <li><strong>Kyoto:</strong> Visited ancient temples and walked through the bamboo forest.</li>
-        </ul>
+---
+layout: default
+title: Home
+body_class: home
+---
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Leiden Observatory · MSc Astronomy</p>
+    <h1>Siquan Chen <span class="muted">陈思全</span></h1>
+    <p class="lead en">I'm a master's student in astronomy at Leiden Observatory. My research uses <strong>scattering transforms</strong> to extract non-Gaussian information from <strong>weak gravitational lensing</strong> maps built from the <strong>FLAMINGO</strong> cosmological simulations. I'm applying for PhD positions starting in 2028.</p>
+    <p class="lead zh">我是莱顿天文台（Leiden Observatory）的天文学硕士生。我的研究是在 <strong>FLAMINGO</strong> 宇宙学模拟生成的<strong>弱引力透镜</strong>图上，用<strong>散射变换（scattering transform）</strong>提取非高斯信息。我正在申请 2028 年入学的博士项目。</p>
+    <div class="cta">
+      <a class="btn" href="{{ '/research/' | relative_url }}"><span class="en">Research</span><span class="zh">研究</span></a>
+      <a class="btn ghost" href="{{ '/cv/' | relative_url }}">CV</a>
+      <a class="btn ghost" href="{{ '/travel/' | relative_url }}"><span class="en">Travel map</span><span class="zh">旅行地图</span></a>
     </div>
-        
-        <!-- You can copy/paste the block above here to add a new country later! -->
+  </div>
+</section>
 
-    </section>
+<section class="grid two">
+  <div class="card">
+    <h2><span class="en">Research interests</span><span class="zh">研究兴趣</span></h2>
+    <ul class="tags">
+      <li>Weak gravitational lensing</li>
+      <li>Higher-order statistics</li>
+      <li>Scattering transform</li>
+      <li>Cosmological simulations</li>
+      <li>Bayesian inference / MCMC</li>
+      <li>Baryonic feedback</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2><span class="en">Now</span><span class="zh">近况</span></h2>
+    <ul class="plain">
+      <li><span class="en">MSc Astronomy, Leiden (Feb 2026 – Feb 2028)</span><span class="zh">莱顿大学天文学硕士（2026.02 – 2028.02）</span></li>
+      <li><span class="en">MSc project: scattering-transform statistics on FLAMINGO weak-lensing maps</span><span class="zh">硕士课题：FLAMINGO 弱透镜图上的散射变换统计量</span></li>
+      <li><span class="en">BSc Applied Mathematics, University of Liverpool (2021 – 2025)</span><span class="zh">利物浦大学应用数学学士（2021 – 2025）</span></li>
+    </ul>
+  </div>
+</section>
 
-    <!-- SECTION 3: STORIES BEHIND PLACES -->
-    <section id="stories">
-        <h2>Stories from the Road</h2>
-        
-        <!-- Template for a Story -->
-        <article class="story">
-            <h3>Getting Lost in Kyoto</h3>
-            <p>While trying to find the Fushimi Inari Shrine, I took a wrong turn and ended up in a quiet, beautiful neighborhood that wasn't on any map. It ended up being the best part of the day...</p>
-        </article>
-
-    </section>
-
-    <!-- SECTION 4: ATTRACTIONS & GUIDELINES -->
-    <section id="guidelines">
-        <h2>Travel Guides & Commute Tips</h2>
-        
-        <!-- Template for a Guide -->
-        <div class="guide-box">
-            <h3>Navigating Japan's Trains</h3>
-            <p><strong>Commute:</strong> Get a JR Pass before you arrive! It saves a lot of money if you are traveling between cities. Download the Navitime app to figure out which platforms to use.</p>
-            <p><strong>Attractions:</strong> Book tickets for the Tokyo Skytree at least a week in advance online to skip the massive lines.</p>
-        </div>
-
-    </section>
-
-    <!-- BACK TO TOP BUTTON -->
-    <a href="#home" class="back-to-top">↑ Top</a>
-
-    <footer>
-        <p>&copy; 2026 My Travelogue. Built with GitHub Pages.</p>
-    </footer>
-
-</body>
-</html>
+<section class="life">
+  <div class="section-head">
+    <h2><span class="en">Off the telescope</span><span class="zh">望远镜之外</span></h2>
+    <a href="{{ '/blog/' | relative_url }}"><span class="en">All journal entries →</span><span class="zh">全部游记 →</span></a>
+  </div>
+  <p class="muted"><span class="en">Running, climbing, hiking, piano, languages, and travel. Places I've been are on the <a href="{{ '/travel/' | relative_url }}">travel map</a>.</span><span class="zh">长跑、攀岩、徒步、钢琴、学语言，还有旅行。去过的地方都在<a href="{{ '/travel/' | relative_url }}">旅行地图</a>上。</span></p>
+  <div class="grid three">
+    {% for post in site.posts limit:3 %}
+    <a class="post-card" href="{{ post.url | relative_url }}">
+      {% if post.cover %}<img src="{{ post.cover | relative_url }}" alt="" loading="lazy">{% endif %}
+      <div class="pc-body">
+        <p class="meta">{{ post.date | date: '%Y-%m-%d' }}{% if post.location %} · {{ post.location }}{% endif %}</p>
+        <h3>{{ post.title }}</h3>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
