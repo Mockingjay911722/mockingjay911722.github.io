@@ -42,8 +42,8 @@
   lng: 108.9423
   date: 2022 – 2023
   category: home
-  photo: https://commons.wikimedia.org/wiki/Special:FilePath/Xi'an_Bell_Tower_from_City_Wall_South_Gate_(9911996945).jpg?width=900
-  credit: "Gary Todd, CC0, via Wikimedia Commons"
+  photo: /assets/img/travel/xian.jpg
+  credit: Photo by Siquan
   note: Exchange year at Xi'an Jiaotong University. Cycling on the city wall is a must.
   note_zh: 在西安交大交换的一年。一定要在城墙上骑一次自行车。
 
@@ -53,8 +53,8 @@
   lng: 135.7727
   date: 2024-04
   category: trip
-  photo: https://commons.wikimedia.org/wiki/Special:FilePath/Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg?width=900
-  credit: "Basile Morin, CC BY-SA 4.0, via Wikimedia Commons"
+  photo: /assets/img/travel/kyoto.jpg
+  credit: Photo by Siquan
   note: Got lost on the way to Fushimi Inari and found a quiet neighbourhood that wasn't on any map.
   note_zh: 去伏见稻荷的路上迷了路，却走进一片地图上没有的安静街区。
   post: /blog/2024/04/getting-lost-in-kyoto/
@@ -65,8 +65,8 @@
   lng: 139.7034
   date: 2024-04
   category: trip
-  photo: https://commons.wikimedia.org/wiki/Special:FilePath/Colorful_neon_street_signs_in_Kabukichō,_Shinjuku,_Tokyo.jpg?width=900
-  credit: "Basile Morin, CC BY-SA 4.0, via Wikimedia Commons"
+  photo: /assets/img/travel/tokyo.jpg
+  credit: Photo by Siquan
   note: Neon streets of Shinjuku and a lot of ramen.
   note_zh: 新宿的霓虹街道，还有很多碗拉面。
   post: /blog/2024/04/navigating-japans-trains/
@@ -82,14 +82,455 @@
   note: Sunset over the city, with Abeno Harukas on the skyline.
   note_zh: 城市上空的日落，天际线上是阿倍野 Harukas。
 
-- name: Kamakura
-  name_zh: 镰仓
-  lat: 35.3197
-  lng: 139.5650
-  date: sample
+# ── Added from Siquan's Photos library (city-level coordinates; EXIF/GPS stripped) ──
+
+- name: "Kunming"
+  name_zh: 昆明
+  lat: 25.04
+  lng: 102.71
+  date: "2014 – 2024"
+  category: home
+  photo: /assets/img/travel/kunming.jpg
+  credit: Photo by Siquan
+  note: "Kunming at night."
+  note_zh: "夜里的昆明。"
+
+- name: "Suzhou"
+  name_zh: 苏州
+  lat: 31.3
+  lng: 120.62
+  date: "2021 – 2024"
+  category: home
+  photo: /assets/img/travel/suzhou.jpg
+  credit: Photo by Siquan
+  note: "Dawn over Jinji Lake."
+  note_zh: "金鸡湖的清晨。"
+
+- name: "Shanghai"
+  name_zh: 上海
+  lat: 31.23
+  lng: 121.47
+  date: "2016 – 2024"
   category: trip
-  sample: true
-  video: https://commons.wikimedia.org/wiki/Special:FilePath/InsideHokokuji-kamakura-2007527.webm
-  credit: "Nesnad, CC BY-SA 4.0, via Wikimedia Commons"
-  note: "Sample video entry: the bamboo grove at Hōkoku-ji. Replace with your own clip."
-  note_zh: 示例视频条目：报国寺竹林。之后换成自己的视频。
+  photo: /assets/img/travel/shanghai.jpg
+  credit: Photo by Siquan
+  note: "A magnolia in bloom, June 2021."
+  note_zh: "2021 年 6 月，盛开的广玉兰。"
+
+- name: "Beijing"
+  name_zh: 北京
+  lat: 39.9
+  lng: 116.4
+  date: "2023 – 2024"
+  category: trip
+  photo: /assets/img/travel/beijing.jpg
+  credit: Photo by Siquan
+  note: "The Forbidden City under a clear March sky."
+  note_zh: "三月晴空下的故宫。"
+
+- name: "Guangzhou"
+  name_zh: 广州
+  lat: 23.13
+  lng: 113.26
+  date: "2022-01"
+  category: trip
+  photo: /assets/img/travel/guangzhou.jpg
+  credit: Photo by Siquan
+  note: "Guangzhou lit up at night."
+  note_zh: "夜色里的广州。"
+
+- name: "Nanjing"
+  name_zh: 南京
+  lat: 32.06
+  lng: 118.8
+  date: "2022 – 2023"
+  category: trip
+  photo: /assets/img/travel/nanjing.jpg
+  credit: Photo by Siquan
+  note: "Sunset over the Yangtze."
+  note_zh: "长江上的日落。"
+
+- name: "Wuxi"
+  name_zh: 无锡
+  lat: 31.57
+  lng: 120.3
+  date: "2023 – 2024"
+  category: trip
+  photo: /assets/img/travel/wuxi.jpg
+  credit: Photo by Siquan
+  note: "The old canal quarter at night."
+  note_zh: "夜里的古运河。"
+
+- name: "Shaoxing"
+  name_zh: 绍兴
+  lat: 30.0
+  lng: 120.58
+  date: "2024-05"
+  category: trip
+  photo: /assets/img/travel/shaoxing.jpg
+  credit: Photo by Siquan
+  note: "Still water and a city skyline."
+  note_zh: "平静水面倒映着城市。"
+
+- name: "Yangzhou"
+  name_zh: 扬州
+  lat: 32.39
+  lng: 119.41
+  date: "2022-08"
+  category: trip
+  photo: /assets/img/travel/yangzhou.jpg
+  credit: Photo by Siquan
+  note: "A boardwalk through the trees."
+  note_zh: "林间栈道。"
+
+- name: "Fuzhou"
+  name_zh: 福州
+  lat: 26.07
+  lng: 119.3
+  date: "2024-01"
+  category: trip
+  photo: /assets/img/travel/fuzhou.jpg
+  credit: Photo by Siquan
+  note: "Along the Min River."
+  note_zh: "闽江边。"
+
+- name: "Dali"
+  name_zh: 大理
+  lat: 26.3
+  lng: 99.9
+  date: "2023-01"
+  category: trip
+  photo: /assets/img/travel/dali.jpg
+  credit: Photo by Siquan
+  note: "Temple eaves against a blue sky."
+  note_zh: "蓝天下的飞檐。"
+
+- name: "Lugu Lake"
+  name_zh: 泸沽湖
+  lat: 27.7
+  lng: 100.8
+  date: "2023-01"
+  category: trip
+  photo: /assets/img/travel/lugu.jpg
+  credit: Photo by Siquan
+  note: "Reeds on the shore of Lugu Lake."
+  note_zh: "泸沽湖岸边的芦苇。"
+
+- name: "Pu'er"
+  name_zh: 普洱
+  lat: 22.3
+  lng: 100.1
+  date: "2024-02"
+  category: trip
+  photo: /assets/img/travel/puer.jpg
+  credit: Photo by Siquan
+  note: "Light breaking through the clouds."
+  note_zh: "云层里透出的光。"
+
+- name: "Garzê, Sichuan"
+  name_zh: 甘孜
+  lat: 28.6
+  lng: 100.0
+  date: "2024-06"
+  category: trip
+  photo: /assets/img/travel/garze.jpg
+  credit: Photo by Siquan
+  note: "Mountains and a green valley lake in western Sichuan."
+  note_zh: "川西的雪山、草甸和湖。"
+
+- name: "Shangri-La"
+  name_zh: 香格里拉
+  lat: 27.83
+  lng: 99.71
+  date: "2024-06"
+  category: trip
+  photo: /assets/img/travel/shangrila.jpg
+  credit: Photo by Siquan
+  note: "Blue sky on the plateau."
+  note_zh: "高原上的蓝天。"
+
+- name: "Toyohashi"
+  name_zh: 丰桥
+  lat: 34.77
+  lng: 137.39
+  date: "2024-09"
+  category: trip
+  photo: /assets/img/travel/toyohashi.jpg
+  credit: Photo by Siquan
+  note: "Sunset on the Pacific coast."
+  note_zh: "太平洋海边的日落。"
+
+- name: "London"
+  name_zh: 伦敦
+  lat: 51.51
+  lng: -0.13
+  date: "2017-08"
+  category: trip
+  photo: /assets/img/travel/london.jpg
+  credit: Photo by Siquan
+  note: "Tower Bridge."
+  note_zh: "伦敦塔桥。"
+
+- name: "Cambridge"
+  name_zh: 剑桥
+  lat: 52.21
+  lng: 0.12
+  date: "2017-08"
+  category: trip
+  photo: /assets/img/travel/cambridge.jpg
+  credit: Photo by Siquan
+  note: "King's College Chapel."
+  note_zh: "国王学院礼拜堂。"
+
+- name: "Oxford"
+  name_zh: 牛津
+  lat: 51.75
+  lng: -1.26
+  date: "2017-08"
+  category: trip
+  photo: /assets/img/travel/oxford.jpg
+  credit: Photo by Siquan
+  note: "The Radcliffe Camera."
+  note_zh: "拉德克利夫图书馆。"
+
+- name: "Edinburgh"
+  name_zh: 爱丁堡
+  lat: 55.95
+  lng: -3.19
+  date: "2017-08"
+  category: trip
+  photo: /assets/img/travel/edinburgh.jpg
+  credit: Photo by Siquan
+  note: "Edinburgh from the castle."
+  note_zh: "从城堡俯瞰爱丁堡。"
+
+- name: "Lake District"
+  name_zh: 湖区
+  lat: 54.38
+  lng: -2.91
+  date: "2017-08"
+  category: trip
+  photo: /assets/img/travel/lakedistrict.jpg
+  credit: Photo by Siquan
+  note: "Hydrangeas by Windermere."
+  note_zh: "温德米尔湖边的绣球花。"
+
+- name: "Belfast"
+  name_zh: 贝尔法斯特
+  lat: 54.6
+  lng: -5.93
+  date: "2017-08"
+  category: trip
+  photo: /assets/img/travel/belfast.jpg
+  credit: Photo by Siquan
+  note: "Titanic Belfast."
+  note_zh: "泰坦尼克博物馆。"
+
+- name: "Giant's Causeway"
+  name_zh: 巨人之路
+  lat: 55.24
+  lng: -6.51
+  date: "2017-08"
+  category: trip
+  photo: /assets/img/travel/causeway.jpg
+  credit: Photo by Siquan
+  note: "The north coast of Northern Ireland."
+  note_zh: "北爱尔兰的北海岸。"
+
+- name: "Dublin"
+  name_zh: 都柏林
+  lat: 53.35
+  lng: -6.26
+  date: "2017-08"
+  category: trip
+  photo: /assets/img/travel/dublin.jpg
+  credit: Photo by Siquan
+  note: "Dublin, summer 2017."
+  note_zh: "2017 年夏天的都柏林。"
+
+- name: "Paris"
+  name_zh: 巴黎
+  lat: 48.86
+  lng: 2.35
+  date: "2015-08"
+  category: trip
+  photo: /assets/img/travel/paris.jpg
+  credit: Photo by Siquan
+  note: "Notre-Dame, 2015."
+  note_zh: "2015 年的巴黎圣母院。"
+
+- name: "Prague"
+  name_zh: 布拉格
+  lat: 50.08
+  lng: 14.42
+  date: "2018-08"
+  category: trip
+  photo: /assets/img/travel/prague.jpg
+  credit: Photo by Siquan
+  note: "The National Museum."
+  note_zh: "国家博物馆。"
+
+- name: "Český Krumlov"
+  name_zh: 克鲁姆洛夫
+  lat: 48.81
+  lng: 14.32
+  date: "2018-08"
+  category: trip
+  photo: /assets/img/travel/krumlov.jpg
+  credit: Photo by Siquan
+  note: "Red roofs and the castle tower."
+  note_zh: "红屋顶和城堡塔楼。"
+
+- name: "Vienna"
+  name_zh: 维也纳
+  lat: 48.21
+  lng: 16.37
+  date: "2018-08"
+  category: trip
+  photo: /assets/img/travel/vienna.jpg
+  credit: Photo by Siquan
+  note: "The Hofburg."
+  note_zh: "霍夫堡皇宫。"
+
+- name: "Salzkammergut"
+  name_zh: 萨尔茨卡默古特
+  lat: 47.7
+  lng: 13.5
+  date: "2018-08"
+  category: trip
+  photo: /assets/img/travel/salzkammergut.jpg
+  credit: Photo by Siquan
+  note: "Alpine lakes between St. Wolfgang and Hallstatt."
+  note_zh: "圣沃尔夫冈到哈尔施塔特之间的湖光山色。"
+
+- name: "Budapest"
+  name_zh: 布达佩斯
+  lat: 47.5
+  lng: 19.04
+  date: "2018-08"
+  category: trip
+  photo: /assets/img/travel/budapest.jpg
+  credit: Photo by Siquan
+  note: "Matthias Church."
+  note_zh: "马加什教堂。"
+
+- name: "Bratislava"
+  name_zh: 布拉迪斯拉发
+  lat: 48.15
+  lng: 17.11
+  date: "2018-08"
+  category: trip
+  photo: /assets/img/travel/bratislava.jpg
+  credit: Photo by Siquan
+  note: "The gates of Bratislava Castle."
+  note_zh: "布拉迪斯拉发城堡的大门。"
+
+- name: "Saint Petersburg"
+  name_zh: 圣彼得堡
+  lat: 59.93
+  lng: 30.31
+  date: "2019-08"
+  category: trip
+  photo: /assets/img/travel/stpetersburg.jpg
+  credit: Photo by Siquan
+  note: "Church of the Savior on Spilled Blood."
+  note_zh: "滴血大教堂。"
+
+- name: "Moscow"
+  name_zh: 莫斯科
+  lat: 55.75
+  lng: 37.62
+  date: "2019-08"
+  category: trip
+  photo: /assets/img/travel/moscow.jpg
+  credit: Photo by Siquan
+  note: "St Basil's Cathedral."
+  note_zh: "圣瓦西里大教堂。"
+
+- name: "Stockholm"
+  name_zh: 斯德哥尔摩
+  lat: 59.33
+  lng: 18.07
+  date: "2019-08"
+  category: trip
+  photo: /assets/img/travel/stockholm.jpg
+  credit: Photo by Siquan
+  note: "Drottningholm Palace on the lake."
+  note_zh: "湖畔的皇后岛宫。"
+
+- name: "Copenhagen"
+  name_zh: 哥本哈根
+  lat: 55.68
+  lng: 12.57
+  date: "2019-08"
+  category: trip
+  photo: /assets/img/travel/copenhagen.jpg
+  credit: Photo by Siquan
+  note: "Rosenborg Castle."
+  note_zh: "罗森堡宫。"
+
+- name: "Oslo"
+  name_zh: 奥斯陆
+  lat: 59.91
+  lng: 10.75
+  date: "2019-08"
+  category: trip
+  photo: /assets/img/travel/oslo.jpg
+  credit: Photo by Siquan
+  note: "A corner in central Oslo."
+  note_zh: "奥斯陆市中心的街角。"
+
+- name: "Helsinki"
+  name_zh: 赫尔辛基
+  lat: 60.17
+  lng: 24.94
+  date: "2019-08"
+  category: trip
+  photo: /assets/img/travel/helsinki.jpg
+  credit: Photo by Siquan
+  note: "Looking up through the Sibelius Monument."
+  note_zh: "从西贝柳斯纪念碑里仰望天空。"
+
+- name: "Aurlandsfjord"
+  name_zh: 艾于兰峡湾
+  lat: 60.9
+  lng: 7.2
+  date: "2019-08"
+  category: trip
+  photo: /assets/img/travel/fjords.jpg
+  credit: Photo by Siquan
+  note: "A faint rainbow over the fjord."
+  note_zh: "峡湾上方淡淡的彩虹。"
+
+- name: "Sydney"
+  name_zh: 悉尼
+  lat: -33.87
+  lng: 151.21
+  date: "2016-08"
+  category: trip
+  photo: /assets/img/travel/sydney.jpg
+  credit: Photo by Siquan
+  note: "St Mary's Cathedral."
+  note_zh: "圣玛丽大教堂。"
+
+- name: "Gold Coast"
+  name_zh: 黄金海岸
+  lat: -27.95
+  lng: 153.4
+  date: "2016-08"
+  category: trip
+  photo: /assets/img/travel/goldcoast.jpg
+  credit: Photo by Siquan
+  note: "A marina on the Gold Coast."
+  note_zh: "黄金海岸的游艇码头。"
+
+- name: "Hulunbuir"
+  name_zh: 呼伦贝尔
+  lat: 49.21
+  lng: 119.77
+  date: "2026-08"
+  category: trip
+  photo: /assets/img/travel/hulunbuir.jpg
+  credit: Photo by Siquan
+  note: "Wetlands on the grassland."
+  note_zh: "草原上的湿地。"
