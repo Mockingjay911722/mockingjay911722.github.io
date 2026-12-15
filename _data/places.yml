@@ -1,0 +1,95 @@
+# ─────────────────────────────────────────────────────────────
+# Travel map data. One entry = one marker on /travel/.
+# See README.md → "Add a place to the map" for every field.
+#
+#   name / name_zh   place name (English / 中文)
+#   lat, lng         decimal coordinates (right-click in Google Maps → copy)
+#   date             free text, e.g. "2024-04" or "2021 – 2025"
+#   photo            /assets/img/travel/xxx.jpg  OR a full https:// URL
+#   video            optional: .mp4/.webm file/URL, or a YouTube link
+#   credit           photo credit + licence (required for photos that aren't yours)
+#   note / note_zh   a short travel note shown in the popup
+#   post             optional: URL of a related journal post, e.g. /blog/2024/04/getting-lost-in-kyoto/
+#   category         home | trip   (home = places you lived; different marker colour)
+#   sample           true = placeholder entry, delete or replace when you add your own
+# ─────────────────────────────────────────────────────────────
+
+- name: Leiden
+  name_zh: 莱顿
+  lat: 52.1553
+  lng: 4.4836
+  date: 2026 – now
+  category: home
+  photo: https://commons.wikimedia.org/wiki/Special:FilePath/Oude_Sterrewacht,_Leiden.jpg?width=900
+  credit: "Oude Sterrewacht, Leiden — AWossink, CC BY-SA 4.0, via Wikimedia Commons"
+  note: Home base for my MSc. The old observatory on the Rapenburg canal, where Dutch astronomy started.
+  note_zh: 读硕士的地方。莱顿老天文台就在 Rapenburg 运河边，是荷兰天文学的起点。
+
+- name: Liverpool
+  name_zh: 利物浦
+  lat: 53.4048
+  lng: -2.9958
+  date: 2021 – 2025
+  category: home
+  photo: https://commons.wikimedia.org/wiki/Special:FilePath/The_Liver_Building_from_Liverpool's_waterfront_-_geograph.org.uk_-_4870424.jpg?width=900
+  credit: "Neil Theasby, CC BY-SA 2.0, via Wikimedia Commons"
+  note: Four years of maths, and many runs along the Mersey waterfront.
+  note_zh: 读数学的四年，也在默西河边跑了很多次步。
+
+- name: Xi'an
+  name_zh: 西安
+  lat: 34.2610
+  lng: 108.9423
+  date: 2022 – 2023
+  category: home
+  photo: https://commons.wikimedia.org/wiki/Special:FilePath/Xi'an_Bell_Tower_from_City_Wall_South_Gate_(9911996945).jpg?width=900
+  credit: "Gary Todd, CC0, via Wikimedia Commons"
+  note: Exchange year at Xi'an Jiaotong University. Cycling on the city wall is a must.
+  note_zh: 在西安交大交换的一年。一定要在城墙上骑一次自行车。
+
+- name: Kyoto
+  name_zh: 京都
+  lat: 34.9671
+  lng: 135.7727
+  date: 2024-04
+  category: trip
+  photo: https://commons.wikimedia.org/wiki/Special:FilePath/Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg?width=900
+  credit: "Basile Morin, CC BY-SA 4.0, via Wikimedia Commons"
+  note: Got lost on the way to Fushimi Inari and found a quiet neighbourhood that wasn't on any map.
+  note_zh: 去伏见稻荷的路上迷了路，却走进一片地图上没有的安静街区。
+  post: /blog/2024/04/getting-lost-in-kyoto/
+
+- name: Tokyo
+  name_zh: 东京
+  lat: 35.6938
+  lng: 139.7034
+  date: 2024-04
+  category: trip
+  photo: https://commons.wikimedia.org/wiki/Special:FilePath/Colorful_neon_street_signs_in_Kabukichō,_Shinjuku,_Tokyo.jpg?width=900
+  credit: "Basile Morin, CC BY-SA 4.0, via Wikimedia Commons"
+  note: Neon streets of Shinjuku and a lot of ramen.
+  note_zh: 新宿的霓虹街道，还有很多碗拉面。
+  post: /blog/2024/04/navigating-japans-trains/
+
+- name: Osaka
+  name_zh: 大阪
+  lat: 34.6937
+  lng: 135.5023
+  date: 2024-09
+  category: trip
+  photo: /assets/img/travel/japan-trip.jpg
+  credit: Photo by Siquan
+  note: Sunset over the city, with Abeno Harukas on the skyline.
+  note_zh: 城市上空的日落，天际线上是阿倍野 Harukas。
+
+- name: Kamakura
+  name_zh: 镰仓
+  lat: 35.3197
+  lng: 139.5650
+  date: sample
+  category: trip
+  sample: true
+  video: https://commons.wikimedia.org/wiki/Special:FilePath/InsideHokokuji-kamakura-2007527.webm
+  credit: "Nesnad, CC BY-SA 4.0, via Wikimedia Commons"
+  note: "Sample video entry: the bamboo grove at Hōkoku-ji. Replace with your own clip."
+  note_zh: 示例视频条目：报国寺竹林。之后换成自己的视频。

@@ -1,0 +1,19 @@
+---
+layout: default
+title: Travel map
+full_width: true
+body_class: travel
+extra_css: [/assets/vendor/leaflet/leaflet.css]
+extra_js: [/assets/vendor/leaflet/leaflet.js, /assets/js/travel-map.js]
+---
+<div class="map-shell">
+  <aside class="map-panel">
+    <h1><span class="en">Travel map</span><span class="zh">旅行地图</span></h1>
+    <p class="muted"><span class="en">Tap a marker for photos, dates and notes.</span><span class="zh">点击标记查看照片、日期和游记。</span></p>
+    <p class="legend"><span class="dot home"></span><span class="en">Lived</span><span class="zh">住过</span> <span class="dot trip"></span><span class="en">Visited</span><span class="zh">旅行</span></p>
+    <ol class="place-list" id="place-list"></ol>
+  </aside>
+  <div id="map" role="region" aria-label="World map"></div>
+</div>
+<script id="places-data" type="application/json">{{ site.data.places | jsonify }}</script>
+<script>window.SITE_BASEURL = {{ site.baseurl | jsonify }};</script>
