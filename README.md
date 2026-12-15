@@ -27,6 +27,7 @@ Siquan Chen 陈思全 的个人主页：学术（Research / CV / Publications / 
 ### 1. 添加一个地图地点
 1. 照片放进 `assets/img/travel/`，比如 `iceland-1.jpg`。**建议先压缩到长边 1600 px 以内**（iPhone 原图 3–5 MB，太大）。
    - macOS 自带命令：`sips -Z 1600 IMG_1234.jpeg --out assets/img/travel/iceland-1.jpg`
+   - 地图弹窗会优先用 `assets/img/travel/thumb/` 里的同名小图（长边 640 px，更快）；没有小图就自动用原图。生成小图：`sips -Z 640 iceland-1.jpg --out assets/img/travel/thumb/iceland-1.jpg`
    - ⚠️ iPhone 照片带 GPS 坐标等 EXIF 信息。上面的 `sips` 不会去掉它；如果介意，用“预览”→ 导出时取消“位置信息”，或 `exiftool -all= 文件.jpg`。
 2. 打开 `_data/places.yml`，在末尾复制一条，修改：
    ```yaml

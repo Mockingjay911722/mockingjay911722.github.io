@@ -144,11 +144,22 @@ main.full { padding: 0; }
 .pin { border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 2px 6px rgba(0,0,0,.35); }
 .pin.home { background: var(--home); } .pin.trip { background: var(--trip); }
 [data-theme="dark"] .pin { border-color: #171b21; }
+[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
 .place-popup .leaflet-popup-content-wrapper { padding: 0; overflow: hidden; border-radius: 12px; background: var(--surface); color: var(--text); }
 .place-popup .leaflet-popup-tip { background: var(--surface); }
 .place-popup .leaflet-popup-content { margin: 0; width: 300px !important; font: inherit; font-size: .92rem; line-height: 1.5; }
 .place-popup a.leaflet-popup-close-button { color: #fff; text-shadow: 0 0 4px rgba(0,0,0,.6); }
-.pop-media { background: var(--line); aspect-ratio: 16/10; }
+.pop-media { display: block; background: var(--line); aspect-ratio: 16/10; overflow: hidden; }
+.pop-media img { opacity: 0; transition: opacity .25s ease; }
+.pop-media img.loaded { opacity: 1; }
+a.pop-media { cursor: zoom-in; }
+.cluster { box-sizing: border-box; border-radius: 50%; text-align: center;
+  background: var(--trip); color: #fff; font: 600 13px/1 system-ui, sans-serif;
+  border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 2px 6px rgba(0,0,0,.35); }
+.cluster span { display: block; line-height: 26px; }
+[data-theme="dark"] .cluster { border-color: #171b21; }
+.leaflet-cluster-anim .leaflet-marker-icon, .leaflet-cluster-anim .leaflet-marker-shadow { transition: transform .3s ease-out, opacity .3s ease-in; }
+@media (prefers-reduced-motion: reduce) { .pop-media img { transition: none; } }
 .pop-media img, .pop-media video, .pop-media iframe { width: 100%; height: 100%; object-fit: cover; border: 0; }
 .pop-media.broken { display: none; }
 .pop-body { padding: 10px 14px 12px; }

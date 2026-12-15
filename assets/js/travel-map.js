@@ -7,16 +7,18 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
+  // Popups show a small copy from /assets/img/travel/thumb/ (falls back to the full photo).
+  var thumb = function (u) {
+    return /^\/assets\/img\/travel\/[^/]+\.jpe?g$/i.test(u) ? u.replace('/travel/', '/travel/thumb/') : u;
+  };
   var lang = function () { return document.documentElement.getAttribute('data-lang') || 'en'; };
   var dark = function () { return document.documentElement.getAttribute('data-theme') === 'dark'; };
 
-  var map = L.map('map', { worldCopyJump: true, zoomControl: true }).setView([35, 40], 2);
-  var tileUrl = function () {
-    return 'https://{s}.basemaps.cartocdn.com/' + (dark() ? 'dark_all' : 'rastertiles/voyager') + '/{z}/{x}/{y}{r}.png';
-  };
-  var tiles = L.tileLayer(tileUrl(), {
-    maxZoom: 18, subdomains: 'abcd',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  var map = L.map('map', { worldCopyJump: true, zoomControl: true, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 }).setView([35, 40], 2);
+  // OpenStreetMap standard tiles: free, no API key. Dark mode inverts them with a CSS filter (see main.scss).
+  var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
 
   function youtubeId(u) {
@@ -29,7 +31,8 @@
       if (yt) return '<div class="pop-media video"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '" allowfullscreen loading="lazy" title="' + esc(p.name) + '"></iframe></div>';
       return '<div class="pop-media"><video src="' + esc(url(p.video)) + '" controls playsinline preload="metadata"' + (p.photo ? ' poster="' + esc(url(p.photo)) + '"' : '') + '></video></div>';
     }
-    if (p.photo) return '<div class="pop-media"><img src="' + esc(url(p.photo)) + '" alt="' + esc(p.name) + '" loading="lazy"></div>';
+    if (p.photo) return '<a class="pop-media" href="' + esc(url(p.photo)) + '" target="_blank" rel="noopener">' +
+      '<img src="' + esc(url(thumb(p.photo))) + '" data-full="' + esc(url(p.photo)) + '" alt="' + esc(p.name) + '" decoding="async"></a>';
     return '';
   }
   function popupHtml(p) {
@@ -54,28 +57,56 @@
   // Hide the media box if a photo fails to load (inline onerror is blocked by the CSP).
   map.on('popupopen', function (e) {
     var img = e.popup.getElement().querySelector('.pop-media img');
-    if (img) img.addEventListener('error', function () { img.parentNode.classList.add('broken'); });
+    if (!img) return;
+    var loaded = function () { img.classList.add('loaded'); };
+    if (img.complete && img.naturalWidth) loaded(); else img.addEventListener('load', loaded);
+    img.addEventListener('error', function () {
+      if (img.dataset.full && img.src.indexOf('/thumb/') > -1) { img.src = img.dataset.full; return; }
+      img.parentNode.classList.add('broken');
+    });
   });
 
+  // Group nearby markers so dense regions (e.g. eastern China) stay readable and fast.
+  var group = L.markerClusterGroup ? L.markerClusterGroup({
+    showCoverageOnHover: false, maxClusterRadius: 40, spiderfyOnMaxZoom: true,
+    chunkedLoading: true, removeOutsideVisibleBounds: true,
+    iconCreateFunction: function (c) {
+      var n = c.getChildCount();
+      return L.divIcon({ html: '<span>' + n + '</span>', className: 'cluster', iconSize: [32, 32] });
+    }
+  }) : L.featureGroup();
+  var prefetched = {};
+  var prefetch = function (p) {
+    if (!p.photo || p.video || prefetched[p.photo]) return;
+    prefetched[p.photo] = true; new Image().src = url(thumb(p.photo));
+  };
+
+  var frag = document.createDocumentFragment();
   var markers = places.map(function (p, i) {
-    var m = L.marker([p.lat, p.lng], { icon: icon(p), title: p.name }).addTo(map);
+    var m = L.marker([p.lat, p.lng], { icon: icon(p), title: p.name });
+    group.addLayer(m);
+    m.on('mouseover', function () { prefetch(p); });
     m.bindPopup(function () { return popupHtml(p); }, { maxWidth: 320, minWidth: 260, className: 'place-popup' });
     var li = document.createElement('li');
     li.innerHTML = '<button><span class="dot ' + (p.category === 'home' ? 'home' : 'trip') + '"></span>' +
       '<span class="en">' + esc(p.name) + '</span><span class="zh">' + esc(p.name_zh || p.name) + '</span>' +
       '<span class="meta">' + esc(p.date) + '</span></button>';
-    li.querySelector('button').addEventListener('click', function () {
-      map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 6), { duration: 0.8 });
-      setTimeout(function () { m.openPopup(); }, 850);
+    var btn = li.querySelector('button');
+    btn.addEventListener('mouseenter', function () { prefetch(p); });
+    btn.addEventListener('click', function () {
+      prefetch(p);
+      if (group.zoomToShowLayer) group.zoomToShowLayer(m, function () { m.openPopup(); });
+      else { map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 6), { duration: 0.8 }); setTimeout(function () { m.openPopup(); }, 850); }
     });
-    list.appendChild(li);
+    frag.appendChild(li);
     return m;
   });
-  if (markers.length) map.fitBounds(L.featureGroup(markers).getBounds().pad(0.3), { maxZoom: 4 });
+  list.appendChild(frag);
+  map.addLayer(group);
+  if (markers.length) map.fitBounds(L.featureGroup(markers).getBounds().pad(0.1), { maxZoom: 4 });
 
-  // Re-skin tiles / refresh popup language when the user toggles theme or language.
+  // Refresh popup language when the user toggles theme or language.
   new MutationObserver(function () {
-    tiles.setUrl(tileUrl());
     markers.forEach(function (m) { if (m.isPopupOpen()) m.getPopup().update(); });
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-lang'] });
 
@@ -83,7 +114,8 @@
   var h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
   places.forEach(function (p, i) {
     if (h && p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === h) {
-      map.setView([p.lat, p.lng], 6); markers[i].openPopup();
+      if (group.zoomToShowLayer) group.zoomToShowLayer(markers[i], function () { markers[i].openPopup(); });
+      else { map.setView([p.lat, p.lng], 6); markers[i].openPopup(); }
     }
   });
 })();
