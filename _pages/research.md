@@ -3,6 +3,9 @@ layout: page
 title: Research
 title_zh: 研究
 permalink: /research/
+banner: research
+subtitle: "Weak lensing, scattering transforms and cosmological simulations"
+subtitle_zh: "弱引力透镜、散射变换与宇宙学模拟"
 ---
 
 <div class="en" markdown="1">

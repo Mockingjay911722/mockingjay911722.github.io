@@ -2,6 +2,9 @@
 layout: page
 title: Curriculum Vitae
 permalink: /cv/
+banner: cv
+subtitle: "Education, research and skills"
+subtitle_zh: "教育、研究与技能"
 ---
 {% assign cv_file = site.static_files | where: "path", site.cv_pdf | first %}
 <p class="cv-download">

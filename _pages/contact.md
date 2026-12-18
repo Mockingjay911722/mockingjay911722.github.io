@@ -3,6 +3,9 @@ layout: page
 title: Contact
 title_zh: 联系
 permalink: /contact/
+banner: contact
+subtitle: "Happy to talk about lensing, PhDs or travel"
+subtitle_zh: "欢迎聊透镜、博士申请或旅行"
 ---
 {% assign a = site.author %}
 <p><span class="en">The best way to reach me is by email. I'm happy to talk about weak lensing, PhD opportunities, or travel tips.</span><span class="zh">最好通过邮件联系我。欢迎聊弱引力透镜、博士机会或者旅行。</span></p>

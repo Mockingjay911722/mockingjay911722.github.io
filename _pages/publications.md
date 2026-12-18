@@ -3,6 +3,9 @@ layout: page
 title: Publications & Talks
 title_zh: 论文与报告
 permalink: /publications/
+banner: publications
+subtitle: "Papers, talks and posters"
+subtitle_zh: "论文、报告与海报"
 ---
 
 <p class="note"><span class="en">Nothing published yet. This list will grow as the MSc project turns into a paper.</span><span class="zh">暂无发表。硕士课题出论文后会更新这里。</span></p>

@@ -1,17 +1,13 @@
 ---
 layout: default
 ---
+{% if page.cover %}{% capture eyebrow %}{{ page.date | date: '%Y-%m-%d' }}{% if page.location %} · {{ page.location }}{% endif %}{% endcapture %}
+{% include banner.html src=page.cover title=page.title eyebrow=eyebrow credit=page.cover_credit %}{% endif %}
 <article class="post">
-  <header class="post-header">
+  {% unless page.cover %}<header class="post-header">
     <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>{% if page.location %} · 📍 {{ page.location }}{% endif %}</p>
     <h1>{{ page.title }}</h1>
-  </header>
-  {% if page.cover %}
-  <figure class="cover">
-    <img src="{{ page.cover | relative_url }}" alt="{{ page.title }}" fetchpriority="high" decoding="async">
-    {% if page.cover_credit %}<figcaption>{{ page.cover_credit }}</figcaption>{% endif %}
-  </figure>
-  {% endif %}
+  </header>{% endunless %}
   <div class="post-body">{{ content }}</div>
   <p class="back"><a href="{{ '/blog/' | relative_url }}">← <span class="en">All journal entries</span><span class="zh">全部游记</span></a> ·
      <a href="{{ '/travel/' | relative_url }}"><span class="en">Travel map</span><span class="zh">旅行地图</span></a></p>
