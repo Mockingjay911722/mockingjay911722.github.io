@@ -1,13 +1,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- comment -%}
-  Security: GitHub Pages can't send HTTP headers, so the Content-Security-Policy is a meta tag.
-  Only scripts from this site may run. If you embed something new (e.g. another video host),
-  add its domain to the matching directive below.
+  Security: GitHub Pages can't send custom HTTP headers, so the Content-Security-Policy is a meta tag.
+  Only scripts from this site may run (no inline scripts, no external JS CDNs).
+  style-src keeps 'unsafe-inline' only because Leaflet positioning and scroll parallax update element.style.
+  If you embed something new (e.g. another video host), add its exact origin to the matching directive below.
 {%- endcomment %}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://tile.openstreetmap.org https://i.ytimg.com; media-src 'self' https://commons.wikimedia.org https://upload.wikimedia.org; frame-src https://www.youtube-nocookie.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://server.arcgisonline.com https://tile.openstreetmap.org https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://i.ytimg.com; media-src 'self' https://commons.wikimedia.org https://upload.wikimedia.org; frame-src https://www.youtube-nocookie.com; connect-src 'self'; font-src 'self'; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'{% if jekyll.environment == 'production' %}; upgrade-insecure-requests{% endif %}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f9f8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 <script src="{{ '/assets/js/theme-init.js' | relative_url }}"></script>
 {% seo %}
 <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">

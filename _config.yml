@@ -31,6 +31,7 @@ sass:
 # Top-level pages live in _pages/ to keep the repository root tidy.
 include:
   - _pages
+  - .well-known
 
 defaults:
   - scope: { path: "_pages" }
@@ -48,3 +49,4 @@ exclude:
   - .gitattributes
   - .github
   - .jekyll-cache
+  - scripts

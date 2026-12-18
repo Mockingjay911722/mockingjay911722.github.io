@@ -1,121 +1,935 @@
 (function () {
-  var places = JSON.parse(document.getElementById('places-data').textContent || '[]');
-  var base = document.getElementById('map').getAttribute('data-baseurl') || '';
-  var url = function (u) { return /^https?:\/\//.test(u) ? u : base + u; };
-  var esc = function (s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  };
-  // Popups show a small copy from /assets/img/travel/thumb/ (falls back to the full photo).
-  var thumb = function (u) {
-    return /^\/assets\/img\/travel\/[^/]+\.jpe?g$/i.test(u) ? u.replace('/travel/', '/travel/thumb/') : u;
-  };
-  var lang = function () { return document.documentElement.getAttribute('data-lang') || 'en'; };
-  var dark = function () { return document.documentElement.getAttribute('data-theme') === 'dark'; };
+  var dataEl = document.getElementById('places-data');
+  var mapEl = document.getElementById('map');
+  if (!dataEl || !mapEl || typeof L === 'undefined') return;
 
-  var map = L.map('map', { worldCopyJump: true, zoomControl: true, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 }).setView([35, 40], 2);
-  // OpenStreetMap standard tiles: free, no API key. Dark mode inverts them with a CSS filter (see main.scss).
-  var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  }).addTo(map);
+  var rawPlaces = [];
+  try { rawPlaces = JSON.parse(dataEl.textContent || '[]'); } catch (e) { rawPlaces = []; }
+  if (!Array.isArray(rawPlaces)) rawPlaces = [];
 
-  function youtubeId(u) {
-    var m = String(u).match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
-    return m && m[1];
-  }
-  function media(p) {
-    if (p.video) {
-      var yt = youtubeId(p.video);
-      if (yt) return '<div class="pop-media video"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '" allowfullscreen loading="lazy" title="' + esc(p.name) + '"></iframe></div>';
-      return '<div class="pop-media"><video src="' + esc(url(p.video)) + '" controls playsinline preload="metadata"' + (p.photo ? ' poster="' + esc(url(p.photo)) + '"' : '') + '></video></div>';
-    }
-    if (p.photo) return '<a class="pop-media" href="' + esc(url(p.photo)) + '" target="_blank" rel="noopener">' +
-      '<img src="' + esc(url(thumb(p.photo))) + '" data-full="' + esc(url(p.photo)) + '" alt="' + esc(p.name) + '" decoding="async"></a>';
+  var base = mapEl.getAttribute('data-baseurl') || '';
+  var doc = document.documentElement;
+  var lang = function () { return doc.getAttribute('data-lang') === 'zh' ? 'zh' : 'en'; };
+  var dark = function () { return doc.getAttribute('data-theme') === 'dark'; };
+
+  // Strict URL sanitizer: only allows https:// or single-leading-slash relative paths.
+  function safeUrl(u) {
+    if (typeof u !== 'string') return '';
+    var s = u.trim();
+    if (!s) return '';
+    if (/^https:\/\//i.test(s)) return s;
+    if (/^\/(?!\/)/.test(s)) return base + s;
     return '';
   }
-  function popupHtml(p) {
-    var zh = lang() === 'zh';
-    var name = zh && p.name_zh ? p.name_zh : p.name;
-    var alt = zh ? p.name : p.name_zh;
-    var note = zh && p.note_zh ? p.note_zh : p.note;
-    return media(p) +
-      '<div class="pop-body">' +
-      '<h3>' + esc(name) + (alt ? ' <span class="muted">' + esc(alt) + '</span>' : '') + (p.sample ? ' <span class="badge">' + (zh ? '示例' : 'sample') + '</span>' : '') + '</h3>' +
-      '<p class="meta">' + esc(p.date) + '</p>' +
-      (note ? '<p>' + esc(note) + '</p>' : '') +
-      (p.post ? '<p><a href="' + esc(url(p.post)) + '">' + (zh ? '阅读游记 →' : 'Read the story →') + '</a></p>' : '') +
-      (p.credit ? '<p class="credit">' + esc(p.credit) + '</p>' : '') +
-      '</div>';
-  }
-  function icon(p) {
-    return L.divIcon({ className: 'pin ' + (p.category === 'home' ? 'home' : 'trip'), iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -10] });
+
+  // Popups and list cards use the lightweight 640px thumbnail (falling back to full photo on error).
+  function thumbUrl(u) {
+    var safe = safeUrl(u);
+    if (!safe) return '';
+    if (/^\/assets\/img\/travel\/[^/]+\.jpe?g$/i.test(u.trim())) {
+      return safeUrl(u.trim().replace('/travel/', '/travel/thumb/'));
+    }
+    return safe;
   }
 
-  var list = document.getElementById('place-list');
-  // Hide the media box if a photo fails to load (inline onerror is blocked by the CSP).
-  map.on('popupopen', function (e) {
-    var img = e.popup.getElement().querySelector('.pop-media img');
-    if (!img) return;
-    var loaded = function () { img.classList.add('loaded'); };
-    if (img.complete && img.naturalWidth) loaded(); else img.addEventListener('load', loaded);
-    img.addEventListener('error', function () {
-      if (img.dataset.full && img.src.indexOf('/thumb/') > -1) { img.src = img.dataset.full; return; }
-      img.parentNode.classList.add('broken');
+  function youtubeId(u) {
+    if (typeof u !== 'string') return null;
+    var m = u.match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&/#]|$)/);
+    return m ? m[1] : null;
+  }
+
+  function slugify(name) {
+    return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+
+  function parseSortYear(dateStr) {
+    var s = String(dateStr || '');
+    if (/now|present/i.test(s)) return 9999;
+    var matches = s.match(/(\d{4})(?:-(\d{2}))?/g);
+    if (!matches || !matches.length) return 0;
+    var last = matches[matches.length - 1];
+    var parts = last.split('-');
+    return parseInt(parts[0], 10) * 100 + (parts[1] ? parseInt(parts[1], 10) : 0);
+  }
+
+  function inferRegion(lat, lng) {
+    if (lat < 0 && lng > 100) return 'oceania';
+    if (lng >= 70 && lng <= 155 && lat >= 10) return 'asia';
+    if (lng >= -15 && lng <= 50 && lat >= 34) return 'europe';
+    return 'other';
+  }
+
+  function formatCoords(lat, lng) {
+    var ns = lat >= 0 ? 'N' : 'S';
+    var ew = lng >= 0 ? 'E' : 'W';
+    return Math.abs(lat).toFixed(2) + '°' + ns + ', ' + Math.abs(lng).toFixed(2) + '°' + ew;
+  }
+
+  // Normalize and validate places data.
+  var places = rawPlaces.reduce(function (acc, p, idx) {
+    if (!p || typeof p !== 'object') return acc;
+    var lat = Number(p.lat), lng = Number(p.lng);
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return acc;
+    acc.push({
+      id: idx,
+      slug: slugify(p.name || ('place-' + idx)),
+      name: String(p.name || ''),
+      name_zh: p.name_zh ? String(p.name_zh) : '',
+      lat: lat,
+      lng: lng,
+      date: p.date ? String(p.date) : '',
+      sortYear: parseSortYear(p.date),
+      category: p.category === 'home' ? 'home' : 'trip',
+      region: inferRegion(lat, lng),
+      photo: safeUrl(p.photo || ''),
+      thumb: thumbUrl(p.photo || ''),
+      video: safeUrl(p.video || ''),
+      yt: youtubeId(p.video || ''),
+      credit: p.credit ? String(p.credit) : '',
+      note: p.note ? String(p.note) : '',
+      note_zh: p.note_zh ? String(p.note_zh) : '',
+      post: safeUrl(p.post || ''),
+      sample: Boolean(p.sample)
     });
-  });
+    return acc;
+  }, []);
 
-  // Group nearby markers so dense regions (e.g. eastern China) stay readable and fast.
-  var group = L.markerClusterGroup ? L.markerClusterGroup({
-    showCoverageOnHover: false, maxClusterRadius: 40, spiderfyOnMaxZoom: true,
-    chunkedLoading: true, removeOutsideVisibleBounds: true,
+  // ───────── Map initialization & keyless basemap styles ─────────
+  var map = L.map('map', {
+    worldCopyJump: true,
+    zoomControl: true,
+    zoomSnap: 0.5,
+    wheelPxPerZoomLevel: 90,
+    minZoom: 2,
+    maxZoom: 18
+  }).setView([38, 52], 2.5);
+
+  var ESRI_ATTR = 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>';
+  var ESRI_IMG_ATTR = 'Tiles &copy; Esri &mdash; Source: Esri, Earthstar Geographics, GIS User Community';
+  var OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors';
+
+  function buildBasemapLayer(style, isDark) {
+    if (style === 'terrain') {
+      return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxNativeZoom: 18, maxZoom: 18, attribution: ESRI_ATTR
+      });
+    }
+    if (style === 'satellite') {
+      return L.layerGroup([
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxNativeZoom: 18, maxZoom: 18, attribution: ESRI_IMG_ATTR
+        }),
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+          maxNativeZoom: 18, maxZoom: 18, opacity: 0.85
+        })
+      ]);
+    }
+    if (style === 'osm') {
+      return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18, attribution: OSM_ATTR
+      });
+    }
+    // Default "atlas": native Light Gray Canvas / Dark Gray Canvas (zero ugly CSS inversion).
+    var baseName = isDark ? 'World_Dark_Gray_Base' : 'World_Light_Gray_Base';
+    var refName = isDark ? 'World_Dark_Gray_Reference' : 'World_Light_Gray_Reference';
+    return L.layerGroup([
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + baseName + '/MapServer/tile/{z}/{y}/{x}', {
+        maxNativeZoom: 16, maxZoom: 18, attribution: ESRI_ATTR
+      }),
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + refName + '/MapServer/tile/{z}/{y}/{x}', {
+        maxNativeZoom: 16, maxZoom: 18, opacity: isDark ? 0.92 : 0.88
+      })
+    ]);
+  }
+
+  var VALID_STYLES = ['atlas', 'terrain', 'satellite', 'osm'];
+  var savedStyle = null;
+  try { savedStyle = localStorage.getItem('mapStyle'); } catch (e) {}
+  var currentStyle = VALID_STYLES.indexOf(savedStyle) > -1 ? savedStyle : 'atlas';
+  var activeTileLayer = null;
+  var esriFallbackTriggered = false;
+
+  function applyBasemap(style) {
+    if (VALID_STYLES.indexOf(style) === -1) style = 'atlas';
+    currentStyle = style;
+    mapEl.setAttribute('data-basemap', style);
+    try { localStorage.setItem('mapStyle', style); } catch (e) {}
+    if (activeTileLayer) map.removeLayer(activeTileLayer);
+    activeTileLayer = buildBasemapLayer(style, dark());
+
+    // Automatic fallback to OpenStreetMap if Esri tiles fail to load on a restricted network.
+    if (style !== 'osm' && !esriFallbackTriggered) {
+      var tileLoads = 0, tileErrors = 0;
+      var primary = activeTileLayer.getLayers ? activeTileLayer.getLayers()[0] : activeTileLayer;
+      if (primary && primary.on) {
+        primary.on('tileload', function () { tileLoads++; });
+        primary.on('tileerror', function () {
+          tileErrors++;
+          if (tileLoads === 0 && tileErrors >= 4 && !esriFallbackTriggered) {
+            esriFallbackTriggered = true;
+            applyBasemap('osm');
+          }
+        });
+      }
+    }
+
+    activeTileLayer.addTo(map);
+    var btns = document.querySelectorAll('#map-style-bar .style-btn');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.classList.toggle('active', b.getAttribute('data-style') === style);
+    });
+  }
+
+  applyBasemap(currentStyle);
+
+  // ───────── Geodesic-style home journey arcs ─────────
+  var homeOrder = ['Kunming', 'Suzhou', 'Liverpool', "Xi'an", 'Leiden'];
+  var routeLayer = L.layerGroup();
+  var routesVisible = true;
+
+  function makeArcPoints(a, b, steps) {
+    var pts = [];
+    var midLat = (a[0] + b[0]) / 2;
+    var midLng = (a[1] + b[1]) / 2;
+    var dLat = b[0] - a[0];
+    var dLng = b[1] - a[1];
+    var dist = Math.sqrt(dLat * dLat + dLng * dLng);
+    // Gentle poleward arch proportional to segment length
+    var bend = Math.min(18, dist * 0.16);
+    var ctrlLat = Math.min(82, midLat + bend);
+    var ctrlLng = midLng;
+    for (var i = 0; i <= steps; i++) {
+      var t = i / steps;
+      var inv = 1 - t;
+      var lat = inv * inv * a[0] + 2 * inv * t * ctrlLat + t * t * b[0];
+      var lng = inv * inv * a[1] + 2 * inv * t * ctrlLng + t * t * b[1];
+      pts.push([lat, lng]);
+    }
+    return pts;
+  }
+
+  function buildHomeArcs() {
+    routeLayer.clearLayers();
+    var byName = {};
+    places.forEach(function (p) { if (p.category === 'home') byName[p.name] = p; });
+    var seq = homeOrder.map(function (n) { return byName[n]; }).filter(Boolean);
+    var strokeColor = dark() ? '#7ea8eb' : '#264a85';
+    for (var i = 0; i < seq.length - 1; i++) {
+      var pts = makeArcPoints([seq[i].lat, seq[i].lng], [seq[i + 1].lat, seq[i + 1].lng], 32);
+      L.polyline(pts, {
+        color: strokeColor,
+        weight: 1.8,
+        opacity: dark() ? 0.5 : 0.42,
+        dashArray: '5 7',
+        interactive: false
+      }).addTo(routeLayer);
+    }
+    if (routesVisible) routeLayer.addTo(map);
+  }
+  buildHomeArcs();
+
+  // ───────── State, icons, clustering, and DOM builders ─────────
+  var activeFilter = 'all';
+  var sortModes = ['default', 'newest', 'name'];
+  var sortIndex = 0;
+  var searchQuery = '';
+  var activePlaceId = null;
+  var visiblePlaces = places.slice();
+  var prefetched = {};
+
+  function prefetch(p) {
+    if (!p.thumb || p.video || prefetched[p.thumb]) return;
+    prefetched[p.thumb] = true;
+    var im = new Image();
+    im.src = p.thumb;
+  }
+
+  function makeIcon(p, isActive) {
+    return L.divIcon({
+      className: 'pin ' + p.category + (isActive ? ' active' : ''),
+      iconSize: [20, 20],
+      iconAnchor: [10, 10],
+      popupAnchor: [0, -12]
+    });
+  }
+
+  var clusterGroup = L.markerClusterGroup ? L.markerClusterGroup({
+    showCoverageOnHover: false,
+    maxClusterRadius: 42,
+    spiderfyOnMaxZoom: true,
+    chunkedLoading: true,
+    removeOutsideVisibleBounds: true,
     iconCreateFunction: function (c) {
       var n = c.getChildCount();
-      return L.divIcon({ html: '<span>' + n + '</span>', className: 'cluster', iconSize: [32, 32] });
+      var children = c.getAllChildMarkers();
+      var hasHome = children.some(function (m) { return m._place && m._place.category === 'home'; });
+      var allHome = hasHome && children.every(function (m) { return m._place && m._place.category === 'home'; });
+      var sizeClass = n >= 15 ? 'cluster-lg' : (n >= 5 ? 'cluster-md' : 'cluster-sm');
+      var sz = n >= 15 ? 40 : (n >= 5 ? 36 : 32);
+      var tone = allHome ? ' home-only' : (hasHome ? ' has-home' : '');
+      return L.divIcon({
+        html: '<span>' + n + '</span>',
+        className: 'cluster ' + sizeClass + tone,
+        iconSize: [sz, sz]
+      });
     }
   }) : L.featureGroup();
-  var prefetched = {};
-  var prefetch = function (p) {
-    if (!p.photo || p.video || prefetched[p.photo]) return;
-    prefetched[p.photo] = true; new Image().src = url(thumb(p.photo));
-  };
+  map.addLayer(clusterGroup);
 
-  var frag = document.createDocumentFragment();
-  var markers = places.map(function (p, i) {
-    var m = L.marker([p.lat, p.lng], { icon: icon(p), title: p.name });
-    group.addLayer(m);
-    m.on('mouseover', function () { prefetch(p); });
-    m.bindPopup(function () { return popupHtml(p); }, { maxWidth: 320, minWidth: 260, className: 'place-popup' });
-    var li = document.createElement('li');
-    li.innerHTML = '<button><span class="dot ' + (p.category === 'home' ? 'home' : 'trip') + '"></span>' +
-      '<span class="en">' + esc(p.name) + '</span><span class="zh">' + esc(p.name_zh || p.name) + '</span>' +
-      '<span class="meta">' + esc(p.date) + '</span></button>';
-    var btn = li.querySelector('button');
-    btn.addEventListener('mouseenter', function () { prefetch(p); });
-    btn.addEventListener('click', function () {
-      prefetch(p);
-      if (group.zoomToShowLayer) group.zoomToShowLayer(m, function () { m.openPopup(); });
-      else { map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 6), { duration: 0.8 }); setTimeout(function () { m.openPopup(); }, 850); }
+  function displayName(p) {
+    return lang() === 'zh' && p.name_zh ? p.name_zh : p.name;
+  }
+  function altName(p) {
+    return lang() === 'zh' ? (p.name_zh ? p.name : '') : p.name_zh;
+  }
+  function displayNote(p) {
+    return lang() === 'zh' && p.note_zh ? p.note_zh : p.note;
+  }
+
+  // Safe DOM construction for popup card (prevents XSS and eliminates img-load race conditions).
+  function buildPopupEl(p) {
+    var zh = lang() === 'zh';
+    var root = document.createElement('div');
+    root.className = 'pop-card';
+
+    var creditEl = null;
+
+    // Media header (video / YouTube / photo)
+    if (p.yt) {
+      var ytWrap = document.createElement('div');
+      ytWrap.className = 'pop-media video';
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + p.yt;
+      iframe.title = p.name;
+      iframe.loading = 'lazy';
+      iframe.allowFullscreen = true;
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-popups');
+      ytWrap.appendChild(iframe);
+      root.appendChild(ytWrap);
+    } else if (p.video) {
+      var vWrap = document.createElement('div');
+      vWrap.className = 'pop-media';
+      var vid = document.createElement('video');
+      vid.src = p.video;
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.preload = 'metadata';
+      if (p.photo) vid.poster = p.photo;
+      vWrap.appendChild(vid);
+      root.appendChild(vWrap);
+    } else if (p.photo) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pop-media pop-photo-btn';
+      btn.setAttribute('aria-label', (zh ? '放大查看照片：' : 'View full photo: ') + displayName(p));
+
+      var img = document.createElement('img');
+      img.alt = displayName(p);
+      img.decoding = 'async';
+
+      var triedFull = false;
+      var onLoad = function () { img.classList.add('loaded'); btn.classList.add('ready'); };
+      var onError = function () {
+        if (!triedFull && p.photo && p.photo !== p.thumb) {
+          triedFull = true;
+          img.src = p.photo;
+          return;
+        }
+        btn.classList.add('broken');
+        if (creditEl) creditEl.hidden = true;
+      };
+      img.addEventListener('load', onLoad);
+      img.addEventListener('error', onError);
+      img.src = p.thumb || p.photo;
+      if (img.complete) {
+        if (img.naturalWidth) onLoad();
+        else onError();
+      }
+      btn.appendChild(img);
+
+      var badge = document.createElement('span');
+      badge.className = 'pop-cat ' + p.category;
+      badge.textContent = p.category === 'home' ? (zh ? '住过' : 'Lived') : (zh ? '旅行' : 'Visited');
+      btn.appendChild(badge);
+
+      var zoomHint = document.createElement('span');
+      zoomHint.className = 'pop-zoom-hint';
+      zoomHint.textContent = zh ? '查看大图' : 'Expand';
+      btn.appendChild(zoomHint);
+
+      btn.addEventListener('click', function () { openLightbox(p); });
+      root.appendChild(btn);
+    }
+
+    var body = document.createElement('div');
+    body.className = 'pop-body';
+
+    var h3 = document.createElement('h3');
+    h3.textContent = displayName(p);
+    var alt = altName(p);
+    if (alt) {
+      var altSpan = document.createElement('span');
+      altSpan.className = 'pop-alt';
+      altSpan.textContent = ' ' + alt;
+      h3.appendChild(altSpan);
+    }
+    if (p.sample) {
+      var sb = document.createElement('span');
+      sb.className = 'badge';
+      sb.textContent = zh ? '示例' : 'sample';
+      h3.appendChild(document.createTextNode(' '));
+      h3.appendChild(sb);
+    }
+    body.appendChild(h3);
+
+    var metaRow = document.createElement('p');
+    metaRow.className = 'pop-meta';
+    var dateSpan = document.createElement('span');
+    dateSpan.textContent = p.date;
+    var coordSpan = document.createElement('span');
+    coordSpan.className = 'pop-coords';
+    coordSpan.textContent = formatCoords(p.lat, p.lng);
+    metaRow.appendChild(dateSpan);
+    metaRow.appendChild(coordSpan);
+    body.appendChild(metaRow);
+
+    var note = displayNote(p);
+    if (note) {
+      var np = document.createElement('p');
+      np.className = 'pop-note';
+      np.textContent = note;
+      body.appendChild(np);
+    }
+
+    if (p.post) {
+      var postWrap = document.createElement('p');
+      postWrap.className = 'pop-story';
+      var a = document.createElement('a');
+      a.href = p.post;
+      a.textContent = zh ? '阅读游记 →' : 'Read the story →';
+      postWrap.appendChild(a);
+      body.appendChild(postWrap);
+    }
+
+    if (p.credit) {
+      creditEl = document.createElement('p');
+      creditEl.className = 'credit';
+      creditEl.textContent = p.credit;
+      body.appendChild(creditEl);
+      var mediaBroken = root.querySelector('.pop-media.broken');
+      if (mediaBroken) creditEl.hidden = true;
+    }
+
+    // Popup navigation footer (Prev / index / Next)
+    var idx = visiblePlaces.findIndex(function (x) { return x.id === p.id; });
+    if (visiblePlaces.length > 1 && idx > -1) {
+      var foot = document.createElement('div');
+      foot.className = 'pop-nav';
+      var prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.textContent = zh ? '← 上一处' : '← Prev';
+      prevBtn.addEventListener('click', function () { stepPlace(-1); });
+
+      var counter = document.createElement('span');
+      counter.className = 'pop-counter';
+      counter.textContent = (idx + 1) + ' / ' + visiblePlaces.length;
+
+      var nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.textContent = zh ? '下一处 →' : 'Next →';
+      nextBtn.addEventListener('click', function () { stepPlace(1); });
+
+      foot.appendChild(prevBtn);
+      foot.appendChild(counter);
+      foot.appendChild(nextBtn);
+      body.appendChild(foot);
+    }
+
+    root.appendChild(body);
+    return root;
+  }
+
+  // Create markers once, keyed by place id.
+  var markerById = {};
+  var listItemById = {};
+
+  places.forEach(function (p) {
+    var m = L.marker([p.lat, p.lng], { icon: makeIcon(p, false), title: p.name });
+    m._place = p;
+    m.bindTooltip(function () {
+      var wrap = document.createElement('span');
+      wrap.textContent = displayName(p) + (p.date ? ' · ' + p.date : '');
+      return wrap;
+    }, { direction: 'top', offset: [0, -10], className: 'pin-tooltip' });
+
+    m.bindPopup(function () { return buildPopupEl(p); }, {
+      maxWidth: 340,
+      minWidth: 280,
+      className: 'place-popup',
+      autoPanPaddingTopLeft: L.point(24, 68),
+      autoPanPaddingBottomRight: L.point(24, 64)
     });
-    frag.appendChild(li);
-    return m;
+
+    m.on('mouseover', function () { prefetch(p); });
+    m.on('popupopen', function () { setActivePlace(p, true); });
+    m.on('popupclose', function () {
+      if (activePlaceId === p.id) clearActivePlace();
+    });
+    markerById[p.id] = m;
   });
-  list.appendChild(frag);
-  map.addLayer(group);
-  if (markers.length) map.fitBounds(L.featureGroup(markers).getBounds().pad(0.1), { maxZoom: 4 });
 
-  // Refresh popup language when the user toggles theme or language.
-  new MutationObserver(function () {
-    markers.forEach(function (m) { if (m.isPopupOpen()) m.getPopup().update(); });
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-lang'] });
+  function setActivePlace(p, scrollList) {
+    if (activePlaceId !== null && activePlaceId !== p.id) {
+      var prevMarker = markerById[activePlaceId];
+      if (prevMarker) prevMarker.setIcon(makeIcon(prevMarker._place, false));
+      var prevBtn = listItemById[activePlaceId];
+      if (prevBtn) prevBtn.removeAttribute('aria-current');
+    }
+    activePlaceId = p.id;
+    var curMarker = markerById[p.id];
+    if (curMarker) curMarker.setIcon(makeIcon(p, true));
+    var curBtn = listItemById[p.id];
+    if (curBtn) {
+      curBtn.setAttribute('aria-current', 'true');
+      if (scrollList !== false) {
+        try { curBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      }
+    }
+    try {
+      if (history.replaceState) history.replaceState(null, '', '#' + encodeURIComponent(p.slug));
+    } catch (e) {}
+  }
 
-  // Open a place from the URL hash, e.g. /travel/#kyoto
-  var h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-  places.forEach(function (p, i) {
-    if (h && p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === h) {
-      if (group.zoomToShowLayer) group.zoomToShowLayer(markers[i], function () { markers[i].openPopup(); });
-      else { map.setView([p.lat, p.lng], 6); markers[i].openPopup(); }
+  function clearActivePlace() {
+    if (activePlaceId === null) return;
+    var m = markerById[activePlaceId];
+    if (m) m.setIcon(makeIcon(m._place, false));
+    var btn = listItemById[activePlaceId];
+    if (btn) btn.removeAttribute('aria-current');
+    activePlaceId = null;
+  }
+
+  function focusPlace(p) {
+    prefetch(p);
+    setMobileView('map');
+    var m = markerById[p.id];
+    if (!m) return;
+    setActivePlace(p, true);
+    if (clusterGroup.zoomToShowLayer && clusterGroup.hasLayer(m)) {
+      clusterGroup.zoomToShowLayer(m, function () { m.openPopup(); });
+    } else {
+      map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 6), { duration: 0.7 });
+      setTimeout(function () { m.openPopup(); }, 750);
+    }
+  }
+
+  function stepPlace(delta) {
+    if (!visiblePlaces.length) return;
+    var idx = visiblePlaces.findIndex(function (x) { return x.id === activePlaceId; });
+    var nextIdx = idx < 0 ? 0 : (idx + delta + visiblePlaces.length) % visiblePlaces.length;
+    var target = visiblePlaces[nextIdx];
+    focusPlace(target);
+    if (!lightboxEl.hidden) openLightbox(target);
+  }
+
+  // ───────── Stats, filtering, sorting, and sidebar rendering ─────────
+  var statsEl = document.getElementById('map-stats');
+  var listEl = document.getElementById('place-list');
+  var emptyEl = document.getElementById('place-empty');
+  var sortBtn = document.getElementById('place-sort');
+  var mobileCountEl = document.getElementById('mobile-count');
+
+  function updateStats() {
+    var zh = lang() === 'zh';
+    var homes = places.filter(function (p) { return p.category === 'home'; }).length;
+    var years = places.map(function (p) {
+      var m = p.date.match(/\d{4}/);
+      return m ? parseInt(m[0], 10) : null;
+    }).filter(Boolean);
+    var minY = years.length ? Math.min.apply(null, years) : 2014;
+    var maxY = 2026;
+    if (statsEl) {
+      statsEl.textContent = zh
+        ? (visiblePlaces.length === places.length
+            ? (places.length + ' 处足迹 · ' + homes + ' 城居留 · ' + minY + '–' + maxY)
+            : ('显示 ' + visiblePlaces.length + ' / ' + places.length + ' 处'))
+        : (visiblePlaces.length === places.length
+            ? (places.length + ' places · ' + homes + ' lived · ' + minY + '–' + maxY)
+            : ('Showing ' + visiblePlaces.length + ' of ' + places.length));
+    }
+    if (mobileCountEl) mobileCountEl.textContent = '(' + visiblePlaces.length + ')';
+    if (sortBtn) {
+      var mode = sortModes[sortIndex];
+      var labels = {
+        default: zh ? '排序：默认' : 'Sort: Curated',
+        newest: zh ? '排序：最新' : 'Sort: Newest',
+        name: zh ? '排序：名称' : 'Sort: A–Z'
+      };
+      sortBtn.textContent = labels[mode];
+    }
+  }
+
+  function computeVisiblePlaces() {
+    var q = searchQuery.trim().toLowerCase();
+    var filtered = places.filter(function (p) {
+      if (activeFilter === 'home' && p.category !== 'home') return false;
+      if (activeFilter === 'trip' && p.category !== 'trip') return false;
+      if (activeFilter === 'story' && !p.post) return false;
+      if (q) {
+        var hay = (p.name + ' ' + p.name_zh + ' ' + p.date + ' ' + p.note + ' ' + p.note_zh).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    var mode = sortModes[sortIndex];
+    if (mode === 'default') {
+      // Group "Lived" bases cleanly at the top, keeping curated order within each group.
+      filtered.sort(function (a, b) {
+        if (a.category !== b.category) return a.category === 'home' ? -1 : 1;
+        return a.id - b.id;
+      });
+    } else if (mode === 'newest') {
+      filtered.sort(function (a, b) { return b.sortYear - a.sortYear || a.id - b.id; });
+    } else if (mode === 'name') {
+      filtered.sort(function (a, b) { return displayName(a).localeCompare(displayName(b)); });
+    }
+    return filtered;
+  }
+
+  function renderPlaceList(skipClusterReset) {
+    visiblePlaces = computeVisiblePlaces();
+    if (!skipClusterReset) {
+      clusterGroup.clearLayers();
+      visiblePlaces.forEach(function (p) { clusterGroup.addLayer(markerById[p.id]); });
+    }
+
+    listEl.textContent = '';
+    listItemById = {};
+    var frag = document.createDocumentFragment();
+    var zh = lang() === 'zh';
+
+    visiblePlaces.forEach(function (p, i) {
+      var li = document.createElement('li');
+      li.style.setProperty('--i', String(Math.min(i, 24)));
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'place-item';
+      if (activePlaceId === p.id) btn.setAttribute('aria-current', 'true');
+
+      var thumbWrap = document.createElement('span');
+      thumbWrap.className = 'pi-thumb ' + p.category;
+      if (p.thumb) {
+        var im = document.createElement('img');
+        im.src = p.thumb;
+        im.alt = '';
+        im.width = 52;
+        im.height = 38;
+        im.loading = 'lazy';
+        im.decoding = 'async';
+        im.addEventListener('error', function () { im.hidden = true; });
+        thumbWrap.appendChild(im);
+      }
+      btn.appendChild(thumbWrap);
+
+      var info = document.createElement('span');
+      info.className = 'pi-info';
+
+      var titleRow = document.createElement('span');
+      titleRow.className = 'pi-title';
+      var dot = document.createElement('span');
+      dot.className = 'dot ' + p.category;
+      titleRow.appendChild(dot);
+      var nameSpan = document.createElement('span');
+      nameSpan.className = 'pi-name';
+      nameSpan.textContent = displayName(p);
+      titleRow.appendChild(nameSpan);
+      if (p.post) {
+        var tag = document.createElement('span');
+        tag.className = 'pi-story-tag';
+        tag.textContent = zh ? '游记' : 'Story';
+        titleRow.appendChild(tag);
+      }
+      info.appendChild(titleRow);
+
+      var sub = document.createElement('span');
+      sub.className = 'pi-sub';
+      var alt = altName(p);
+      sub.textContent = (alt ? alt + ' · ' : '') + p.date;
+      info.appendChild(sub);
+
+      btn.appendChild(info);
+
+      btn.addEventListener('mouseenter', function () { prefetch(p); });
+      btn.addEventListener('click', function () { focusPlace(p); });
+
+      li.appendChild(btn);
+      frag.appendChild(li);
+      listItemById[p.id] = btn;
+    });
+
+    listEl.appendChild(frag);
+    if (emptyEl) emptyEl.hidden = visiblePlaces.length > 0;
+    updateStats();
+  }
+
+  function fitVisiblePlaces(region) {
+    var subset = visiblePlaces;
+    if (region && region !== 'world') {
+      subset = visiblePlaces.filter(function (p) { return p.region === region; });
+      if (!subset.length) subset = places.filter(function (p) { return p.region === region; });
+    }
+    var ms = subset.map(function (p) { return markerById[p.id]; }).filter(Boolean);
+    if (!ms.length) return;
+    var bounds = L.featureGroup(ms).getBounds();
+    var maxZ = region && region !== 'world' ? 6 : 3.5;
+    map.flyToBounds(bounds.pad(0.14), { maxZoom: maxZ, duration: 0.7 });
+  }
+
+  renderPlaceList();
+  if (places.length) {
+    var initBounds = L.featureGroup(places.map(function (p) { return markerById[p.id]; })).getBounds();
+    map.fitBounds(initBounds.pad(0.1), { maxZoom: 3.5 });
+  }
+
+  // ───────── Controls wiring ─────────
+  var shellEl = document.getElementById('map-shell');
+  var collapseBtn = document.getElementById('panel-collapse');
+  var expandBtn = document.getElementById('panel-expand');
+  var searchInput = document.getElementById('place-search');
+  var searchClear = document.getElementById('search-clear');
+  var filterReset = document.getElementById('filter-reset');
+  var routeToggle = document.getElementById('route-toggle');
+
+  function setSidebarCollapsed(collapsed) {
+    shellEl.classList.toggle('collapsed', collapsed);
+    if (expandBtn) expandBtn.hidden = !collapsed;
+    setTimeout(function () { map.invalidateSize(); }, 280);
+  }
+  collapseBtn && collapseBtn.addEventListener('click', function () { setSidebarCollapsed(true); });
+  expandBtn && expandBtn.addEventListener('click', function () { setSidebarCollapsed(false); });
+
+  // Mobile map/list view toggle
+  function setMobileView(view) {
+    var showList = view === 'list';
+    shellEl.classList.toggle('mobile-list', showList);
+    Array.prototype.forEach.call(document.querySelectorAll('#map-mobile-bar .mobile-tab'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-view') === view);
+    });
+    if (!showList) setTimeout(function () { map.invalidateSize(); }, 100);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#map-mobile-bar .mobile-tab'), function (b) {
+    b.addEventListener('click', function () { setMobileView(b.getAttribute('data-view')); });
+  });
+
+  // Search
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      searchQuery = searchInput.value || '';
+      if (searchClear) searchClear.hidden = !searchQuery;
+      renderPlaceList();
+    });
+  }
+  if (searchClear) {
+    searchClear.addEventListener('click', function () {
+      searchInput.value = '';
+      searchQuery = '';
+      searchClear.hidden = true;
+      renderPlaceList();
+      searchInput.focus();
+    });
+  }
+
+  // Filters
+  Array.prototype.forEach.call(document.querySelectorAll('#map-filters .chip'), function (btn) {
+    btn.addEventListener('click', function () {
+      activeFilter = btn.getAttribute('data-filter') || 'all';
+      Array.prototype.forEach.call(document.querySelectorAll('#map-filters .chip'), function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderPlaceList();
+      fitVisiblePlaces('world');
+    });
+  });
+
+  if (filterReset) {
+    filterReset.addEventListener('click', function () {
+      activeFilter = 'all';
+      searchQuery = '';
+      if (searchInput) searchInput.value = '';
+      if (searchClear) searchClear.hidden = true;
+      Array.prototype.forEach.call(document.querySelectorAll('#map-filters .chip'), function (b) {
+        var on = b.getAttribute('data-filter') === 'all';
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderPlaceList();
+      fitVisiblePlaces('world');
+    });
+  }
+
+  // Sort
+  if (sortBtn) {
+    sortBtn.addEventListener('click', function () {
+      sortIndex = (sortIndex + 1) % sortModes.length;
+      renderPlaceList();
+    });
+  }
+
+  // Basemap style buttons
+  Array.prototype.forEach.call(document.querySelectorAll('#map-style-bar .style-btn'), function (b) {
+    b.addEventListener('click', function () {
+      applyBasemap(b.getAttribute('data-style'));
+    });
+  });
+
+  // Quick region jump buttons
+  Array.prototype.forEach.call(document.querySelectorAll('#map-dock .dock-btn[data-region]'), function (b) {
+    b.addEventListener('click', function () {
+      fitVisiblePlaces(b.getAttribute('data-region'));
+    });
+  });
+
+  // Home arc toggle
+  if (routeToggle) {
+    routeToggle.addEventListener('click', function () {
+      routesVisible = !routesVisible;
+      routeToggle.classList.toggle('active', routesVisible);
+      routeToggle.setAttribute('aria-pressed', routesVisible ? 'true' : 'false');
+      if (routesVisible) routeLayer.addTo(map);
+      else map.removeLayer(routeLayer);
+    });
+  }
+
+  // ───────── Full-resolution Photo Lightbox ─────────
+  var lightboxEl = document.getElementById('lightbox');
+  // Portal lightbox directly under <body> so <main>'s animation stacking context never lets the header overlap it.
+  if (lightboxEl && lightboxEl.parentNode !== document.body) {
+    document.body.appendChild(lightboxEl);
+  }
+  var lbBackdrop = document.getElementById('lb-backdrop');
+  var lbClose = document.getElementById('lb-close');
+  var lbPrev = document.getElementById('lb-prev');
+  var lbNext = document.getElementById('lb-next');
+  var lbMedia = document.getElementById('lb-media');
+  var lbTitle = document.getElementById('lb-title');
+  var lbCoords = document.getElementById('lb-coords');
+  var lbNote = document.getElementById('lb-note');
+  var lbCredit = document.getElementById('lb-credit');
+  var lbPost = document.getElementById('lb-post');
+  var lbRaw = document.getElementById('lb-raw');
+
+  function openLightbox(p) {
+    if (!lightboxEl || !p || !p.photo) return;
+    var zh = lang() === 'zh';
+    if (lbMedia) {
+      lbMedia.textContent = '';
+      var img = document.createElement('img');
+      img.alt = displayName(p);
+      img.decoding = 'async';
+      var triedThumb = false;
+      img.addEventListener('load', function () { img.classList.add('loaded'); });
+      img.addEventListener('error', function () {
+        if (!triedThumb && p.thumb && p.thumb !== p.photo) {
+          triedThumb = true;
+          img.src = p.thumb;
+        }
+      });
+      img.src = p.photo;
+      if (img.complete && img.naturalWidth) img.classList.add('loaded');
+      lbMedia.appendChild(img);
+    }
+
+    var alt = altName(p);
+    lbTitle.textContent = displayName(p) + (alt ? ' · ' + alt : '');
+    lbCoords.textContent = (p.date ? p.date + ' · ' : '') + formatCoords(p.lat, p.lng);
+    lbNote.textContent = displayNote(p);
+    lbNote.hidden = !lbNote.textContent;
+    lbCredit.textContent = p.credit || '';
+    if (p.post) {
+      lbPost.href = p.post;
+      lbPost.textContent = zh ? '阅读游记 →' : 'Read story →';
+      lbPost.hidden = false;
+    } else {
+      lbPost.hidden = true;
+    }
+    lbRaw.href = p.photo;
+
+    lightboxEl.hidden = false;
+    document.body.classList.add('lb-open');
+    lbClose && lbClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightboxEl || lightboxEl.hidden) return;
+    lightboxEl.hidden = true;
+    document.body.classList.remove('lb-open');
+  }
+
+  lbBackdrop && lbBackdrop.addEventListener('click', closeLightbox);
+  lbClose && lbClose.addEventListener('click', closeLightbox);
+  lbPrev && lbPrev.addEventListener('click', function () { stepPlace(-1); });
+  lbNext && lbNext.addEventListener('click', function () { stepPlace(1); });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', function (e) {
+    var inInput = document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA');
+    if (e.key === '/' && !inInput && lightboxEl.hidden) {
+      e.preventDefault();
+      if (shellEl.classList.contains('collapsed')) setSidebarCollapsed(false);
+      searchInput && searchInput.focus();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (!lightboxEl.hidden) { closeLightbox(); return; }
+      if (inInput && searchInput && searchInput.value) {
+        searchInput.value = ''; searchQuery = ''; searchClear && (searchClear.hidden = true); renderPlaceList();
+        return;
+      }
+      map.closePopup();
+      return;
+    }
+    if (!inInput && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      if (!lightboxEl.hidden || activePlaceId !== null) {
+        e.preventDefault();
+        stepPlace(e.key === 'ArrowRight' ? 1 : -1);
+      }
     }
   });
+
+  // React to global theme / language toggle.
+  var lastTheme = dark();
+  var lastLang = lang();
+  new MutationObserver(function () {
+    var nowTheme = dark();
+    var nowLang = lang();
+    if (nowTheme !== lastTheme) {
+      lastTheme = nowTheme;
+      if (currentStyle === 'atlas') applyBasemap('atlas');
+      buildHomeArcs();
+    }
+    if (nowLang !== lastLang) {
+      lastLang = nowLang;
+      renderPlaceList(true);
+      Object.keys(markerById).forEach(function (id) {
+        var m = markerById[id];
+        if (m.isPopupOpen()) m.setPopupContent(buildPopupEl(m._place));
+      });
+      if (!lightboxEl.hidden && activePlaceId !== null && markerById[activePlaceId]) {
+        openLightbox(markerById[activePlaceId]._place);
+      }
+    }
+  }).observe(doc, { attributes: true, attributeFilter: ['data-theme', 'data-lang'] });
+
+  // Safe hash routing (e.g. /travel/#kyoto), guarded against malformed percent encoding.
+  var hashSlug = '';
+  try { hashSlug = decodeURIComponent(location.hash.slice(1)).toLowerCase().trim(); } catch (e) { hashSlug = ''; }
+  if (hashSlug) {
+    var match = places.find(function (p) { return p.slug === hashSlug; });
+    if (match) setTimeout(function () { focusPlace(match); }, 180);
+  }
 })();
