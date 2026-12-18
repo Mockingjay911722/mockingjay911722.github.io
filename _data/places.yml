@@ -7,6 +7,13 @@
 #   date             free text, e.g. "2024-04" or "2021 – 2025"
 #   photo            /assets/img/travel/xxx.jpg  OR a full https:// URL
 #   video            optional: .mp4/.webm file/URL, or a YouTube link
+#   gallery          optional list of extra photos/videos for this place (shown in lightbox strip):
+#                      - photo: /assets/img/travel/kyoto-2.jpg
+#                        caption: "Optional English caption"
+#                        caption_zh: "可选中文说明"
+#                      - video: /assets/video/kyoto.mp4   # or YouTube URL
+#                        poster: /assets/img/travel/kyoto.jpg
+#   tags / tags_zh   optional short highlight pills, e.g. ["Observatory", "Canals"]
 #   credit           photo credit + licence (required for photos that aren't yours)
 #   note / note_zh   a short travel note shown in the popup
 #   post             optional: URL of a related journal post, e.g. /blog/2024/04/getting-lost-in-kyoto/
@@ -22,6 +29,8 @@
   category: home
   photo: https://commons.wikimedia.org/wiki/Special:FilePath/Oude_Sterrewacht,_Leiden.jpg?width=900
   credit: "Oude Sterrewacht, Leiden — AWossink, CC BY-SA 4.0, via Wikimedia Commons"
+  tags: ["MSc Astronomy", "Leiden Observatory", "Canals"]
+  tags_zh: ["天文学硕士", "莱顿天文台", "运河"]
   note: Home base for my MSc. The old observatory on the Rapenburg canal, where Dutch astronomy started.
   note_zh: 读硕士的地方。莱顿老天文台就在 Rapenburg 运河边，是荷兰天文学的起点。
 
@@ -33,6 +42,8 @@
   category: home
   photo: https://commons.wikimedia.org/wiki/Special:FilePath/The_Liver_Building_from_Liverpool's_waterfront_-_geograph.org.uk_-_4870424.jpg?width=900
   credit: "Neil Theasby, CC BY-SA 2.0, via Wikimedia Commons"
+  tags: ["BSc Applied Maths", "Mersey Waterfront", "Running"]
+  tags_zh: ["应用数学本科", "默西河畔", "长跑"]
   note: Four years of maths, and many runs along the Mersey waterfront.
   note_zh: 读数学的四年，也在默西河边跑了很多次步。
 
@@ -44,6 +55,8 @@
   category: home
   photo: /assets/img/travel/xian.jpg
   credit: Photo by Siquan
+  tags: ["Exchange Year", "XJTU", "City Wall Cycling"]
+  tags_zh: ["交换生", "西安交大", "城墙骑行"]
   note: Exchange year at Xi'an Jiaotong University. Cycling on the city wall is a must.
   note_zh: 在西安交大交换的一年。一定要在城墙上骑一次自行车。
 
@@ -55,6 +68,8 @@
   category: trip
   photo: /assets/img/travel/kyoto.jpg
   credit: Photo by Siquan
+  tags: ["Spring", "Fushimi Inari", "Bamboo Forest"]
+  tags_zh: ["春季", "伏见稻荷", "竹林"]
   note: Got lost on the way to Fushimi Inari and found a quiet neighbourhood that wasn't on any map.
   note_zh: 去伏见稻荷的路上迷了路，却走进一片地图上没有的安静街区。
   post: /blog/2024/04/getting-lost-in-kyoto/
@@ -67,6 +82,8 @@
   category: trip
   photo: /assets/img/travel/tokyo.jpg
   credit: Photo by Siquan
+  tags: ["Shinjuku", "Night Streets", "Rail Travel"]
+  tags_zh: ["新宿", "夜景街道", "铁路出行"]
   note: Neon streets of Shinjuku and a lot of ramen.
   note_zh: 新宿的霓虹街道，还有很多碗拉面。
   post: /blog/2024/04/navigating-japans-trains/
@@ -79,6 +96,8 @@
   category: trip
   photo: /assets/img/travel/japan-trip.jpg
   credit: Photo by Siquan
+  tags: ["Sunset", "Skyline", "Abeno Harukas"]
+  tags_zh: ["日落", "城市天际线", "阿倍野"]
   note: Sunset over the city, with Abeno Harukas on the skyline.
   note_zh: 城市上空的日落，天际线上是阿倍野 Harukas。
 
@@ -92,6 +111,8 @@
   category: home
   photo: /assets/img/travel/kunming.jpg
   credit: Photo by Siquan
+  tags: ["Yunnan", "Night View"]
+  tags_zh: ["云南", "夜景"]
   note: "Kunming at night."
   note_zh: "夜里的昆明。"
 
@@ -103,6 +124,8 @@
   category: home
   photo: /assets/img/travel/suzhou.jpg
   credit: Photo by Siquan
+  tags: ["Jinji Lake", "Dawn"]
+  tags_zh: ["金鸡湖", "清晨"]
   note: "Dawn over Jinji Lake."
   note_zh: "金鸡湖的清晨。"
 
@@ -235,6 +258,8 @@
   category: trip
   photo: /assets/img/travel/garze.jpg
   credit: Photo by Siquan
+  tags: ["Western Sichuan", "Alpine Lake", "Hiking"]
+  tags_zh: ["川西", "高山湖泊", "徒步"]
   note: "Mountains and a green valley lake in western Sichuan."
   note_zh: "川西的雪山、草甸和湖。"
 
@@ -400,6 +425,8 @@
   category: trip
   photo: /assets/img/travel/salzkammergut.jpg
   credit: Photo by Siquan
+  tags: ["Austria", "Alpine Lakes", "Hallstatt"]
+  tags_zh: ["奥地利", "阿尔卑斯湖区", "哈尔施塔特"]
   note: "Alpine lakes between St. Wolfgang and Hallstatt."
   note_zh: "圣沃尔夫冈到哈尔施塔特之间的湖光山色。"
 
@@ -499,6 +526,8 @@
   category: trip
   photo: /assets/img/travel/fjords.jpg
   credit: Photo by Siquan
+  tags: ["Norway", "Fjords", "Rainbow"]
+  tags_zh: ["挪威", "峡湾", "彩虹"]
   note: "A faint rainbow over the fjord."
   note_zh: "峡湾上方淡淡的彩虹。"
 
@@ -532,5 +561,7 @@
   category: trip
   photo: /assets/img/travel/hulunbuir.jpg
   credit: Photo by Siquan
+  tags: ["Inner Mongolia", "Grassland", "Wetlands"]
+  tags_zh: ["内蒙古", "草原", "湿地"]
   note: "Wetlands on the grassland."
   note_zh: "草原上的湿地。"

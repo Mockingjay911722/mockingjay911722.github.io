@@ -65,11 +65,55 @@
     return Math.abs(lat).toFixed(2) + '°' + ns + ', ' + Math.abs(lng).toFixed(2) + '°' + ew;
   }
 
+  function normalizeTags(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr.map(function (t) { return String(t || '').trim(); }).filter(Boolean).slice(0, 6);
+  }
+
+  function normalizeMedia(p) {
+    var items = [];
+    var seen = {};
+    var addItem = function (raw) {
+      if (!raw || typeof raw !== 'object') return;
+      var photo = safeUrl(raw.photo || '');
+      var video = safeUrl(raw.video || '');
+      var yt = youtubeId(raw.video || '');
+      var poster = safeUrl(raw.poster || raw.photo || '');
+      if (!photo && !video && !yt) return;
+      var key = yt ? ('yt:' + yt) : (video ? ('v:' + video) : ('p:' + photo));
+      if (seen[key]) return;
+      seen[key] = true;
+      var type = yt ? 'youtube' : (video ? 'video' : 'photo');
+      var thumb = photo ? thumbUrl(raw.photo || '') : (poster ? thumbUrl(raw.poster || raw.photo || '') : (yt ? ('https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg') : ''));
+      items.push({
+        type: type,
+        photo: photo,
+        video: video,
+        yt: yt,
+        poster: poster,
+        thumb: thumb,
+        caption: raw.caption ? String(raw.caption) : '',
+        caption_zh: raw.caption_zh ? String(raw.caption_zh) : ''
+      });
+    };
+    addItem({ photo: p.photo, video: p.video, poster: p.photo });
+    if (Array.isArray(p.gallery)) {
+      p.gallery.forEach(function (entry) {
+        if (typeof entry === 'string') addItem({ photo: entry });
+        else addItem(entry);
+      });
+    }
+    return items;
+  }
+
   // Normalize and validate places data.
   var places = rawPlaces.reduce(function (acc, p, idx) {
     if (!p || typeof p !== 'object') return acc;
     var lat = Number(p.lat), lng = Number(p.lng);
     if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return acc;
+    var media = normalizeMedia(p);
+    var firstPhoto = safeUrl(p.photo || '') || (media[0] && (media[0].photo || media[0].poster)) || '';
+    var firstThumb = thumbUrl(p.photo || '') || (media[0] && media[0].thumb) || '';
     acc.push({
       id: idx,
       slug: slugify(p.name || ('place-' + idx)),
@@ -81,10 +125,13 @@
       sortYear: parseSortYear(p.date),
       category: p.category === 'home' ? 'home' : 'trip',
       region: inferRegion(lat, lng),
-      photo: safeUrl(p.photo || ''),
-      thumb: thumbUrl(p.photo || ''),
+      photo: firstPhoto,
+      thumb: firstThumb,
       video: safeUrl(p.video || ''),
       yt: youtubeId(p.video || ''),
+      media: media,
+      tags: normalizeTags(p.tags),
+      tags_zh: normalizeTags(p.tags_zh),
       credit: p.credit ? String(p.credit) : '',
       note: p.note ? String(p.note) : '',
       note_zh: p.note_zh ? String(p.note_zh) : '',
@@ -285,6 +332,17 @@
   function displayNote(p) {
     return lang() === 'zh' && p.note_zh ? p.note_zh : p.note;
   }
+  function displayTags(p) {
+    return lang() === 'zh' && p.tags_zh.length ? p.tags_zh : p.tags;
+  }
+  function regionLabel(region, zh) {
+    var mapLabels = {
+      europe: zh ? '欧洲' : 'Europe',
+      asia: zh ? '东亚' : 'East Asia',
+      oceania: zh ? '大洋洲' : 'Oceania'
+    };
+    return mapLabels[region] || '';
+  }
 
   // Safe DOM construction for popup card (prevents XSS and eliminates img-load race conditions).
   function buildPopupEl(p) {
@@ -353,12 +411,19 @@
       badge.textContent = p.category === 'home' ? (zh ? '住过' : 'Lived') : (zh ? '旅行' : 'Visited');
       btn.appendChild(badge);
 
+      if (p.media.length > 1) {
+        var countPill = document.createElement('span');
+        countPill.className = 'pop-media-count';
+        countPill.textContent = p.media.length + (zh ? ' 项影像' : ' items');
+        btn.appendChild(countPill);
+      }
+
       var zoomHint = document.createElement('span');
       zoomHint.className = 'pop-zoom-hint';
-      zoomHint.textContent = zh ? '查看大图' : 'Expand';
+      zoomHint.textContent = p.media.length > 1 ? (zh ? '浏览图集' : 'Open gallery') : (zh ? '查看大图' : 'Expand');
       btn.appendChild(zoomHint);
 
-      btn.addEventListener('click', function () { openLightbox(p); });
+      btn.addEventListener('click', function () { openLightbox(p, 0); });
       root.appendChild(btn);
     }
 
@@ -402,6 +467,19 @@
       body.appendChild(np);
     }
 
+    var tags = displayTags(p);
+    if (tags.length) {
+      var tagRow = document.createElement('div');
+      tagRow.className = 'pop-tags';
+      tags.slice(0, 3).forEach(function (t) {
+        var sp = document.createElement('span');
+        sp.className = 'pop-tag';
+        sp.textContent = t;
+        tagRow.appendChild(sp);
+      });
+      body.appendChild(tagRow);
+    }
+
     if (p.post) {
       var postWrap = document.createElement('p');
       postWrap.className = 'pop-story';
@@ -410,6 +488,16 @@
       a.textContent = zh ? '阅读游记 →' : 'Read the story →';
       postWrap.appendChild(a);
       body.appendChild(postWrap);
+    } else if (p.media.length > 1 && (p.yt || p.video)) {
+      var openGal = document.createElement('p');
+      openGal.className = 'pop-story';
+      var galBtn = document.createElement('button');
+      galBtn.type = 'button';
+      galBtn.className = 'pop-text-btn';
+      galBtn.textContent = zh ? ('查看全部 ' + p.media.length + ' 项影像 →') : ('View all ' + p.media.length + ' items →');
+      galBtn.addEventListener('click', function () { openLightbox(p, 0); });
+      openGal.appendChild(galBtn);
+      body.appendChild(openGal);
     }
 
     if (p.credit) {
@@ -805,7 +893,7 @@
     });
   }
 
-  // ───────── Full-resolution Photo Lightbox ─────────
+  // ───────── Full-resolution Glassmorphic Gallery Lightbox ─────────
   var lightboxEl = document.getElementById('lightbox');
   // Portal lightbox directly under <body> so <main>'s animation stacking context never lets the header overlap it.
   if (lightboxEl && lightboxEl.parentNode !== document.body) {
@@ -817,32 +905,169 @@
   var lbNext = document.getElementById('lb-next');
   var lbMedia = document.getElementById('lb-media');
   var lbTitle = document.getElementById('lb-title');
+  var lbSlideCap = document.getElementById('lb-slide-cap');
   var lbCoords = document.getElementById('lb-coords');
   var lbNote = document.getElementById('lb-note');
+  var lbTags = document.getElementById('lb-tags');
   var lbCredit = document.getElementById('lb-credit');
   var lbPost = document.getElementById('lb-post');
   var lbRaw = document.getElementById('lb-raw');
+  var lbStripBar = document.getElementById('lb-strip-bar');
+  var lbStripLabel = document.getElementById('lb-strip-label');
+  var lbStripCount = document.getElementById('lb-strip-count');
+  var lbStrip = document.getElementById('lb-strip');
 
-  function openLightbox(p) {
-    if (!lightboxEl || !p || !p.photo) return;
+  var lbPlace = null;
+  var lbSlideIdx = 0;
+
+  function renderLightboxSlide(p, slideIdx) {
+    if (!lbMedia || !p || !p.media.length) return;
     var zh = lang() === 'zh';
-    if (lbMedia) {
-      lbMedia.textContent = '';
+    var idx = Math.max(0, Math.min(slideIdx || 0, p.media.length - 1));
+    lbSlideIdx = idx;
+    var item = p.media[idx];
+
+    lbMedia.textContent = '';
+    if (item.type === 'youtube' && item.yt) {
+      var iframe = document.createElement('iframe');
+      iframe.className = 'lb-embed';
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + item.yt;
+      iframe.title = displayName(p);
+      iframe.allowFullscreen = true;
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-popups');
+      lbMedia.appendChild(iframe);
+      lbRaw.hidden = true;
+    } else if (item.type === 'video' && item.video) {
+      var vid = document.createElement('video');
+      vid.className = 'lb-video';
+      vid.src = item.video;
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.loop = true;
+      vid.preload = 'metadata';
+      if (item.poster) vid.poster = item.poster;
+      lbMedia.appendChild(vid);
+      lbRaw.href = item.video;
+      lbRaw.hidden = false;
+    } else if (item.photo) {
       var img = document.createElement('img');
       img.alt = displayName(p);
       img.decoding = 'async';
       var triedThumb = false;
       img.addEventListener('load', function () { img.classList.add('loaded'); });
       img.addEventListener('error', function () {
-        if (!triedThumb && p.thumb && p.thumb !== p.photo) {
+        if (!triedThumb && item.thumb && item.thumb !== item.photo) {
           triedThumb = true;
-          img.src = p.thumb;
+          img.src = item.thumb;
         }
       });
-      img.src = p.photo;
+      img.src = item.photo;
       if (img.complete && img.naturalWidth) img.classList.add('loaded');
       lbMedia.appendChild(img);
+      lbRaw.href = item.photo;
+      lbRaw.hidden = false;
     }
+
+    if (lbSlideCap) {
+      var cap = zh && item.caption_zh ? item.caption_zh : item.caption;
+      lbSlideCap.textContent = cap;
+      lbSlideCap.hidden = !cap;
+    }
+
+    renderLightboxStrip(p);
+  }
+
+  function renderLightboxStrip(p) {
+    if (!lbStripBar || !lbStrip) return;
+    var zh = lang() === 'zh';
+    lbStrip.textContent = '';
+
+    // Mode 1: Multi-photo / video gallery for this specific city.
+    if (p.media.length > 1) {
+      lbStripBar.hidden = false;
+      lbStripLabel.textContent = zh ? (displayName(p) + ' · 影像画廊') : (displayName(p) + ' · Gallery');
+      lbStripCount.textContent = (lbSlideIdx + 1) + ' / ' + p.media.length;
+      p.media.forEach(function (item, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lb-thumb' + (idx === lbSlideIdx ? ' active' : '');
+        btn.setAttribute('aria-label', (zh ? '切换第 ' : 'View item ') + (idx + 1));
+        if (item.thumb || item.photo) {
+          var im = document.createElement('img');
+          im.src = item.thumb || item.photo;
+          im.alt = '';
+          im.loading = 'lazy';
+          im.decoding = 'async';
+          btn.appendChild(im);
+        }
+        if (item.type !== 'photo') {
+          var play = document.createElement('span');
+          play.className = 'lb-thumb-play';
+          play.setAttribute('aria-hidden', 'true');
+          play.textContent = '▶';
+          btn.appendChild(play);
+        }
+        var label = document.createElement('span');
+        label.className = 'lb-thumb-cap';
+        label.textContent = (zh && item.caption_zh) ? item.caption_zh : (item.caption || ('#' + (idx + 1)));
+        btn.appendChild(label);
+        btn.addEventListener('click', function () { renderLightboxSlide(p, idx); });
+        lbStrip.appendChild(btn);
+      });
+      return;
+    }
+
+    // Mode 2: Journey neighbor filmstrip across visible places around the current stop.
+    if (visiblePlaces.length <= 1) {
+      lbStripBar.hidden = true;
+      return;
+    }
+    var curIdx = visiblePlaces.findIndex(function (x) { return x.id === p.id; });
+    if (curIdx < 0) {
+      lbStripBar.hidden = true;
+      return;
+    }
+    var windowSize = Math.min(7, visiblePlaces.length);
+    var half = Math.floor(windowSize / 2);
+    var start = Math.max(0, Math.min(curIdx - half, visiblePlaces.length - windowSize));
+    var slice = visiblePlaces.slice(start, start + windowSize);
+
+    lbStripBar.hidden = false;
+    lbStripLabel.textContent = zh ? '同程足迹' : 'Along the journey';
+    lbStripCount.textContent = (curIdx + 1) + ' / ' + visiblePlaces.length;
+
+    slice.forEach(function (other) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lb-thumb' + (other.id === p.id ? ' active' : '');
+      btn.setAttribute('aria-label', displayName(other));
+      if (other.thumb || other.photo) {
+        var im = document.createElement('img');
+        im.src = other.thumb || other.photo;
+        im.alt = '';
+        im.loading = 'lazy';
+        im.decoding = 'async';
+        im.addEventListener('error', function () { im.hidden = true; });
+        btn.appendChild(im);
+      }
+      var cap = document.createElement('span');
+      cap.className = 'lb-thumb-cap';
+      cap.textContent = displayName(other);
+      btn.appendChild(cap);
+      btn.addEventListener('click', function () {
+        if (other.id === p.id) return;
+        focusPlace(other);
+        openLightbox(other, 0);
+      });
+      lbStrip.appendChild(btn);
+    });
+  }
+
+  function openLightbox(p, slideIdx) {
+    if (!lightboxEl || !p || !p.media.length) return;
+    var zh = lang() === 'zh';
+    lbPlace = p;
 
     var alt = altName(p);
     lbTitle.textContent = displayName(p) + (alt ? ' · ' + alt : '');
@@ -850,6 +1075,24 @@
     lbNote.textContent = displayNote(p);
     lbNote.hidden = !lbNote.textContent;
     lbCredit.textContent = p.credit || '';
+
+    // Frosted highlight tag pills (category + region + custom editorial tags)
+    if (lbTags) {
+      lbTags.textContent = '';
+      var pills = [];
+      pills.push({ text: p.category === 'home' ? (zh ? '住过' : 'Lived') : (zh ? '旅行' : 'Visited'), cls: 'lb-tag ' + p.category });
+      var reg = regionLabel(p.region, zh);
+      if (reg) pills.push({ text: reg, cls: 'lb-tag' });
+      displayTags(p).forEach(function (t) { pills.push({ text: t, cls: 'lb-tag' }); });
+      pills.forEach(function (item) {
+        var sp = document.createElement('span');
+        sp.className = item.cls;
+        sp.textContent = item.text;
+        lbTags.appendChild(sp);
+      });
+      lbTags.hidden = pills.length === 0;
+    }
+
     if (p.post) {
       lbPost.href = p.post;
       lbPost.textContent = zh ? '阅读游记 →' : 'Read story →';
@@ -857,7 +1100,8 @@
     } else {
       lbPost.hidden = true;
     }
-    lbRaw.href = p.photo;
+
+    renderLightboxSlide(p, slideIdx || 0);
 
     lightboxEl.hidden = false;
     document.body.classList.add('lb-open');
@@ -866,14 +1110,29 @@
 
   function closeLightbox() {
     if (!lightboxEl || lightboxEl.hidden) return;
+    // Pause any active video cleanly when closing lightbox.
+    var vid = lbMedia && lbMedia.querySelector('video');
+    if (vid && vid.pause) vid.pause();
     lightboxEl.hidden = true;
     document.body.classList.remove('lb-open');
   }
 
+  function stepLightbox(delta) {
+    if (!lbPlace) { stepPlace(delta); return; }
+    if (lbPlace.media.length > 1) {
+      var nextSlide = lbSlideIdx + delta;
+      if (nextSlide >= 0 && nextSlide < lbPlace.media.length) {
+        renderLightboxSlide(lbPlace, nextSlide);
+        return;
+      }
+    }
+    stepPlace(delta);
+  }
+
   lbBackdrop && lbBackdrop.addEventListener('click', closeLightbox);
   lbClose && lbClose.addEventListener('click', closeLightbox);
-  lbPrev && lbPrev.addEventListener('click', function () { stepPlace(-1); });
-  lbNext && lbNext.addEventListener('click', function () { stepPlace(1); });
+  lbPrev && lbPrev.addEventListener('click', function () { stepLightbox(-1); });
+  lbNext && lbNext.addEventListener('click', function () { stepLightbox(1); });
 
   // Keyboard navigation
   document.addEventListener('keydown', function (e) {
@@ -894,7 +1153,10 @@
       return;
     }
     if (!inInput && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
-      if (!lightboxEl.hidden || activePlaceId !== null) {
+      if (!lightboxEl.hidden) {
+        e.preventDefault();
+        stepLightbox(e.key === 'ArrowRight' ? 1 : -1);
+      } else if (activePlaceId !== null) {
         e.preventDefault();
         stepPlace(e.key === 'ArrowRight' ? 1 : -1);
       }
@@ -920,7 +1182,7 @@
         if (m.isPopupOpen()) m.setPopupContent(buildPopupEl(m._place));
       });
       if (!lightboxEl.hidden && activePlaceId !== null && markerById[activePlaceId]) {
-        openLightbox(markerById[activePlaceId]._place);
+        openLightbox(markerById[activePlaceId]._place, lbSlideIdx);
       }
     }
   }).observe(doc, { attributes: true, attributeFilter: ['data-theme', 'data-lang'] });

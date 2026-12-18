@@ -48,6 +48,12 @@
 (function () {
   var d = document.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ambient-video]'), function (v) {
+      if (v.pause) v.pause();
+      v.hidden = true;
+    });
+  }
   if (reduce || !('IntersectionObserver' in window)) { d.classList.remove('js'); return; }
   d.classList.add('fx');
   var header = document.querySelector('.site-header');
@@ -165,4 +171,44 @@
     var t = target.getBoundingClientRect().top + window.pageYOffset - (header ? header.offsetHeight : 0) + 1;
     window.scrollTo({ top: t, behavior: 'smooth' });
   });
+
+  // 3. Ambient video banner: smooth fade-in, pause when scrolled offscreen, manual toggle.
+  var ambVid = intro && intro.querySelector('[data-ambient-video]');
+  var ambBtn = intro && intro.querySelector('[data-video-toggle]');
+  if (ambVid) {
+    var userPaused = false;
+    var showVideo = function () { ambVid.classList.add('playing'); };
+    ambVid.addEventListener('playing', showVideo);
+    ambVid.addEventListener('canplay', showVideo);
+    ambVid.addEventListener('error', function () {
+      ambVid.hidden = true;
+      if (ambBtn) ambBtn.hidden = true;
+    });
+    if (ambVid.readyState >= 3) showVideo();
+
+    var syncBtn = function () {
+      if (!ambBtn) return;
+      var ico = ambBtn.querySelector('.vt-ico');
+      ambBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+      if (ico) ico.textContent = userPaused ? '▶' : '⏸';
+    };
+    if (ambBtn) {
+      ambBtn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        if (userPaused) ambVid.pause();
+        else { var pr = ambVid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        syncBtn();
+      });
+    }
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (!userPaused) { var pr = ambVid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        } else {
+          ambVid.pause();
+        }
+      });
+    }, { threshold: 0.05 });
+    vio.observe(ambVid);
+  }
 })();

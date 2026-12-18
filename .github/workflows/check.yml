@@ -25,30 +25,64 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
-      - name: Validate _data/places.yml media, coordinates, and URL safety
+      - name: Validate _data/places.yml, galleries, and cover_video safety
         run: |
-          ruby -ryaml -e '
+          ruby -ryaml -rdate -e '
             errors = []
+            max_video_bytes = 25 * 1024 * 1024
+            check_url = lambda do |ctx, k, v, check_file: true|
+              s = v.to_s
+              return if s.empty?
+              if s.start_with?("//") || s =~ /\A(?:javascript|data|vbscript):/i
+                errors << "#{ctx}: unsafe #{k} URL (#{s})"
+              elsif s.start_with?("http://")
+                errors << "#{ctx}: insecure http:// #{k} URL (use https://): #{s}"
+              elsif !s.start_with?("https://")
+                errors << "#{ctx}: #{k} must start with / or https:// (#{s})" unless s.start_with?("/")
+                if check_file
+                  rel = s.sub(%r{^/}, "")
+                  if !File.exist?(rel)
+                    errors << "#{ctx}: missing local #{k} #{s}"
+                  elsif k =~ /video/ && File.size(rel) > max_video_bytes
+                    errors << "#{ctx}: local #{k} exceeds 25 MB limit (#{s})"
+                  end
+                end
+              end
+            end
+
             YAML.load_file("_data/places.yml").each do |p|
               name = p["name"].to_s
               lat = Float(p["lat"]) rescue nil
               lng = Float(p["lng"]) rescue nil
               errors << "#{name}: invalid coordinates (#{p["lat"]}, #{p["lng"]})" unless lat && lng && lat.abs <= 90 && lng.abs <= 180
-              %w[photo video post].each do |k|
-                v = p[k].to_s
-                next if v.empty?
-                if v.start_with?("//") || v =~ /\A(?:javascript|data|vbscript):/i
-                  errors << "#{name}: unsafe #{k} URL (#{v})"
-                elsif v.start_with?("http://")
-                  errors << "#{name}: insecure http:// #{k} URL (use https://): #{v}"
-                elsif !v.start_with?("https://")
-                  errors << "#{name}: #{k} must start with / or https:// (#{v})" unless v.start_with?("/")
-                  errors << "#{name}: missing local #{k} #{v}" if k != "post" && !File.exist?(v.sub(%r{^/}, ""))
+              check_url.call(name, "photo", p["photo"])
+              check_url.call(name, "video", p["video"])
+              check_url.call(name, "post", p["post"], check_file: false)
+              if p["gallery"].is_a?(Array)
+                p["gallery"].each_with_index do |g, idx|
+                  ctx = "#{name} gallery[#{idx}]"
+                  if g.is_a?(String)
+                    check_url.call(ctx, "photo", g)
+                  elsif g.is_a?(Hash)
+                    check_url.call(ctx, "photo", g["photo"])
+                    check_url.call(ctx, "video", g["video"])
+                    check_url.call(ctx, "poster", g["poster"])
+                  else
+                    errors << "#{ctx}: invalid gallery entry"
+                  end
                 end
               end
             end
-            abort("places.yml validation failed:\n" + errors.join("\n")) unless errors.empty?
-            puts "All places.yml entries validated (coordinates, URL schemes, local media)."
+
+            Dir.glob("{_posts,_pages}/*.{md,html}").each do |path|
+              content = File.read(path)
+              next unless content =~ /\A---\s*\n(.*?)\n---/m
+              fm = YAML.safe_load($1, permitted_classes: [Date, Time]) || {}
+              check_url.call(path, "cover_video", fm["cover_video"]) if fm.is_a?(Hash) && fm["cover_video"]
+            end
+
+            abort("Media validation failed:\n" + errors.join("\n")) unless errors.empty?
+            puts "All places.yml entries, galleries, and cover_video paths validated."
           '
       - name: Check images for EXIF/GPS metadata and sensitive files
         run: |
