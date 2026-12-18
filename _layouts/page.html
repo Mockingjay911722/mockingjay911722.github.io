@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{% if page.banner %}{% include banner.html image=page.banner title=page.title title_zh=page.title_zh sub=page.subtitle sub_zh=page.subtitle_zh credit="Photo by Siquan" %}{% endif %}
+{% if page.banner %}{% include banner.html image=page.banner video=page.cover_video title=page.title title_zh=page.title_zh sub=page.subtitle sub_zh=page.subtitle_zh credit="Photo by Siquan" %}{% endif %}
 <article class="page">
   {% if page.title and page.banner == nil %}<h1 class="page-title">{% if page.title_zh %}<span class="en">{{ page.title }}</span><span class="zh">{{ page.title_zh }}</span>{% else %}{{ page.title }}{% endif %}</h1>{% endif %}
   {{ content }}

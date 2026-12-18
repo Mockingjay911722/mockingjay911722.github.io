@@ -97,15 +97,19 @@ extra_js: [/assets/vendor/leaflet/leaflet.js, /assets/vendor/leaflet.markerclust
   <div class="lb-backdrop" id="lb-backdrop"></div>
   <div class="lb-frame">
     <button type="button" class="lb-close" id="lb-close" aria-label="Close lightbox / 关闭大图">×</button>
-    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous place / 上一个地点">‹</button>
-    <figure class="lb-figure">
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous / 上一个">‹</button>
+    <figure class="lb-figure lb-glass-card">
       <div class="lb-media" id="lb-media"></div>
       <figcaption class="lb-caption">
         <div class="lb-cap-head">
-          <h2 id="lb-title"></h2>
+          <div>
+            <h2 id="lb-title"></h2>
+            <p class="lb-slide-cap" id="lb-slide-cap" hidden></p>
+          </div>
           <span class="lb-coords" id="lb-coords"></span>
         </div>
         <p class="lb-note" id="lb-note"></p>
+        <div class="lb-tags" id="lb-tags" hidden></div>
         <div class="lb-cap-foot">
           <span class="lb-credit" id="lb-credit"></span>
           <div class="lb-actions">
@@ -114,8 +118,15 @@ extra_js: [/assets/vendor/leaflet/leaflet.js, /assets/vendor/leaflet.markerclust
           </div>
         </div>
       </figcaption>
+      <div class="lb-strip-bar" id="lb-strip-bar" hidden>
+        <div class="lb-strip-head">
+          <span class="lb-strip-label" id="lb-strip-label"></span>
+          <span class="lb-strip-count" id="lb-strip-count"></span>
+        </div>
+        <div class="lb-strip" id="lb-strip" role="list"></div>
+      </div>
     </figure>
-    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next place / 下一个地点">›</button>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next / 下一个">›</button>
   </div>
 </div>
 

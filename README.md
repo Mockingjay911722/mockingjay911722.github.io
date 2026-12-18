@@ -41,18 +41,28 @@ Siquan Chen 陈思全 的个人主页：学术（Research / CV / Publications / 
      category: trip        # home = 住过（蓝色）；trip = 旅行（橙色）
      photo: /assets/img/travel/iceland.jpg
      credit: Photo by Siquan
+     tags: ["Summer", "Glacier"]        # 可选：弹窗与灯箱里的亮点标签
+     tags_zh: ["盛夏", "冰川"]
      note: One sentence in English.
      note_zh: 一句中文游记。
-     post: /blog/2027/08/iceland/   # 可选：链接到一篇游记
+     post: /blog/2027/08/iceland/       # 可选：链接到一篇游记
+     gallery:                           # 可选：同城多图/短视频画廊（在灯箱底部横条切换）
+       - photo: /assets/img/travel/iceland-2.jpg
+         caption: "Evening light"
+         caption_zh: "傍晚的光线"
+       - video: /assets/video/iceland-clip.mp4   # 或 YouTube 链接
+         poster: /assets/img/travel/iceland-clip-poster.jpg
    ```
-3. 视频：把 `photo` 换成 `video`，可以写
-   - YouTube 链接：`video: https://www.youtube.com/watch?v=XXXXXXXXXXX`
-   - 自己的小视频（< 25 MB 最好）：`video: /assets/video/iceland.mp4`
+3. **短氛围视频（5–12 秒、建议 < 5 MB）**：用自带脚本压缩并**彻底清除 GPS / 相机元数据**（需要本机装 `ffmpeg`）：
+   ```bash
+   python3 scripts/prepare-video.py ~/Downloads/kyoto_walk.mov --slug kyoto-dawn --duration 10
+   ```
+   - 完整长视频（> 25 MB 或带配乐 Vlog）建议上传至 YouTube（可设为 Unlisted），把链接填到 `video:` 或 `gallery:`，自动以 `youtube-nocookie.com` 隐私模式嵌入。
 4. 示例条目（`sample: true` 的镰仓，以及用 Wikimedia 图片的地点）可以随时删除或换成自己的照片。
 
 YAML 注意：缩进用空格；文字里有英文冒号 `:` 时整段加引号。
 
-### 2. 写一篇游记
+### 2. 写一篇游记（支持静音循环微电影头图）
 在 `_posts/` 新建 `2027-08-15-iceland.md`（文件名：`日期-英文短标题.md`，短标题会成为网址）：
 ```markdown
 ---
@@ -61,6 +71,7 @@ title: 冰岛环岛十天
 location: Iceland
 lang: zh                 # zh 或 en，列表里会标注“中文”
 cover: /assets/img/travel/iceland-1.jpg
+cover_video: /assets/video/iceland-dawn.mp4  # 可选：5-12秒静音循环短片（自动带播放/暂停按钮与减少动效回退）
 cover_credit: 摄影：Siquan
 ---
 

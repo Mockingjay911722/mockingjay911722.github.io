@@ -1,20 +1,36 @@
 {%- comment -%}
-  Full-width photo banner with the page title, used at the top of every page.
+  Full-width photo (or optional muted ambient video) banner with the page title.
   Params: image (name of a pair in assets/img/hero/: NAME-1600.webp + NAME-900.webp)
-          or src (any single image URL, e.g. a post cover); title, title_zh, eyebrow, sub, sub_zh, credit.
+          or src (any single image URL, e.g. a post cover);
+          video (optional muted looping MP4 path, e.g. /assets/video/kyoto.mp4);
+          title, title_zh, eyebrow, sub, sub_zh, credit.
 {%- endcomment -%}
-<section class="intro banner" id="intro">
+<section class="intro banner{% if include.video %} has-video{% endif %}" id="intro">
   {%- if include.image %}
-  <img class="intro-bg" src="{{ '/assets/img/hero/' | append: include.image | append: '-1600.webp' | relative_url }}"
-       srcset="{{ '/assets/img/hero/' | append: include.image | append: '-900.webp' | relative_url }} 900w, {{ '/assets/img/hero/' | append: include.image | append: '-1600.webp' | relative_url }} 1600w"
+  {%- assign poster_url = '/assets/img/hero/' | append: include.image | append: '-1600.webp' | relative_url %}
+  <img class="intro-bg" src="{{ poster_url }}"
+       srcset="{{ '/assets/img/hero/' | append: include.image | append: '-900.webp' | relative_url }} 900w, {{ poster_url }} 1600w"
        sizes="100vw" alt="" fetchpriority="high" decoding="async">
-  {%- else %}
-  <img class="intro-bg" src="{{ include.src | relative_url }}" alt="" fetchpriority="high" decoding="async">
+  {%- elsif include.src %}
+  {%- assign poster_url = include.src | relative_url %}
+  <img class="intro-bg" src="{{ poster_url }}" alt="" fetchpriority="high" decoding="async">
+  {%- endif %}
+  {%- if include.video %}
+  <video class="intro-bg intro-video" autoplay muted loop playsinline preload="metadata"
+         {% if poster_url %}poster="{{ poster_url }}"{% endif %} aria-hidden="true" data-ambient-video>
+    <source src="{{ include.video | relative_url }}" type="video/mp4">
+  </video>
   {%- endif %}
   <div class="intro-inner">
     {% if include.eyebrow %}<p class="intro-eyebrow">{{ include.eyebrow }}</p>{% endif %}
     <h1 class="intro-title">{% if include.title_zh %}<span class="en">{{ include.title }}</span><span class="zh">{{ include.title_zh }}</span>{% else %}{{ include.title }}{% endif %}</h1>
     {% if include.sub %}<p class="intro-sub">{% if include.sub_zh %}<span class="en">{{ include.sub }}</span><span class="zh">{{ include.sub_zh }}</span>{% else %}{{ include.sub }}{% endif %}</p>{% endif %}
   </div>
+  {%- if include.video %}
+  <button type="button" class="intro-video-toggle" data-video-toggle aria-pressed="false" aria-label="Pause background video / 暂停背景视频">
+    <span class="vt-ico" aria-hidden="true">⏸</span>
+    <span class="en">Ambient</span><span class="zh">动态</span>
+  </button>
+  {%- endif %}
   {% if include.credit %}<p class="intro-credit">{{ include.credit }}</p>{% endif %}
 </section>
