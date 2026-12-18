@@ -23,17 +23,24 @@ Weak gravitational lensing maps carry information about the growth of structure 
 
 ## Earlier projects
 
-**Surface water coverage of exoplanets** · with Prof. Thijs Kouwenhoven · 2024, 2025 – present
-Numerical hypsographic curves and multi-component Gaussian topography to estimate how surface water is distributed, and what that means for carbon-cycle stability and habitability.
-
-**Solar physics research internship** · Chinese Academy of Sciences · Jul 2025
-Multi-wavelength observations; numerical modelling of magnetic reconnection, energy conversion and eruptive plasma dynamics.
-
-**Stellar population evolution** (BSc thesis) · University of Liverpool, Prof. Thijs Kouwenhoven · 2024 – 2025
-Python simulations of stellar populations across cosmic time, combining an IMF with logarithmic time-stepping.
-
-**Galaxy-cluster cosmology code** · with Dr. Denis Tramonte · Summer 2023
-Forward model for cluster number counts; MCMC inference of Ω<sub>m</sub>, σ<sub>8</sub>, H<sub>0</sub> with `emcee` and `Colossus`; posteriors with `getdist`.
+<div class="project-grid">
+  <div class="project-item">
+    <div class="project-item-head"><strong>Surface water coverage of exoplanets</strong><span class="project-item-meta">Prof. Thijs Kouwenhoven · 2024, 2025 – present</span></div>
+    <p>Numerical hypsographic curves and multi-component Gaussian topography to estimate how surface water is distributed, and what that means for carbon-cycle stability and habitability.</p>
+  </div>
+  <div class="project-item">
+    <div class="project-item-head"><strong>Solar physics research internship</strong><span class="project-item-meta">Chinese Academy of Sciences · Jul 2025</span></div>
+    <p>Multi-wavelength observations; numerical modelling of magnetic reconnection, energy conversion and eruptive plasma dynamics.</p>
+  </div>
+  <div class="project-item">
+    <div class="project-item-head"><strong>Stellar population evolution (BSc thesis)</strong><span class="project-item-meta">University of Liverpool · 2024 – 2025</span></div>
+    <p>With Prof. Thijs Kouwenhoven. Python simulations of stellar populations across cosmic time, combining an IMF with logarithmic time-stepping.</p>
+  </div>
+  <div class="project-item">
+    <div class="project-item-head"><strong>Galaxy-cluster cosmology code</strong><span class="project-item-meta">Dr. Denis Tramonte · Summer 2023</span></div>
+    <p>Forward model for cluster number counts; MCMC inference of Ω<sub>m</sub>, σ<sub>8</sub>, H<sub>0</sub> with <code>emcee</code> and <code>Colossus</code>; posteriors with <code>getdist</code>.</p>
+  </div>
+</div>
 
 </div>
 
@@ -50,16 +57,23 @@ Forward model for cluster number counts; MCMC inference of Ω<sub>m</sub>, σ<su
 
 ## 以往项目
 
-**系外行星表面水覆盖** · 合作导师 Prof. Thijs Kouwenhoven · 2024，2025 至今
-用数值 hypsographic 曲线和多分量高斯地形估算表面水分布，评估碳循环稳定性与宜居性。
-
-**太阳物理科研实习** · 中国科学院 · 2025.07
-多波段观测数据分析；太阳磁重联、能量转换和爆发等离子体动力学的数值建模。
-
-**恒星族群演化模拟**（本科毕设）· 利物浦大学，Prof. Thijs Kouwenhoven · 2024 – 2025
-结合 IMF 与对数时间步长，用 Python 模拟不同宇宙时期的恒星族群演化。
-
-**星系团宇宙学代码** · 合作导师 Dr. Denis Tramonte · 2023 年夏
-星系团数目正向模型；用 `emcee` 和 `Colossus` 做 Ω<sub>m</sub>、σ<sub>8</sub>、H<sub>0</sub> 的 MCMC 推断，用 `getdist` 画后验。
+<div class="project-grid">
+  <div class="project-item">
+    <div class="project-item-head"><strong>系外行星表面水覆盖</strong><span class="project-item-meta">Prof. Thijs Kouwenhoven · 2024，2025 至今</span></div>
+    <p>用数值 hypsographic 曲线和多分量高斯地形估算表面水分布，评估碳循环稳定性与宜居性。</p>
+  </div>
+  <div class="project-item">
+    <div class="project-item-head"><strong>太阳物理科研实习</strong><span class="project-item-meta">中国科学院 · 2025.07</span></div>
+    <p>多波段观测数据分析；太阳磁重联、能量转换和爆发等离子体动力学的数值建模。</p>
+  </div>
+  <div class="project-item">
+    <div class="project-item-head"><strong>恒星族群演化模拟（本科毕设）</strong><span class="project-item-meta">利物浦大学 · 2024 – 2025</span></div>
+    <p>合作导师 Prof. Thijs Kouwenhoven。结合 IMF 与对数时间步长，用 Python 模拟不同宇宙时期的恒星族群演化。</p>
+  </div>
+  <div class="project-item">
+    <div class="project-item-head"><strong>星系团宇宙学代码</strong><span class="project-item-meta">Dr. Denis Tramonte · 2023 年夏</span></div>
+    <p>星系团数目正向模型；用 <code>emcee</code> 和 <code>Colossus</code> 做 Ω<sub>m</sub>、σ<sub>8</sub>、H<sub>0</sub> 的 MCMC 推断，用 <code>getdist</code> 画后验。</p>
+  </div>
+</div>
 
 </div>

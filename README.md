@@ -25,19 +25,21 @@ Siquan Chen 陈思全 的个人主页：学术（Research / CV / Publications / 
 ## 常见操作
 
 ### 1. 添加一个地图地点
-1. 照片放进 `assets/img/travel/`，比如 `iceland-1.jpg`。**建议先压缩到长边 1600 px 以内**（iPhone 原图 3–5 MB，太大）。
-   - macOS 自带命令：`sips -Z 1600 IMG_1234.jpeg --out assets/img/travel/iceland-1.jpg`
-   - 地图弹窗会优先用 `assets/img/travel/thumb/` 里的同名小图（长边 640 px，更快）；没有小图就自动用原图。生成小图：`sips -Z 640 iceland-1.jpg --out assets/img/travel/thumb/iceland-1.jpg`
-   - ⚠️ iPhone 照片带 GPS 坐标等 EXIF 信息。上面的 `sips` 不会去掉它；如果介意，用“预览”→ 导出时取消“位置信息”，或 `exiftool -all= 文件.jpg`。
+1. **推荐用自带脚本一键处理**（自动压缩到 1600 px、生成 640 px 缩略图、**彻底清除 GPS / EXIF 隐私信息**，并输出 `places.yml` 片段；从 Google Photos 或 Apple Photos 导出照片后直接跑即可）：
+   ```bash
+   python3 scripts/prepare-photo.py ~/Downloads/IMG_1234.jpg \
+     --slug iceland --name "Reykjavík" --name-zh "雷克雅未克" --date 2027-08
+   ```
+   也可以手动把照片放进 `assets/img/travel/` 与 `assets/img/travel/thumb/`，注意提交前务必清除 EXIF（CI 会自动拦截带 EXIF 信息的图片）。
 2. 打开 `_data/places.yml`，在末尾复制一条，修改：
    ```yaml
    - name: Reykjavík
      name_zh: 雷克雅未克
-     lat: 64.1466          # Google 地图里右键地点 → 第一行就是坐标
+     lat: 64.1466          # Google 地图里右键地点 → 第一行就是坐标（建议只保留两位小数到城市级）
      lng: -21.9426
      date: 2027-08
      category: trip        # home = 住过（蓝色）；trip = 旅行（橙色）
-     photo: /assets/img/travel/iceland-1.jpg
+     photo: /assets/img/travel/iceland.jpg
      credit: Photo by Siquan
      note: One sentence in English.
      note_zh: 一句中文游记。
@@ -75,7 +77,11 @@ cover_credit: 摄影：Siquan
 - **研究页**：`research.md`，中英文各一段（`<div class="en">` / `<div class="zh">`）。
 
 ### 4. 自动检查
-每次推送或开 PR，GitHub Actions 会自动：构建网站、检查 `places.yml` 里写的本地照片/视频是否存在、检查站内链接和图片。PR 页面出现红色 ❌ 就点进去看是哪一行出错（常见是照片文件名拼错或大小写不一致）。
+每次推送或开 PR，GitHub Actions 会自动：
+- 校验 `places.yml` 坐标、URL 协议安全与本地照片/视频存在性；
+- 扫描 `assets/img/` 拦截任何未清除 EXIF/GPS 元数据的照片及敏感文件；
+- 以生产模式构建 Jekyll，并验证每个 HTML 页面都带有 CSP / Referrer 且无内联脚本；
+- 检查全部站内链接与图片（htmlproofer）。
 
 ### 5. 中英文切换的写法
 右上角“中 / EN”按钮切换。页面里任何地方都可以写：
@@ -85,11 +91,12 @@ cover_credit: 摄影：Siquan
 没有写双语的内容（如 CV）两种语言下都会显示。
 
 ## 速度与安全（已经做了什么，以后注意什么）
-- **照片**：上传前压缩到长边 1600 px 以内、单张 < 500 KB，这是对速度影响最大的一项。自己的照片放在仓库里比外链加载更快。
-- **视频**：大于 25 MB 的视频放 YouTube（会以隐私增强模式嵌入），不要放进仓库。
-- **内容安全策略（CSP）**：`_includes/head.html` 里限制了网页只能运行本站的脚本，图片/视频只能来自本站、Wikimedia、地图服务和 YouTube。如果以后要嵌入别的网站的内容（如 Bilibili），要把它的域名加进去，否则会显示不出来。
+- **照片与隐私**：使用 `scripts/prepare-photo.py` 压缩到长边 1600 px 以内并自动清除 EXIF/GPS；CI 会自动阻止带 EXIF 的图片进入仓库。
+- **视频**：大于 25 MB 的视频放 YouTube（以 `youtube-nocookie.com` 隐私增强模式 + iframe `sandbox` 嵌入），不要放进仓库。
+- **内容安全策略（CSP）**：`_includes/head.html` 限制仅运行本站脚本（无外部 JS CDN、无内联脚本、`form-action 'none'`、`worker-src 'none'`，生产环境自动启用 `upgrade-insecure-requests`）。图片仅允许本站、Esri/OSM 地图瓦片、Wikimedia 与 YouTube 封面。
+- **安全联系文件**：`/.well-known/security.txt` 符合 RFC 9116 规范。
 - **邮箱防爬虫**：联系页的邮箱以 “name [at] domain” 写在网页源码里，浏览器打开后才变成可点击的链接。
-- **账号安全**（需要你自己在 GitHub 设置）：开启两步验证（Settings → Password and authentication）；网站仓库 Settings → Pages 里勾选 “Enforce HTTPS”。
+- **账号安全**（需要你自己在 GitHub 设置）：开启两步验证（Settings → Password and authentication）；仓库 Settings → Pages 已开启 “Enforce HTTPS”。
 
 ## 本地预览（可选）
 ```bash
@@ -99,6 +106,6 @@ bundle exec htmlproofer _site --disable-external   # 检查链接（可选）
 ```
 不想装 Ruby 的话，直接改完推到 GitHub 也行。
 
-## 图片来源
-示例图片来自 Wikimedia Commons，作者和许可证写在 `_data/places.yml` 和文章的 `cover_credit` 里（CC BY / CC BY-SA 要求署名，换掉之前请保留）。大阪照片是本人拍摄。
-地图底图：© OpenStreetMap contributors © CARTO。
+## 图片与地图来源
+示例图片来自 Wikimedia Commons，作者和许可证写在 `_data/places.yml` 和文章的 `cover_credit` 里（CC BY / CC BY-SA 要求署名，换掉之前请保留）。其余照片均由本人拍摄。
+地图底图：Esri Light/Dark Gray Canvas、World Topographic、World Imagery（© Esri, HERE, Garmin, © OpenStreetMap contributors）及 © OpenStreetMap contributors。

@@ -1,7 +1,12 @@
 <footer class="site-footer">
-  <div class="wrap">
-    <p>© {{ 'now' | date: '%Y' }} Siquan Chen ·
-      <a href="https://github.com/{{ site.author.github }}">GitHub</a> ·
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+  <div class="wrap footer-inner">
+    <p class="footer-copy">© {{ 'now' | date: '%Y' }} Siquan Chen <span class="muted">· Leiden Observatory</span></p>
+    <p class="footer-links">
+      <a href="{{ '/travel/' | relative_url }}"><span class="en">Travel map</span><span class="zh">旅行地图</span></a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </p>
   </div>
 </footer>

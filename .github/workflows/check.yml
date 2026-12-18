@@ -19,21 +19,132 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
           bundler-cache: true
-      - name: Check photo/video paths in _data/places.yml exist
+      - name: Validate _data/places.yml media, coordinates, and URL safety
         run: |
           ruby -ryaml -e '
-            bad = YAML.load_file("_data/places.yml").flat_map { |p|
-              %w[photo video post].map { |k| v = p[k].to_s
-                next if v.empty? || v.start_with?("http") || k == "post"
-                "#{p["name"]}: #{k} #{v}" unless File.exist?(v.sub(%r{^/}, ""))
-              } }.compact
-            abort("Missing files:\n" + bad.join("\n")) unless bad.empty?
-            puts "All local media in places.yml found."'
+            errors = []
+            YAML.load_file("_data/places.yml").each do |p|
+              name = p["name"].to_s
+              lat = Float(p["lat"]) rescue nil
+              lng = Float(p["lng"]) rescue nil
+              errors << "#{name}: invalid coordinates (#{p["lat"]}, #{p["lng"]})" unless lat && lng && lat.abs <= 90 && lng.abs <= 180
+              %w[photo video post].each do |k|
+                v = p[k].to_s
+                next if v.empty?
+                if v.start_with?("//") || v =~ /\A(?:javascript|data|vbscript):/i
+                  errors << "#{name}: unsafe #{k} URL (#{v})"
+                elsif v.start_with?("http://")
+                  errors << "#{name}: insecure http:// #{k} URL (use https://): #{v}"
+                elsif !v.start_with?("https://")
+                  errors << "#{name}: #{k} must start with / or https:// (#{v})" unless v.start_with?("/")
+                  errors << "#{name}: missing local #{k} #{v}" if k != "post" && !File.exist?(v.sub(%r{^/}, ""))
+                end
+              end
+            end
+            abort("places.yml validation failed:\n" + errors.join("\n")) unless errors.empty?
+            puts "All places.yml entries validated (coordinates, URL schemes, local media)."
+          '
+      - name: Check images for EXIF/GPS metadata and sensitive files
+        run: |
+          python3 - <<'PY'
+          import glob, os, struct, sys
+
+          def jpeg_has_exif(path):
+              with open(path, "rb") as f:
+                  if f.read(2) != b"\xff\xd8":
+                      return False
+                  while True:
+                      b = f.read(1)
+                      if not b:
+                          return False
+                      if b != b"\xff":
+                          continue
+                      marker = f.read(1)
+                      while marker == b"\xff":
+                          marker = f.read(1)
+                      if not marker or marker in (b"\xd9", b"\xda"):
+                          return False
+                      if marker == b"\x01" or (0xd0 <= marker[0] <= 0xd7):
+                          continue
+                      ln_bytes = f.read(2)
+                      if len(ln_bytes) < 2:
+                          return False
+                      ln = struct.unpack(">H", ln_bytes)[0]
+                      if ln < 2:
+                          return False
+                      payload = f.read(ln - 2)
+                      if marker == b"\xe1" and payload.startswith(b"Exif\x00\x00"):
+                          return True
+              return False
+
+          def webp_has_exif(path):
+              with open(path, "rb") as f:
+                  hdr = f.read(12)
+                  if len(hdr) < 12 or hdr[:4] != b"RIFF" or hdr[8:12] != b"WEBP":
+                      return False
+                  while True:
+                      ch = f.read(8)
+                      if len(ch) < 8:
+                          return False
+                      fourcc, size = ch[:4], struct.unpack("<I", ch[4:8])[0]
+                      if fourcc == b"EXIF":
+                          return True
+                      f.seek(size + (size & 1), os.SEEK_CUR)
+              return False
+
+          exif_files = []
+          for p in sorted(glob.glob("assets/img/**/*.*", recursive=True)):
+              lp = p.lower()
+              if lp.endswith((".jpg", ".jpeg")) and jpeg_has_exif(p):
+                  exif_files.append(p)
+              elif lp.endswith(".webp") and webp_has_exif(p):
+                  exif_files.append(p)
+
+          if exif_files:
+              print("ERROR: EXIF metadata detected (strip GPS/EXIF before committing):", exif_files)
+              sys.exit(1)
+
+          forbidden = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in (".git", "_site", "vendor", ".bundle")]
+              for fn in files:
+                  if fn in (".env", ".env.local", "id_rsa", "id_ed25519") or fn.endswith((".pem", ".key", ".p12")):
+                      forbidden.append(os.path.join(root, fn))
+          if forbidden:
+              print("ERROR: Sensitive files detected:", forbidden)
+              sys.exit(1)
+          print("Privacy & hygiene check passed: 0 EXIF files, 0 sensitive files.")
+          PY
       - name: Build with Jekyll
+        env:
+          JEKYLL_ENV: production
         run: bundle exec jekyll build
+      - name: Verify CSP and zero inline scripts in built HTML
+        run: |
+          python3 - <<'PY'
+          import glob, re, sys
+          errors = []
+          for p in sorted(glob.glob("_site/**/*.html", recursive=True)):
+              with open(p, encoding="utf-8") as f:
+                  html = f.read()
+              if "Content-Security-Policy" not in html:
+                  errors.append(f"{p}: missing Content-Security-Policy meta tag")
+              if 'name="referrer"' not in html:
+                  errors.append(f"{p}: missing referrer meta tag")
+              for m in re.finditer(r'<script(?![^>]*\bsrc=)(?![^>]*\btype=["\']application/(?:ld\+)?json["\'])[^>]*>', html, re.I):
+                  errors.append(f"{p}: disallowed inline <script> tag: {m.group(0)}")
+              for m in re.finditer(r'\bon[a-z]+\s*=\s*["\']', html, re.I):
+                  errors.append(f"{p}: disallowed inline event handler: {m.group(0)}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("Built HTML security check passed (CSP, referrer, zero inline scripts/handlers).")
+          PY
       - name: Check links and images (internal only)
         run: bundle exec htmlproofer _site --disable-external --ignore-missing-alt --ignore-empty-alt --no-enforce-https --ignore-urls "/^#/"
