@@ -71,14 +71,18 @@
   name_zh: 京都
   lat: 34.9671
   lng: 135.7727
-  date: 2024-04
+  date: "2024-04; 2024-12"
   category: trip
   photo: /assets/img/travel/kyoto.jpg
   credit: Photo by Siquan
-  tags: ["Spring", "Fushimi Inari", "Bamboo Forest"]
-  tags_zh: ["春季", "伏见稻荷", "竹林"]
-  note: Got lost on the way to Fushimi Inari and found a quiet neighbourhood that wasn't on any map.
-  note_zh: 去伏见稻荷的路上迷了路，却走进一片地图上没有的安静街区。
+  gallery:
+    - photo: /assets/img/travel/kyoto-winter.jpg
+      caption: "Fallen maple leaves floating on a quiet garden stream, December 2024."
+      caption_zh: "2024 年 12 月冬初重返京都，庭院溪水里飘落的红叶。"
+  tags: ["Spring & First Snow", "Fushimi Inari", "Garden Stream"]
+  tags_zh: ["春日与初雪", "伏见稻荷", "庭院红叶"]
+  note: Got lost on the way to Fushimi Inari in spring, and returned in December 2024 to catch Kyoto's first snow.
+  note_zh: 春天在去伏见稻荷的路上迷路闯进安静街区，2024 年 12 月又重返京都赶上一场初雪。
   post: /blog/2024/04/getting-lost-in-kyoto/
 
 - name: Tokyo
@@ -732,10 +736,10 @@
     - photo: /assets/img/travel/lucerne-2.jpg
       caption: "Alpenglow breaking across the snow ridge."
       caption_zh: "晨光跃出雪山山脊的一刻。"
-  tags: ["Swiss Alps", "Sea of Clouds", "Sunrise"]
-  tags_zh: ["阿尔卑斯", "云海", "日出"]
-  note: "Winter sunrise over a sea of clouds from Mount Rigi above Lake Lucerne."
-  note_zh: "冬日瑞吉山顶俯瞰卢塞恩湖上空的云海日出。"
+  tags: ["Swiss Alps", "Sea of Clouds", "10-Year Return"]
+  tags_zh: ["阿尔卑斯", "云海日出", "十年重返"]
+  note: "Returning to Mount Rigi and Lake Lucerne ten years later for a winter sunrise over a sea of clouds."
+  note_zh: "十年之后再见瑞吉山与卢塞恩，冬日山顶俯瞰云海日出。"
 
 - name: "Montreux"
   name_zh: 蒙特勒 · 西庸城堡
@@ -857,3 +861,29 @@
   tags_zh: ["奥地利", "蒂罗尔", "雪山"]
   note: "Fresh November snow peaks emerging through alpine mist above Innsbruck."
   note_zh: "十一月因斯布鲁克上空云雾间露出的阿尔卑斯雪峰。"
+
+- name: "Hong Kong"
+  name_zh: 香港
+  lat: 22.28
+  lng: 114.18
+  date: "2025-01"
+  category: trip
+  photo: /assets/img/travel/hongkong.jpg
+  credit: Photo by Siquan
+  tags: ["Causeway Bay", "Night Streets"]
+  tags_zh: ["铜锣湾", "夜色街景"]
+  note: "Late-night streets of Causeway Bay in January before flying south to Kuala Lumpur."
+  note_zh: "一月飞往吉隆坡前，深夜灯火通明的铜锣湾街角。"
+
+- name: "Amsterdam"
+  name_zh: 阿姆斯特丹
+  lat: 52.37
+  lng: 4.90
+  date: "2026-10; 2026-11"
+  category: trip
+  photo: /assets/img/travel/amsterdam.jpg
+  credit: Photo by Siquan
+  tags: ["First Marathon", "IDFA", "EYE Filmmuseum"]
+  tags_zh: ["阿姆斯特丹首马", "IDFA 纪录片节", "EYE 电影博物馆"]
+  note: "Completed my first full marathon here in autumn 2026, and returned in November for IDFA at the EYE Filmmuseum."
+  note_zh: "2026 年秋在这里完成人生首场全程马拉松，十一月又重返 EYE 电影博物馆打卡 IDFA 纪录片节。"
