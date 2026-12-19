@@ -27,8 +27,15 @@
   lng: 4.4836
   date: 2026 – now
   category: home
-  photo: https://commons.wikimedia.org/wiki/Special:FilePath/Oude_Sterrewacht,_Leiden.jpg?width=900
-  credit: "Oude Sterrewacht, Leiden — AWossink, CC BY-SA 4.0, via Wikimedia Commons"
+  photo: /assets/img/travel/leiden.jpg
+  credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/leiden-tulips.jpg
+      caption: "Spring tulip fields near Leiden."
+      caption_zh: "莱顿近郊盛开的春日郁金香花田。"
+    - photo: /assets/img/travel/leiden-sunset.jpg
+      caption: "Evening light over Leiden."
+      caption_zh: "莱顿的傍晚天光。"
   tags: ["MSc Astronomy", "Leiden Observatory", "Canals"]
   tags_zh: ["天文学硕士", "莱顿天文台", "运河"]
   note: Home base for my MSc. The old observatory on the Rapenburg canal, where Dutch astronomy started.
@@ -40,8 +47,8 @@
   lng: -2.9958
   date: 2021 – 2025
   category: home
-  photo: https://commons.wikimedia.org/wiki/Special:FilePath/The_Liver_Building_from_Liverpool's_waterfront_-_geograph.org.uk_-_4870424.jpg?width=900
-  credit: "Neil Theasby, CC BY-SA 2.0, via Wikimedia Commons"
+  photo: /assets/img/travel/liverpool.jpg
+  credit: Photo by Siquan
   tags: ["BSc Applied Maths", "Mersey Waterfront", "Running"]
   tags_zh: ["应用数学本科", "默西河畔", "长跑"]
   note: Four years of maths, and many runs along the Mersey waterfront.
@@ -293,6 +300,10 @@
   category: trip
   photo: /assets/img/travel/london.jpg
   credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/london-mono.jpg
+      caption: "Monochrome skyline along the Thames, 2026."
+      caption_zh: "2026 年黑白影调下的泰晤士河天际线。"
   tags: ["Thames", "Cycling", "Night Walk"]
   tags_zh: ["泰晤士河", "骑行", "夜步"]
   note: "Tower Bridge, and evening walks along the Thames."
@@ -318,6 +329,10 @@
   category: trip
   photo: /assets/img/travel/oxford.jpg
   credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/oxford-street.jpg
+      caption: "Oxford High Street in autumn light, 2026."
+      caption_zh: "2026 年秋日晴光里的牛津高街。"
   tags: ["Radcliffe Camera", "Cycling", "Return Visit"]
   tags_zh: ["拉德克利夫图书馆", "骑行", "故地重游"]
   note: "The Radcliffe Camera, and returning nine years later."
@@ -383,12 +398,18 @@
   name_zh: 巴黎
   lat: 48.86
   lng: 2.35
-  date: "2015-08"
+  date: "2015-08; 2026-04"
   category: trip
   photo: /assets/img/travel/paris.jpg
   credit: Photo by Siquan
-  note: "Notre-Dame, 2015."
-  note_zh: "2015 年的巴黎圣母院。"
+  gallery:
+    - photo: /assets/img/travel/paris-notredame.jpg
+      caption: "Restored Notre-Dame illuminated at night, April 2026."
+      caption_zh: "2026 年 4 月夜色中修缮重开的巴黎圣母院。"
+  tags: ["Notre-Dame", "Return Visit"]
+  tags_zh: ["巴黎圣母院", "重返巴黎"]
+  note: "Notre-Dame in August 2015, and returning to see it restored at night in April 2026."
+  note_zh: "2015 年 8 月初见的巴黎圣母院，以及 2026 年 4 月夜里重返修缮后的圣母院。"
 
 - name: "Prague"
   name_zh: 布拉格
@@ -398,6 +419,10 @@
   category: trip
   photo: /assets/img/travel/prague.jpg
   credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/prague-dawn.jpg
+      caption: "Golden dawn over Charles Bridge, August 2026."
+      caption_zh: "2026 年 8 月清晨金色晨光下的查理大桥。"
   tags: ["Bohemia", "Vltava", "Dvořák & Smetana"]
   tags_zh: ["波西米亚", "伏尔塔瓦河", "德沃夏克与斯美塔那"]
   note: "Returning eight years later for dawn on Charles Bridge and the statues of Tycho Brahe & Kepler."
@@ -570,6 +595,16 @@
   category: trip
   photo: /assets/img/travel/hulunbuir.jpg
   credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/hulunbuir-river.jpg
+      caption: "Ergun River wetlands along the borderlands."
+      caption_zh: "额尔古纳河畔与无尽延展的草原湿地。"
+    - photo: /assets/img/travel/hulunbuir-volcano.jpg
+      caption: "Dajiguanshan — a flat-topped steppe volcano on the way to Xilinhot."
+      caption_zh: "正蓝旗至锡林浩特沿线的大鸡冠山平顶火山。"
+    - photo: /assets/img/travel/hulunbuir-valley.jpg
+      caption: "Green valleys between Arxan and Chaihe."
+      caption_zh: "盛夏阿尔山与柴河沿线的绿色山谷。"
   tags: ["Inner Mongolia", "G331", "Grassland"]
   tags_zh: ["内蒙古", "G331 国道", "草原湿地"]
   note: "Wetlands on the grassland along a 10-day Inner Mongolia road trip."
@@ -582,8 +617,243 @@
   lng: 44.64
   date: "2025-06"
   category: trip
+  photo: /assets/img/travel/kazbegi.jpg
+  credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/kazbegi-valley.jpg
+      caption: "Shifting clouds across the Greater Caucasus ridges."
+      caption_zh: "高加索山脊间缓缓平移的云雾谷地。"
+    - photo: /assets/img/travel/kazbegi-horses.jpg
+      caption: "Horses grazing on alpine meadows under Mount Kazbek."
+      caption_zh: "雪山草甸间自在漫步的高加索马群。"
+    - photo: /assets/img/travel/kazbegi-juta.jpg
+      caption: "Open valley meadows along the Juta hiking trail."
+      caption_zh: "Juta 徒步沿线开阔的草甸与雪峰。"
   tags: ["Georgia", "Caucasus", "Mountain Town"]
   tags_zh: ["格鲁吉亚", "高加索", "雪山小镇"]
   note: "Stepantsminda under Mount Kazbek — misty mornings, Gergeti Trinity Church, and the guide dog on the lawn."
   note_zh: "高加索雪山下的斯特潘茨明达：云雾清晨、山顶教堂、9 点吃到 17 点的早餐与土墙上的小狗。"
   post: /blog/2025/06/kazbegi-georgia/
+
+# ── Added from Google Drive 2025–2026 photo archive (city-level coords; EXIF/GPS stripped) ──
+
+- name: "Kuala Lumpur"
+  name_zh: 吉隆坡
+  lat: 3.14
+  lng: 101.69
+  date: "2025-01"
+  category: trip
+  photo: /assets/img/travel/kualalumpur.jpg
+  credit: Photo by Siquan
+  tags: ["Malaysia", "Sunrise", "Skyline"]
+  tags_zh: ["马来西亚", "日出", "天际线"]
+  note: "First light over the Kuala Lumpur skyline in January."
+  note_zh: "一月清晨天际线上的吉隆坡日出。"
+
+- name: "Tbilisi"
+  name_zh: 第比利斯
+  lat: 41.72
+  lng: 44.83
+  date: "2025-06"
+  category: trip
+  photo: /assets/img/travel/tbilisi.jpg
+  credit: Photo by Siquan
+  tags: ["Georgia", "Old Town", "Caucasus"]
+  tags_zh: ["格鲁吉亚", "老城", "高加索"]
+  note: "The leaning Gabriadze Clock Tower in Old Tbilisi before heading north to Kazbegi."
+  note_zh: "北上卡兹别克之前，第比利斯老城街角歪斜的 Gabriadze 钟楼。"
+  post: /blog/2025/06/kazbegi-georgia/
+
+- name: "Dunhuang"
+  name_zh: 敦煌
+  lat: 40.14
+  lng: 94.66
+  date: "2025-09"
+  category: trip
+  photo: /assets/img/travel/dunhuang.jpg
+  credit: Photo by Siquan
+  tags: ["Silk Road", "Night Sky", "Gansu"]
+  tags_zh: ["丝绸之路", "星空", "甘肃"]
+  note: "Clear desert night sky in Dunhuang."
+  note_zh: "敦煌晴朗透彻的大漠星空。"
+
+- name: "Qaidam Basin"
+  name_zh: 柴达木盆地
+  lat: 37.20
+  lng: 94.90
+  date: "2025-09"
+  category: trip
+  photo: /assets/img/travel/qaidam.jpg
+  credit: Photo by Siquan
+  tags: ["Milky Way", "Dark Sky", "Qinghai"]
+  tags_zh: ["银河", "暗夜星空", "青海"]
+  note: "The Milky Way rising cleanly above the Qaidam Basin."
+  note_zh: "柴达木盆地澄澈无比的夜空与银河。"
+
+- name: "Qinghai Lake"
+  name_zh: 青海湖
+  lat: 36.60
+  lng: 100.50
+  date: "2025-10"
+  category: trip
+  photo: /assets/img/travel/qinghailake.jpg
+  credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/qinghailake-2.jpg
+      caption: "Deep blue horizon across Qinghai Lake."
+      caption_zh: "青海湖蔚蓝开阔的湖面与天际线。"
+  tags: ["Plateau", "Autumn Snow", "Qinghai"]
+  tags_zh: ["高原", "秋雪", "青海"]
+  note: "Early autumn snow dusting the plateau hills around Qinghai Lake."
+  note_zh: "十月初雪覆盖山脊的高原与蔚蓝青海湖。"
+
+- name: "Zurich"
+  name_zh: 苏黎世
+  lat: 47.37
+  lng: 8.54
+  date: "2026-01"
+  category: trip
+  photo: /assets/img/travel/zurich.jpg
+  credit: Photo by Siquan
+  tags: ["Switzerland", "Blue Hour", "Limmat"]
+  tags_zh: ["瑞士", "蓝调时刻", "利马特河"]
+  note: "Blue hour along the Limmat and Grossmünster towers in winter."
+  note_zh: "冬日蓝调时刻的利马特河畔与苏黎世大教堂。"
+
+- name: "Mount Rigi & Lucerne"
+  name_zh: 卢塞恩 · 瑞吉山
+  lat: 47.06
+  lng: 8.49
+  date: "2026-01"
+  category: trip
+  photo: /assets/img/travel/lucerne.jpg
+  credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/lucerne-2.jpg
+      caption: "Alpenglow breaking across the snow ridge."
+      caption_zh: "晨光跃出雪山山脊的一刻。"
+  tags: ["Swiss Alps", "Sea of Clouds", "Sunrise"]
+  tags_zh: ["阿尔卑斯", "云海", "日出"]
+  note: "Winter sunrise over a sea of clouds from Mount Rigi above Lake Lucerne."
+  note_zh: "冬日瑞吉山顶俯瞰卢塞恩湖上空的云海日出。"
+
+- name: "Montreux"
+  name_zh: 蒙特勒 · 西庸城堡
+  lat: 46.41
+  lng: 6.93
+  date: "2026-04"
+  category: trip
+  photo: /assets/img/travel/montreux.jpg
+  credit: Photo by Siquan
+  tags: ["Lake Geneva", "Château de Chillon", "Switzerland"]
+  tags_zh: ["日内瓦湖", "西庸城堡", "瑞士"]
+  note: "Château de Chillon reflected in the calm spring waters of Lake Geneva."
+  note_zh: "春日日内瓦湖畔宁静水面上的西庸城堡。"
+
+- name: "Aletsch Glacier"
+  name_zh: 阿莱奇冰川
+  lat: 46.44
+  lng: 8.05
+  date: "2026-04"
+  category: trip
+  photo: /assets/img/travel/aletsch.jpg
+  credit: Photo by Siquan
+  tags: ["Swiss Alps", "Glacier", "Valais"]
+  tags_zh: ["阿尔卑斯", "冰川", "瓦莱州"]
+  note: "Sweeping curve of the Great Aletsch Glacier under clear spring skies."
+  note_zh: "春日晴空下蜿蜒壮阔的阿莱奇大冰川。"
+
+- name: "Groningen"
+  name_zh: 格罗宁根北海堤坝
+  lat: 53.46
+  lng: 6.80
+  date: "2026-05"
+  category: trip
+  photo: /assets/img/travel/groningen.jpg
+  credit: Photo by Siquan
+  tags: ["Netherlands", "Wadden Sea", "Wind Turbines"]
+  tags_zh: ["荷兰", "瓦登海", "风车堤坝"]
+  note: "Sheep grazing below wind turbines along the northern Dutch dike."
+  note_zh: "荷兰北部北海堤坝上，风车与悠闲吃草的羊群。"
+
+- name: "Zeeland"
+  name_zh: 泽兰海岸
+  lat: 51.60
+  lng: 3.70
+  date: "2026-07"
+  category: trip
+  photo: /assets/img/travel/zeeland.jpg
+  credit: Photo by Siquan
+  tags: ["Netherlands", "North Sea", "Summer"]
+  tags_zh: ["荷兰", "北海", "盛夏"]
+  note: "Wide North Sea skies and summer clouds over the Zeeland coast."
+  note_zh: "盛夏泽兰北海岸辽阔的云层与沙滩。"
+
+- name: "Berlin"
+  name_zh: 柏林
+  lat: 52.52
+  lng: 13.40
+  date: "2026-07"
+  category: trip
+  photo: /assets/img/travel/berlin.jpg
+  credit: Photo by Siquan
+  tags: ["Germany", "Deutsche Bahn", "Detour"]
+  tags_zh: ["德国", "德铁囧途", "意外抵达"]
+  note: "An unplanned arrival at Berlin Hauptbahnhof after collecting every Deutsche Bahn delay."
+  note_zh: "集齐德铁 DB 全套晚点、停运与临时改道后，意外抵达的柏林中央火车站。"
+  post: /blog/2026/08/return-to-bohemia/
+
+- name: "Pilsen"
+  name_zh: 皮尔森
+  lat: 49.75
+  lng: 13.38
+  date: "2026-08"
+  category: trip
+  photo: /assets/img/travel/pilsen.jpg
+  credit: Photo by Siquan
+  tags: ["Czechia", "Bohemia", "Sunset"]
+  tags_zh: ["捷克", "波西米亚", "晚霞"]
+  note: "Pink evening clouds over Pilsen's square — water, barley, hops, and yeast."
+  note_zh: "粉色晚霞下的皮尔森广场，以及关于水、麦芽、啤酒花与酵母的啤酒故事。"
+  post: /blog/2026/08/return-to-bohemia/
+
+- name: "Abu Dhabi"
+  name_zh: 阿布扎比
+  lat: 24.41
+  lng: 54.47
+  date: "2026-09"
+  category: trip
+  photo: /assets/img/travel/abudhabi.jpg
+  credit: Photo by Siquan
+  tags: ["UAE", "Stopover", "Architecture"]
+  tags_zh: ["阿联酋", "中转奇遇", "建筑"]
+  note: "White domes of the Sheikh Zayed Grand Mosque — and an unforgettable night in a hotel lobby."
+  note_zh: "烈日下的谢赫扎耶德大清真寺洁白穹顶，以及难忘的酒店大堂过夜经历。"
+  post: /blog/2026/09/summer-2026-odyssey/
+
+- name: "Peak District"
+  name_zh: 峰区 · Bamford Edge
+  lat: 53.36
+  lng: -1.70
+  date: "2026-09"
+  category: trip
+  photo: /assets/img/travel/peakdistrict.jpg
+  credit: Photo by Siquan
+  tags: ["UK", "Hiking", "Bamford Edge"]
+  tags_zh: ["英国", "徒步", "峰区"]
+  note: "Looking down over Ladybower Reservoir and its stone viaduct from Bamford Edge."
+  note_zh: "从 Bamford Edge 俯瞰 Ladybower 水库与横跨湖面的石拱高架桥。"
+  post: /blog/2026/09/summer-2026-odyssey/
+
+- name: "Innsbruck"
+  name_zh: 因斯布鲁克
+  lat: 47.27
+  lng: 11.40
+  date: "2026-11"
+  category: trip
+  photo: /assets/img/travel/innsbruck.jpg
+  credit: Photo by Siquan
+  tags: ["Austria", "Tyrol", "Alps"]
+  tags_zh: ["奥地利", "蒂罗尔", "雪山"]
+  note: "Fresh November snow peaks emerging through alpine mist above Innsbruck."
+  note_zh: "十一月因斯布鲁克上空云雾间露出的阿尔卑斯雪峰。"

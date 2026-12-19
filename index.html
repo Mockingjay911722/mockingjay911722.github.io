@@ -2,7 +2,6 @@
 layout: default
 title: Home
 body_class: home
-preconnect: [https://commons.wikimedia.org, https://thumb.wikimedia.org]
 ---
 <section class="intro home-intro" id="intro" aria-label="Introduction">
   <img class="intro-bg" src="{{ '/assets/img/hero/home-1600.webp' | relative_url }}"
@@ -28,6 +27,7 @@ preconnect: [https://commons.wikimedia.org, https://thumb.wikimedia.org]
       <a class="btn" href="{{ '/research/' | relative_url }}"><span class="en">Research</span><span class="zh">研究</span></a>
       <a class="btn ghost" href="{{ '/cv/' | relative_url }}">CV</a>
       <a class="btn ghost" href="{{ '/travel/' | relative_url }}"><span class="en">Travel map</span><span class="zh">旅行地图</span></a>
+      <a class="btn ghost" href="{{ '/timeline/' | relative_url }}"><span class="en">Year in Review</span><span class="zh">按年份回顾</span></a>
     </div>
   </div>
 </section>
@@ -57,7 +57,10 @@ preconnect: [https://commons.wikimedia.org, https://thumb.wikimedia.org]
 <section class="life">
   <div class="section-head">
     <h2><span class="en">Off the telescope</span><span class="zh">望远镜之外</span></h2>
-    <a href="{{ '/blog/' | relative_url }}"><span class="en">All journal entries →</span><span class="zh">全部游记 →</span></a>
+    <div class="section-links">
+      <a href="{{ '/timeline/' | relative_url }}"><span class="en">Year in Review →</span><span class="zh">按年份回顾 →</span></a>
+      <a href="{{ '/blog/' | relative_url }}"><span class="en">All journal entries →</span><span class="zh">全部游记 →</span></a>
+    </div>
   </div>
   <p class="muted"><span class="en">Running, climbing, hiking, piano, languages, and travel.</span><span class="zh">长跑、攀岩、徒步、钢琴、学语言，还有旅行。</span></p>
 
@@ -67,14 +70,14 @@ preconnect: [https://commons.wikimedia.org, https://thumb.wikimedia.org]
     <div>
       <p class="eyebrow"><span class="en">Interactive atlas · {{ place_count }} places · {{ home_count }} lived</span><span class="zh">交互式地图 · {{ place_count }} 处足迹 · {{ home_count }} 城居留</span></p>
       <h3><span class="en">Explore the travel map</span><span class="zh">浏览旅行地图</span></h3>
-      <p><span class="en">Photos, coordinates, and short notes across Europe, East Asia, and Oceania — with Terrain, Satellite, and dark-sky views.</span><span class="zh">跨越欧洲、东亚与大洋洲的照片、坐标与随笔，支持素雅、地形、卫星与深色视图。</span></p>
+      <p><span class="en">Photos, coordinates, and short notes across Europe, Asia, and Oceania — with Terrain, Satellite, and dark-sky views.</span><span class="zh">跨越欧洲、亚洲与大洋洲的照片、坐标与随笔，支持素雅、地形、卫星与深色视图。</span></p>
       <span class="atlas-cta"><span class="en">Open travel atlas →</span><span class="zh">打开旅行地图 →</span></span>
     </div>
     <div class="atlas-strip" aria-hidden="true">
+      <img src="{{ '/assets/img/travel/thumb/kazbegi.jpg' | relative_url }}" alt="" loading="lazy" decoding="async">
+      <img src="{{ '/assets/img/travel/thumb/lucerne.jpg' | relative_url }}" alt="" loading="lazy" decoding="async">
+      <img src="{{ '/assets/img/travel/thumb/qaidam.jpg' | relative_url }}" alt="" loading="lazy" decoding="async">
       <img src="{{ '/assets/img/travel/thumb/garze.jpg' | relative_url }}" alt="" loading="lazy" decoding="async">
-      <img src="{{ '/assets/img/travel/thumb/kyoto.jpg' | relative_url }}" alt="" loading="lazy" decoding="async">
-      <img src="{{ '/assets/img/travel/thumb/fjords.jpg' | relative_url }}" alt="" loading="lazy" decoding="async">
-      <img src="{{ '/assets/img/travel/thumb/salzkammergut.jpg' | relative_url }}" alt="" loading="lazy" decoding="async">
     </div>
   </a>
 
