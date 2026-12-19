@@ -1187,11 +1187,14 @@
     }
   }).observe(doc, { attributes: true, attributeFilter: ['data-theme', 'data-lang'] });
 
-  // Safe hash routing (e.g. /travel/#kyoto), guarded against malformed percent encoding.
-  var hashSlug = '';
-  try { hashSlug = decodeURIComponent(location.hash.slice(1)).toLowerCase().trim(); } catch (e) { hashSlug = ''; }
-  if (hashSlug) {
-    var match = places.find(function (p) { return p.slug === hashSlug; });
+  // Safe deep-linking via ?place=kyoto or #kyoto, guarded against malformed encoding.
+  var targetSlug = '';
+  try {
+    var qs = typeof URLSearchParams !== 'undefined' ? new URLSearchParams(location.search).get('place') : '';
+    targetSlug = (qs || decodeURIComponent(location.hash.slice(1))).toLowerCase().trim();
+  } catch (e) { targetSlug = ''; }
+  if (targetSlug) {
+    var match = places.find(function (p) { return p.slug === targetSlug; });
     if (match) setTimeout(function () { focusPlace(match); }, 180);
   }
 })();

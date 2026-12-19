@@ -1,0 +1,62 @@
+{%- comment -%}
+  Lonely Planet-style compact field guide rendered at the top of travel posts
+  when `guide:` is defined in front matter. Built purely from the author's own trip notes.
+{%- endcomment -%}
+{%- assign g = page.guide -%}
+{%- if g -%}
+<aside class="trip-guide" aria-label="{{ g.title | default: 'Trip field guide / 路线与攻略' }}">
+  <div class="tg-head">
+    <div>
+      <p class="tg-kicker">{{ g.kicker | default: 'FIELD NOTES · 行程速览' }}</p>
+      <h2 class="tg-title">{{ g.title | default: '路线与实用笔记' }}</h2>
+    </div>
+    {%- if g.season %}<span class="tg-pill">{{ g.season }}</span>{% endif -%}
+  </div>
+
+  {%- if g.route %}
+  <p class="tg-route">
+    <span class="tg-route-label">路线</span>
+    <span>{{ g.route }}</span>
+  </p>
+  {%- endif %}
+
+  {%- if g.items and g.items.size > 0 %}
+  <dl class="tg-grid">
+    {%- for item in g.items %}
+    <div class="tg-cell">
+      <dt>{{ item.label }}</dt>
+      <dd>{{ item.text }}</dd>
+    </div>
+    {%- endfor %}
+  </dl>
+  {%- endif %}
+
+  {%- if g.table_headers and g.table_rows %}
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          {%- for th in g.table_headers %}<th>{{ th }}</th>{% endfor -%}
+        </tr>
+      </thead>
+      <tbody>
+        {%- for row in g.table_rows %}
+        <tr>
+          {%- for cell in row %}<td>{{ cell }}</td>{% endfor -%}
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  {%- endif %}
+
+  {%- if page.map_slug %}
+  <div class="tg-foot">
+    <a class="tg-map-link" href="{{ '/travel/?place=' | append: page.map_slug | relative_url }}">
+      <span class="en">View this place on the travel map →</span>
+      <span class="zh">在旅行地图上查看地点 →</span>
+    </a>
+  </div>
+  {%- endif %}
+</aside>
+{%- endif -%}

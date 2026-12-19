@@ -289,12 +289,15 @@
   name_zh: 伦敦
   lat: 51.51
   lng: -0.13
-  date: "2017-08"
+  date: "2017-08; 2026-09"
   category: trip
   photo: /assets/img/travel/london.jpg
   credit: Photo by Siquan
-  note: "Tower Bridge."
-  note_zh: "伦敦塔桥。"
+  tags: ["Thames", "Cycling", "Night Walk"]
+  tags_zh: ["泰晤士河", "骑行", "夜步"]
+  note: "Tower Bridge, and evening walks along the Thames."
+  note_zh: "伦敦塔桥，以及晚风微凉的泰晤士河夜步。"
+  post: /blog/2026/09/summer-2026-odyssey/
 
 - name: "Cambridge"
   name_zh: 剑桥
@@ -311,12 +314,15 @@
   name_zh: 牛津
   lat: 51.75
   lng: -1.26
-  date: "2017-08"
+  date: "2017-08; 2026-09"
   category: trip
   photo: /assets/img/travel/oxford.jpg
   credit: Photo by Siquan
-  note: "The Radcliffe Camera."
-  note_zh: "拉德克利夫图书馆。"
+  tags: ["Radcliffe Camera", "Cycling", "Return Visit"]
+  tags_zh: ["拉德克利夫图书馆", "骑行", "故地重游"]
+  note: "The Radcliffe Camera, and returning nine years later."
+  note_zh: "拉德克利夫图书馆，以及九年后的故地重游。"
+  post: /blog/2026/09/summer-2026-odyssey/
 
 - name: "Edinburgh"
   name_zh: 爱丁堡
@@ -388,12 +394,15 @@
   name_zh: 布拉格
   lat: 50.08
   lng: 14.42
-  date: "2018-08"
+  date: "2018-08; 2026-08"
   category: trip
   photo: /assets/img/travel/prague.jpg
   credit: Photo by Siquan
-  note: "The National Museum."
-  note_zh: "国家博物馆。"
+  tags: ["Bohemia", "Vltava", "Dvořák & Smetana"]
+  tags_zh: ["波西米亚", "伏尔塔瓦河", "德沃夏克与斯美塔那"]
+  note: "Returning eight years later for dawn on Charles Bridge and the statues of Tycho Brahe & Kepler."
+  note_zh: "八年后重返查理大桥看日出，再访第谷与开普勒雕像。"
+  post: /blog/2026/08/return-to-bohemia/
 
 - name: "Český Krumlov"
   name_zh: 克鲁姆洛夫
@@ -561,7 +570,20 @@
   category: trip
   photo: /assets/img/travel/hulunbuir.jpg
   credit: Photo by Siquan
-  tags: ["Inner Mongolia", "Grassland", "Wetlands"]
-  tags_zh: ["内蒙古", "草原", "湿地"]
-  note: "Wetlands on the grassland."
-  note_zh: "草原上的湿地。"
+  tags: ["Inner Mongolia", "G331", "Grassland"]
+  tags_zh: ["内蒙古", "G331 国道", "草原湿地"]
+  note: "Wetlands on the grassland along a 10-day Inner Mongolia road trip."
+  note_zh: "十日内蒙古 G331 国道穿行里的草原湿地与额尔古纳日落。"
+  post: /blog/2026/08/inner-mongolia-g331/
+
+- name: "Kazbegi"
+  name_zh: 卡兹别克
+  lat: 42.66
+  lng: 44.64
+  date: "2025-06"
+  category: trip
+  tags: ["Georgia", "Caucasus", "Mountain Town"]
+  tags_zh: ["格鲁吉亚", "高加索", "雪山小镇"]
+  note: "Stepantsminda under Mount Kazbek — misty mornings, Gergeti Trinity Church, and the guide dog on the lawn."
+  note_zh: "高加索雪山下的斯特潘茨明达：云雾清晨、山顶教堂、9 点吃到 17 点的早餐与土墙上的小狗。"
+  post: /blog/2025/06/kazbegi-georgia/
