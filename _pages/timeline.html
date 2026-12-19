@@ -1,0 +1,114 @@
+---
+layout: page
+title: Year in Review
+title_zh: 按年份回顾
+permalink: /timeline/
+banner: timeline
+subtitle: "Footprints, academic milestones, and travel stories by year"
+subtitle_zh: "按年份回望走过的城市、学术节点与路上故事"
+---
+
+{% assign all_places = site.data.places %}
+{% assign total_places = all_places | size %}
+{% assign total_posts = site.posts | size %}
+{% assign years_count = site.data.milestones | size %}
+
+<div class="tl-intro">
+  <p class="muted">
+    <span class="en">{{ years_count }} years · {{ total_places }} places on the <a href="{{ '/travel/' | relative_url }}">travel atlas</a> · {{ total_posts }} journal stories. Tap any photo to locate it on the map.</span>
+    <span class="zh">{{ years_count }} 个年份切片 · <a href="{{ '/travel/' | relative_url }}">旅行地图</a>已收录 {{ total_places }} 处足迹 · {{ total_posts }} 篇游记。点击任意照片可直达地图位置。</span>
+  </p>
+</div>
+
+<nav class="tl-jump" aria-label="Jump to year / 按年份跳转">
+  {% for entry in site.data.milestones %}
+  <a class="tl-chip" href="#y-{{ entry.year }}">{{ entry.year }}</a>
+  {% endfor %}
+</nav>
+
+<div class="timeline">
+  {% for entry in site.data.milestones %}
+  {% assign y_str = entry.year | append: "" %}
+  {% assign year_places = "" | split: "" %}
+  {% for p in all_places %}
+    {% assign pdate = p.date | append: "" %}
+    {% if pdate contains y_str %}
+      {% assign year_places = year_places | push: p %}
+    {% endif %}
+  {% endfor %}
+
+  {% assign year_posts = "" | split: "" %}
+  {% for post in site.posts %}
+    {% assign py = post.date | date: "%Y" %}
+    {% if py == y_str %}
+      {% assign year_posts = year_posts | push: post %}
+    {% endif %}
+  {% endfor %}
+
+  <section class="tl-year" id="y-{{ entry.year }}">
+    <div class="tl-year-head">
+      <div class="tl-year-title">
+        <h2>{{ entry.year }}</h2>
+        <p class="tl-sub">
+          <span class="en">{{ entry.subtitle }}</span>
+          <span class="zh">{{ entry.subtitle_zh }}</span>
+        </p>
+      </div>
+      <div class="tl-counts">
+        {% if year_places.size > 0 %}
+        <span class="tl-stat"><span class="en">{{ year_places.size }} places</span><span class="zh">{{ year_places.size }} 处足迹</span></span>
+        {% endif %}
+        {% if year_posts.size > 0 %}
+        <span class="tl-stat accent"><span class="en">{{ year_posts.size }} {% if year_posts.size == 1 %}story{% else %}stories{% endif %}</span><span class="zh">{{ year_posts.size }} 篇游记</span></span>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if entry.milestones and entry.milestones.size > 0 %}
+    <ul class="tl-milestones">
+      {% for m in entry.milestones %}
+      <li>
+        <span class="tl-badge {% if m.tag == 'Academic' %}acad{% else %}trav{% endif %}">
+          <span class="en">{{ m.tag }}</span><span class="zh">{{ m.tag_zh }}</span>
+        </span>
+        <span class="tl-mtext">
+          <span class="en">{{ m.text }}</span><span class="zh">{{ m.text_zh }}</span>
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if year_posts.size > 0 %}
+    <div class="tl-posts">
+      {% for post in year_posts %}
+      <a class="tl-post-pill" href="{{ post.url | relative_url }}">
+        <span class="tl-post-date">{{ post.date | date: '%m.%d' }}</span>
+        <span class="tl-post-title">{{ post.title }}</span>
+        <span class="tl-post-arrow" aria-hidden="true">→</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if year_places.size > 0 %}
+    <div class="tl-mosaic">
+      {% for p in year_places %}
+      {% assign slug = p.name | slugify: "latin" %}
+      {% assign thumb_src = p.photo | replace: '/assets/img/travel/', '/assets/img/travel/thumb/' %}
+      <a class="tl-tile" href="{{ '/travel/?place=' | append: slug | relative_url }}">
+        {% if p.photo %}
+        <img src="{{ thumb_src | relative_url }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+        {% endif %}
+        <div class="tl-tile-cap">
+          <span class="dot {{ p.category }}"></span>
+          <span class="en">{{ p.name }}</span>
+          <span class="zh">{{ p.name_zh | default: p.name }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>

@@ -1,0 +1,119 @@
+# ─────────────────────────────────────────────────────────────
+# Yearly chapters & factual academic/life milestones for /timeline/.
+# All entries are grounded in existing site CV, Research, and Travel data.
+# ─────────────────────────────────────────────────────────────
+
+- year: 2026
+  subtitle: "Leiden Observatory MSc & journeys across Europe and China"
+  subtitle_zh: "莱顿天文台硕士启程，以及横跨欧洲与中国的盛夏穿行"
+  milestones:
+    - tag: Academic
+      tag_zh: 学术
+      text: "Started MSc Astronomy (Cosmology) at Leiden Observatory — weak-lensing scattering transforms on FLAMINGO simulations."
+      text_zh: "入读莱顿天文台天文学硕士（宇宙学方向），课题聚焦 FLAMINGO 模拟弱引力透镜散射变换。"
+    - tag: Travel
+      tag_zh: 旅行
+      text: "Swiss Alps & Paris in spring, return to Prague & UK in summer, 10-day Inner Mongolia G331 road trip, and Innsbruck in autumn."
+      text_zh: "冬春瑞士阿尔卑斯与巴黎、盛夏重返布拉格与英伦、内蒙古 G331 十日穿行、深秋因斯布鲁克。"
+
+- year: 2025
+  subtitle: "BSc Graduation, Caucasus mountains & Silk Road skies"
+  subtitle_zh: "利物浦本科毕业、高加索雪山与甘青星空"
+  milestones:
+    - tag: Academic
+      tag_zh: 学术
+      text: "Completed BSc Applied Mathematics at the University of Liverpool (thesis on stellar population evolution); solar physics research internship at the Chinese Academy of Sciences."
+      text_zh: "完成利物浦大学应用数学本科学位（恒星族群演化毕设）；7 月赴中国科学院参加太阳物理科研实习。"
+    - tag: Travel
+      tag_zh: 旅行
+      text: "Kuala Lumpur in January, Georgia (Kazbegi & Tbilisi) in June, and the Gansu–Qinghai loop (Dunhuang, Qaidam Milky Way, Qinghai Lake) in autumn."
+      text_zh: "年初吉隆坡、六月格鲁吉亚（卡兹别克与第比利斯）、秋日甘青环线（敦煌、柴达木银河与青海湖）。"
+
+- year: 2024
+  subtitle: "Japan, Yunnan & Western Sichuan"
+  subtitle_zh: "日本两访、云南与川西高原"
+  milestones:
+    - tag: Academic
+      tag_zh: 学术
+      text: "Began exoplanet surface water coverage research and BSc thesis on stellar population evolution with Prof. Thijs Kouwenhoven."
+      text_zh: "跟随 Prof. Thijs Kouwenhoven 开展系外行星表面水覆盖研究与恒星族群演化本科毕设。"
+    - tag: Travel
+      tag_zh: 旅行
+      text: "Spring & autumn trips to Kyoto, Tokyo, Osaka, and Toyohashi; summer trek across Shangri-La and Garzê in western Sichuan."
+      text_zh: "春秋两访日本（京都、东京、大阪、丰桥），盛夏深入香格里拉与川西甘孜。"
+
+- year: 2023
+  subtitle: "Xi'an exchange, galaxy-cluster cosmology & Yunnan"
+  subtitle_zh: "西安交大交换、星系团宇宙学与云南冬行"
+  milestones:
+    - tag: Academic
+      tag_zh: 学术
+      text: "Completed exchange year at Xi'an Jiaotong University; developed galaxy-cluster number-count MCMC cosmology code with Dr. Denis Tramonte."
+      text_zh: "完成西安交通大学交换学年；暑期随 Dr. Denis Tramonte 编写星系团宇宙学 MCMC 推断代码。"
+    - tag: Travel
+      tag_zh: 旅行
+      text: "Winter journey to Dali and Lugu Lake; visits to Beijing, Nanjing, and Wuxi."
+      text_zh: "冬日大理与泸沽湖之行，及北京、南京、无锡短途漫游。"
+
+- year: 2022
+  subtitle: "Exchange to Xi'an & Jiangnan cities"
+  subtitle_zh: "赴西安交换与江南旧游"
+  milestones:
+    - tag: Academic
+      tag_zh: 学术
+      text: "Began exchange programme at Xi'an Jiaotong University (joined the Student Astronomy Association); summer data analysis internship at China Telecom."
+      text_zh: "开启西安交通大学交换学年（加入学生天文协会）；暑期在中国电信进行数据分析实习。"
+
+- year: 2021
+  subtitle: "Starting university in Liverpool"
+  subtitle_zh: "启程利物浦大学"
+  milestones:
+    - tag: Academic
+      tag_zh: 学术
+      text: "Started BSc Applied Mathematics at the University of Liverpool, UK."
+      text_zh: "入读英国利物浦大学应用数学本科。"
+
+- year: 2019
+  subtitle: "Nordic fjords & Russia"
+  subtitle_zh: "北欧峡湾与俄罗斯之夏"
+  milestones:
+    - tag: Travel
+      tag_zh: 旅行
+      text: "Summer journey across Saint Petersburg, Moscow, Stockholm, Copenhagen, Oslo, Helsinki, and Aurlandsfjord."
+      text_zh: "盛夏纵贯圣彼得堡、莫斯科、斯德哥尔摩、哥本哈根、奥斯陆、赫尔辛基与挪威艾于兰峡湾。"
+
+- year: 2018
+  subtitle: "Central Europe & Bohemia"
+  subtitle_zh: "中欧五城与初识波西米亚"
+  milestones:
+    - tag: Travel
+      tag_zh: 旅行
+      text: "First visit to Prague, Český Krumlov, Vienna, Salzkammergut, Budapest, and Bratislava — first hearing Dvořák and Smetana by the Vltava."
+      text_zh: "初访布拉格、克鲁姆洛夫、维也纳、萨尔茨卡默古特、布达佩斯与布拉迪斯拉发，在伏尔塔瓦河畔初识德沃夏克与斯美塔那。"
+
+- year: 2017
+  subtitle: "Across Britain & Ireland"
+  subtitle_zh: "英伦与爱尔兰环线"
+  milestones:
+    - tag: Travel
+      tag_zh: 旅行
+      text: "Summer trip through London, Cambridge, Oxford, Edinburgh, the Lake District, Belfast, Giant's Causeway, and Dublin."
+      text_zh: "暑期走过伦敦、剑桥、牛津、爱丁堡、湖区、贝尔法斯特、巨人之路与都柏林。"
+
+- year: 2016
+  subtitle: "Australia's east coast"
+  subtitle_zh: "南半球东海岸"
+  milestones:
+    - tag: Travel
+      tag_zh: 旅行
+      text: "Summer trip to Sydney and the Gold Coast."
+      text_zh: "暑期前往悉尼与黄金海岸。"
+
+- year: 2015
+  subtitle: "First glimpse of Paris"
+  subtitle_zh: "初见巴黎"
+  milestones:
+    - tag: Travel
+      tag_zh: 旅行
+      text: "Visited Paris and Notre-Dame in August 2015."
+      text_zh: "2015 年 8 月初访巴黎与巴黎圣母院。"

@@ -4,7 +4,7 @@ title: Journal
 permalink: /blog/
 ---
 {% include banner.html image="journal" title="Travel journal" title_zh="游记" sub="Stories from the road" sub_zh="路上的故事" credit="Photo by Siquan" %}
-<p class="muted"><span class="en">See where these stories happened on the <a href="{{ '/travel/' | relative_url }}">map</a>.</span><span class="zh">在<a href="{{ '/travel/' | relative_url }}">地图</a>上看它们发生在哪里。</span></p>
+<p class="muted"><span class="en">See where these stories happened on the <a href="{{ '/travel/' | relative_url }}">travel map</a>, or browse chronologically in <a href="{{ '/timeline/' | relative_url }}">Year in Review</a>.</span><span class="zh">在<a href="{{ '/travel/' | relative_url }}">旅行地图</a>上看它们发生在哪里，或前往<a href="{{ '/timeline/' | relative_url }}">按年份回顾</a>按时间线浏览。</span></p>
 <div class="post-list">
   {% for post in site.posts %}
   <a class="post-row" href="{{ post.url | relative_url }}">

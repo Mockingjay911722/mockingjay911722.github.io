@@ -39,7 +39,9 @@
   }
 
   function slugify(name) {
-    return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    var s = String(name || '');
+    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
 
   function parseSortYear(dateStr) {
@@ -53,8 +55,8 @@
   }
 
   function inferRegion(lat, lng) {
-    if (lat < 0 && lng > 100) return 'oceania';
-    if (lng >= 70 && lng <= 155 && lat >= 10) return 'asia';
+    if (lat < -10 && lng > 100) return 'oceania';
+    if (lng >= 50 && lng <= 155 && lat >= -10) return 'asia';
     if (lng >= -15 && lng <= 50 && lat >= 34) return 'europe';
     return 'other';
   }
@@ -338,7 +340,7 @@
   function regionLabel(region, zh) {
     var mapLabels = {
       europe: zh ? '欧洲' : 'Europe',
-      asia: zh ? '东亚' : 'East Asia',
+      asia: zh ? '亚洲' : 'Asia',
       oceania: zh ? '大洋洲' : 'Oceania'
     };
     return mapLabels[region] || '';
