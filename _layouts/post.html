@@ -8,7 +8,10 @@ layout: default
     <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_xmlschema | slice: 0, 10 }}</time>{% if page.location %} · 📍 {{ page.location }}{% endif %}</p>
     <h1>{{ page.title }}</h1>
   </header>{% endunless %}
-  <div class="post-body">{{ content }}</div>
+  <div class="post-body">
+    {% include trip-guide.html %}
+    {{ content }}
+  </div>
   <p class="back"><a href="{{ '/blog/' | relative_url }}">← <span class="en">All journal entries</span><span class="zh">全部游记</span></a> ·
-     <a href="{{ '/travel/' | relative_url }}"><span class="en">Travel map</span><span class="zh">旅行地图</span></a></p>
+     <a href="{% if page.map_slug %}{{ '/travel/?place=' | append: page.map_slug | relative_url }}{% else %}{{ '/travel/' | relative_url }}{% endif %}"><span class="en">Travel map</span><span class="zh">旅行地图</span></a></p>
 </article>
