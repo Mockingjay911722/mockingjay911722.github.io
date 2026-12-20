@@ -416,13 +416,13 @@
       if (p.media.length > 1) {
         var countPill = document.createElement('span');
         countPill.className = 'pop-media-count';
-        countPill.textContent = p.media.length + (zh ? ' 项影像' : ' items');
+        countPill.textContent = p.media.length + (zh ? ' 张照片' : ' items');
         btn.appendChild(countPill);
       }
 
       var zoomHint = document.createElement('span');
       zoomHint.className = 'pop-zoom-hint';
-      zoomHint.textContent = p.media.length > 1 ? (zh ? '浏览图集' : 'Open gallery') : (zh ? '查看大图' : 'Expand');
+      zoomHint.textContent = p.media.length > 1 ? (zh ? '看全部照片' : 'Open gallery') : (zh ? '查看大图' : 'Expand');
       btn.appendChild(zoomHint);
 
       btn.addEventListener('click', function () { openLightbox(p, 0); });
@@ -487,7 +487,7 @@
       postWrap.className = 'pop-story';
       var a = document.createElement('a');
       a.href = p.post;
-      a.textContent = zh ? '阅读游记 →' : 'Read the story →';
+      a.textContent = zh ? '读这篇游记 →' : 'Read the story →';
       postWrap.appendChild(a);
       body.appendChild(postWrap);
     } else if (p.media.length > 1 && (p.yt || p.video)) {
@@ -496,7 +496,7 @@
       var galBtn = document.createElement('button');
       galBtn.type = 'button';
       galBtn.className = 'pop-text-btn';
-      galBtn.textContent = zh ? ('查看全部 ' + p.media.length + ' 项影像 →') : ('View all ' + p.media.length + ' items →');
+      galBtn.textContent = zh ? ('查看全部 ' + p.media.length + ' 张照片 →') : ('View all ' + p.media.length + ' items →');
       galBtn.addEventListener('click', function () { openLightbox(p, 0); });
       openGal.appendChild(galBtn);
       body.appendChild(openGal);
@@ -505,7 +505,7 @@
     if (p.credit) {
       creditEl = document.createElement('p');
       creditEl.className = 'credit';
-      creditEl.textContent = p.credit;
+      creditEl.textContent = (zh && p.credit === 'Photo by Siquan') ? '自摄' : p.credit;
       body.appendChild(creditEl);
       var mediaBroken = root.querySelector('.pop-media.broken');
       if (mediaBroken) creditEl.hidden = true;
@@ -518,7 +518,7 @@
       foot.className = 'pop-nav';
       var prevBtn = document.createElement('button');
       prevBtn.type = 'button';
-      prevBtn.textContent = zh ? '← 上一处' : '← Prev';
+      prevBtn.textContent = zh ? '← 上一个' : '← Prev';
       prevBtn.addEventListener('click', function () { stepPlace(-1); });
 
       var counter = document.createElement('span');
@@ -527,7 +527,7 @@
 
       var nextBtn = document.createElement('button');
       nextBtn.type = 'button';
-      nextBtn.textContent = zh ? '下一处 →' : 'Next →';
+      nextBtn.textContent = zh ? '下一个 →' : 'Next →';
       nextBtn.addEventListener('click', function () { stepPlace(1); });
 
       foot.appendChild(prevBtn);
@@ -642,8 +642,8 @@
     if (statsEl) {
       statsEl.textContent = zh
         ? (visiblePlaces.length === places.length
-            ? (places.length + ' 处足迹 · ' + homes + ' 城居留 · ' + minY + '–' + maxY)
-            : ('显示 ' + visiblePlaces.length + ' / ' + places.length + ' 处'))
+            ? (places.length + ' 个地方 · 住过 ' + homes + ' 座城 · ' + minY + '–' + maxY)
+            : ('已筛选 ' + visiblePlaces.length + ' / ' + places.length + ' 个地方'))
         : (visiblePlaces.length === places.length
             ? (places.length + ' places · ' + homes + ' lived · ' + minY + '–' + maxY)
             : ('Showing ' + visiblePlaces.length + ' of ' + places.length));
@@ -652,9 +652,9 @@
     if (sortBtn) {
       var mode = sortModes[sortIndex];
       var labels = {
-        default: zh ? '排序：默认' : 'Sort: Curated',
-        newest: zh ? '排序：最新' : 'Sort: Newest',
-        name: zh ? '排序：名称' : 'Sort: A–Z'
+        default: zh ? '默认排序' : 'Sort: Curated',
+        newest: zh ? '按时间' : 'Sort: Newest',
+        name: zh ? '按名称' : 'Sort: A–Z'
       };
       sortBtn.textContent = labels[mode];
     }
@@ -988,7 +988,7 @@
     // Mode 1: Multi-photo / video gallery for this specific city.
     if (p.media.length > 1) {
       lbStripBar.hidden = false;
-      lbStripLabel.textContent = zh ? (displayName(p) + ' · 影像画廊') : (displayName(p) + ' · Gallery');
+      lbStripLabel.textContent = zh ? (displayName(p) + ' · 全部照片') : (displayName(p) + ' · Gallery');
       lbStripCount.textContent = (lbSlideIdx + 1) + ' / ' + p.media.length;
       p.media.forEach(function (item, idx) {
         var btn = document.createElement('button');
@@ -1036,7 +1036,7 @@
     var slice = visiblePlaces.slice(start, start + windowSize);
 
     lbStripBar.hidden = false;
-    lbStripLabel.textContent = zh ? '同程足迹' : 'Along the journey';
+    lbStripLabel.textContent = zh ? '更多地点' : 'Along the journey';
     lbStripCount.textContent = (curIdx + 1) + ' / ' + visiblePlaces.length;
 
     slice.forEach(function (other) {
@@ -1076,7 +1076,7 @@
     lbCoords.textContent = (p.date ? p.date + ' · ' : '') + formatCoords(p.lat, p.lng);
     lbNote.textContent = displayNote(p);
     lbNote.hidden = !lbNote.textContent;
-    lbCredit.textContent = p.credit || '';
+    lbCredit.textContent = (zh && p.credit === 'Photo by Siquan') ? '自摄' : (p.credit || '');
 
     // Frosted highlight tag pills (category + region + custom editorial tags)
     if (lbTags) {
@@ -1097,7 +1097,7 @@
 
     if (p.post) {
       lbPost.href = p.post;
-      lbPost.textContent = zh ? '阅读游记 →' : 'Read story →';
+      lbPost.textContent = zh ? '读这篇游记 →' : 'Read story →';
       lbPost.hidden = false;
     } else {
       lbPost.hidden = true;

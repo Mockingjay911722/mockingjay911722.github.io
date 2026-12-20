@@ -1,11 +1,11 @@
 ---
 layout: page
 title: Year in Review
-title_zh: 按年份回顾
+title_zh: 年度回顾
 permalink: /timeline/
 banner: timeline
 subtitle: "Footprints, academic milestones, and travel stories by year"
-subtitle_zh: "按年份回望走过的城市、学术节点与路上故事"
+subtitle_zh: "按年份回看走过的城市、学业节点与路上的故事"
 ---
 
 {% assign all_places = site.data.places %}
@@ -16,7 +16,7 @@ subtitle_zh: "按年份回望走过的城市、学术节点与路上故事"
 <div class="tl-intro">
   <p class="muted">
     <span class="en">{{ years_count }} years · {{ total_places }} places on the <a href="{{ '/travel/' | relative_url }}">travel atlas</a> · <a href="{{ '/albums/' | relative_url }}">photo albums</a> · {{ total_posts }} journal stories. Tap any photo to locate it on the map.</span>
-    <span class="zh">{{ years_count }} 个年份切片 · <a href="{{ '/travel/' | relative_url }}">旅行地图</a>已收录 {{ total_places }} 处足迹 · <a href="{{ '/albums/' | relative_url }}">摄影相册</a> · {{ total_posts }} 篇游记。点击任意照片可直达地图位置。</span>
+    <span class="zh">横跨 {{ years_count }} 年 · <a href="{{ '/travel/' | relative_url }}">旅行地图</a> {{ total_places }} 个地方 · <a href="{{ '/albums/' | relative_url }}">旅行相册</a> · {{ total_posts }} 篇游记。点任意照片即可在地图上定位。</span>
   </p>
 </div>
 
@@ -56,7 +56,7 @@ subtitle_zh: "按年份回望走过的城市、学术节点与路上故事"
       </div>
       <div class="tl-counts">
         {% if year_places.size > 0 %}
-        <span class="tl-stat"><span class="en">{{ year_places.size }} places</span><span class="zh">{{ year_places.size }} 处足迹</span></span>
+        <span class="tl-stat"><span class="en">{{ year_places.size }} places</span><span class="zh">{{ year_places.size }} 个地方</span></span>
         {% endif %}
         {% if year_posts.size > 0 %}
         <span class="tl-stat accent"><span class="en">{{ year_posts.size }} {% if year_posts.size == 1 %}story{% else %}stories{% endif %}</span><span class="zh">{{ year_posts.size }} 篇游记</span></span>
