@@ -1,27 +1,99 @@
 ---
 layout: post
-title: "重返波西米亚（2018 → 2026）：伏尔塔瓦河、第谷与意外的柏林"
+title: "Return to Bohemia (2018 → 2026): the Vltava, Tycho Brahe and an accidental Berlin"
+title_zh: "重返波西米亚（2018 → 2026）：伏尔塔瓦河、第谷与意外的柏林"
 location: Prague & Bohemia, Czechia
+location_zh: 捷克布拉格与波西米亚
 lang: zh
 map_slug: prague
 cover: /assets/img/travel/prague.jpg
-cover_credit: "布拉格 · 摄影：Siquan"
-excerpt: "相隔八年重返布拉格：从 2018 年伏尔塔瓦河畔的德沃夏克与斯美塔那，到 2026 年清晨反路线再访第谷和开普勒雕像的闭环；夜探高堡公墓、查理大桥的手碟乐队，以及被德铁一路带进柏林的跨德囧途。"
+cover_credit: "Prague · Photo by Siquan"
+cover_credit_zh: "布拉格 · 摄影：Siquan"
+excerpt: "Back in Prague eight years later: from Dvořák and Smetana by the Vltava in 2018 to a dawn walk in 2026 that retraced the route in reverse, past the statues of Tycho Brahe and Kepler. A night visit to Vyšehrad Cemetery, a handpan band on Charles Bridge, and a Deutsche Bahn odyssey that ended up in Berlin."
+excerpt_zh: "相隔八年重返布拉格：从 2018 年伏尔塔瓦河畔的德沃夏克与斯美塔那，到 2026 年清晨反路线再访第谷和开普勒雕像的闭环；夜探高堡公墓、查理大桥的手碟乐队，以及被德铁一路带进柏林的跨德囧途。"
 guide:
-  kicker: "FIELD NOTES · 捷克与波西米亚"
-  title: "路线与实用笔记"
-  season: "2018 年 8 月 · 2026 年 8 月重返"
-  route: "布拉格（老城 / 城堡 / 高堡） → 卡尔施塔因古堡 → 皮尔森（跨德列车绕道柏林）"
+  kicker: "FIELD NOTES · Czechia & Bohemia"
+  kicker_zh: "FIELD NOTES · 捷克与波西米亚"
+  title: "Route & practical notes"
+  title_zh: "路线与实用笔记"
+  season: "August 2018 · back in August 2026"
+  season_zh: "2018 年 8 月 · 2026 年 8 月重返"
+  route: "Prague (Old Town / Castle / Vyšehrad) → Karlštejn Castle → Pilsen (with a train detour via Berlin)"
+  route_zh: "布拉格（老城 / 城堡 / 高堡） → 卡尔施塔因古堡 → 皮尔森（跨德列车绕道柏林）"
   items:
-    - label: "布拉格日落与日出闭环"
-      text: "傍晚去布拉格城堡广场看日落（配德沃夏克），次日清晨去查理大桥伏尔塔瓦河畔等日出（配斯美塔那《伏尔塔瓦河》），再沿反路线拜访第谷与开普勒雕像、登回城堡广场。"
-    - label: "古堡、公墓与啤酒"
-      text: "延伸打卡卡尔施塔因古堡（Karlštejn）、安静而厚重的高堡公墓（Vyšehrad Cemetery，德沃夏克长眠之地），以及皮尔森（Pilsen，重温水、麦芽、啤酒花与酵母的啤酒故事）。"
-    - label: "夜色与街头音乐"
-      text: "夜晚的查理大桥常有不同风格的街头乐队演出（这次遇上一支刚去过台湾演出的手碟乐队），傍晚晚风正好吹散 37°C 白天的酷暑。"
-    - label: "德铁（DB）避坑提醒"
-      text: "坐 DB 横跨德国务必留足余量——晚点、停运、早开、中途停靠、临时更改终点可能一次体验全，做好行程被改写（甚至意外进柏林）的心理准备。"
+    - label: "A Prague sunset-to-sunrise loop"
+      label_zh: "布拉格日落与日出闭环"
+      text: "Watch the sunset from Prague Castle square in the evening (with Dvořák), then wait for sunrise by the Vltava at Charles Bridge the next morning (with Smetana's Vltava). Walk the route in reverse past the statues of Tycho Brahe and Kepler and climb back up to the castle square."
+      text_zh: "傍晚去布拉格城堡广场看日落（配德沃夏克），次日清晨去查理大桥伏尔塔瓦河畔等日出（配斯美塔那《伏尔塔瓦河》），再沿反路线拜访第谷与开普勒雕像、登回城堡广场。"
+    - label: "Castles, cemeteries and beer"
+      label_zh: "古堡、公墓与啤酒"
+      text: "Add Karlštejn Castle, the quiet and weighty Vyšehrad Cemetery (where Dvořák is buried), and Pilsen, for the story of beer from water, malt, hops and yeast."
+      text_zh: "延伸打卡卡尔施塔因古堡（Karlštejn）、安静而厚重的高堡公墓（Vyšehrad Cemetery，德沃夏克长眠之地），以及皮尔森（Pilsen，重温水、麦芽、啤酒花与酵母的啤酒故事）。"
+    - label: "Night and street music"
+      label_zh: "夜色与街头音乐"
+      text: "Charles Bridge at night often has street bands of every style (this time a handpan band that had just played in Taiwan), and the evening breeze is a relief after a 37 °C day."
+      text_zh: "夜晚的查理大桥常有不同风格的街头乐队演出（这次遇上一支刚去过台湾演出的手碟乐队），傍晚晚风正好吹散 37°C 白天的酷暑。"
+    - label: "Deutsche Bahn (DB) warning"
+      label_zh: "德铁（DB）避坑提醒"
+      text: "If you cross Germany by DB, leave plenty of slack: delays, cancellations, early departures, unscheduled stops and last-minute changes of destination may all happen on one trip. Be ready for your plans to be rewritten (even into an unplanned visit to Berlin)."
+      text_zh: "坐 DB 横跨德国务必留足余量——晚点、停运、早开、中途停靠、临时更改终点可能一次体验全，做好行程被改写（甚至意外进柏林）的心理准备。"
 ---
+
+<div class="en" markdown="1">
+
+The daytime temperature hit 37 degrees, but the evening breeze blew the heat away, carrying the scent of summer flowers, and the last summer of the year drifted slowly by as the clouds gathered and parted.
+
+## An eight-year loop by the Vltava
+
+I first got to know Dvořák and Smetana in 2018, on my first trip to Prague with my mum. I wanted to learn a bit more about the city's stories, and in *Dandu* (单读) I came across a suggestion: go and listen to some Dvořák by the Vltava. I put on my headphones and listened to it while watching the sunset at Prague Castle square, and that naturally led to the idea of watching the sunrise from Charles Bridge the next morning.
+
+That morning, by the quiet old town and the murmuring river, I listened to Smetana's *Vltava*, and also, from another episode, *Sunlight* (日光) by Sodagreen. That bright, uplifting dawn mood fit perfectly. Even without knowing the stories behind each religious statue on Charles Bridge, I left a memory of my own there.
+
+Eight years later I came back wearing the same shirt I had on when the holiday began. The sunrise and sunset hadn't changed much, but this time I was with a fun group of people. In the soft early light we walked along the Vltava again, made a detour to visit the **statues of Tycho Brahe and Kepler**, then climbed up to the castle by the reverse of my route eight years before, back to the same square, quietly closing a loop.
+
+Throughout the trip I kept running into the statues and stories of Dvořák and Smetana again, in Pilsen and on street corners: Dvořák at his lovely summer villa, Smetana standing quietly beside an unremarkable building on the Vltava. Even better, I later found out that Smetana had once visited Leiden, where I now study.
+
+> All connected.
+
+![Charles Bridge in Prague in golden dawn light](/assets/img/travel/prague-dawn.jpg)
+*Golden morning light on Charles Bridge and the Vltava: a quiet loop closed eight years later.*
+
+## Castles, a night at Vyšehrad, and Pilsen
+
+With a friend who knows the local history well, I revisited many corners of Bohemia I had missed before. In the day we went to Karlštejn Castle. At night we still had energy to spare and couldn't sleep, so we set off in the dark to explore Vyšehrad and **Vyšehrad Cemetery**.
+
+In the dark, my friend told stories of the religious wars and struggles that once took place on this land, and we reached one of the spiritual themes of the trip: Dvořák's grave. Even though I only know the surface of Bohemia's long history, that calm, heavy atmosphere really did settle on me in the night wind.
+
+Pilsen by day had a lighter rhythm. We listened to a talk about beer; in the end every flavour comes from four simple things: **Water, Barley, Hops and Yeast**. Back on Charles Bridge at night, each street performance had its own style. When I tipped a handpan band we chatted a little; they smiled and said they had just played in China, and when I asked where, the answer was Taiwan. Banknotes from all over the world mingled in their instrument case, which I found delightful.
+
+And one more magical coincidence: before boarding I saw a family friend's post about a book she'd just read, so I picked up my long-neglected copy of *The Unbearable Lightness of Being*. Opening it, I found that the four main cities that keep appearing in the book were exactly the four main places I'd ended up visiting this term, more or less by accident.
+
+![Pilsen's main square under a pink evening sky](/assets/img/travel/pilsen.jpg)
+*Pilsen's main square under a pink evening sky.*
+
+## A passing thought in the galleries
+
+Walking through galleries and churches, a question came to mind: whenever I stop in front of a painting, what is it that strikes me?
+
+> *What goes through your brain every time you see a painting, and what makes it attractive enough to arouse resonance? Perhaps the familiar scenario you encountered before that connects your memory; the common points that strike your desire; the information, the connection, the signal.*
+
+Clearing space on my phone and looking at the photos I couldn't bear to delete, I think it's the same thing. A camera never records just an image; it records signposts that later lead your memories back to you.
+
+## The DB odyssey that "invaded" Berlin
+
+Deutsche Bahn (DB) rewrote the end of the trip into an adventure of its own.
+
+As the train crossed Germany, I collected DB's full set of "classics" in a single journey: delays, cancellations, early departures, unexplained stops and last-minute changes of destination. In the end DB "escorted" me all the way into Berlin, through Aachen, Frankfurt, Halle and Leipzig, with a distant glimpse of Dresden's skyline that made me imagine what it's like and promise to go and see properly next time.
+
+![Berlin Hauptbahnhof with the DB logo](/assets/img/travel/berlin.jpg)
+*Berlin Hauptbahnhof, kept as a souvenir after DB "escorted" me all the way to Berlin.*
+
+The long waits taught me a little patience, the kind where taking a step back opens up the view. Thank you to everyone I met along the way: *Děkuji*, cheers, *Na zdraví*.
+
+We may worry about the future, but at least we are exploring the present.
+
+</div>
+<div class="zh" markdown="1">
 
 虽然白天气温飙到了 37 度，但傍晚的晚风吹散了一日的酷暑，带着夏日的鲜花气息，让这一年最后的夏天在云卷云舒里慢慢走过。
 
@@ -73,3 +145,5 @@ guide:
 在漫长的等待里反倒学到了一点「退一步海阔天空」的耐心。感恩这一路所有的相遇，*Děkuji*，干杯，*Na zdraví*。
 
 我们或许会焦虑未来，但我们至少是在探索当下的。
+
+</div>

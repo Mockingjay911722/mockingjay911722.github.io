@@ -84,7 +84,7 @@ subtitle_zh: "按年份回望走过的城市、学术节点与路上故事"
       {% for post in year_posts %}
       <a class="tl-post-pill" href="{{ post.url | relative_url }}">
         <span class="tl-post-date">{{ post.date | date: '%m.%d' }}</span>
-        <span class="tl-post-title">{{ post.title }}</span>
+        <span class="tl-post-title">{% include bi.html en=post.title zh=post.title_zh %}</span>
         <span class="tl-post-arrow" aria-hidden="true">→</span>
       </a>
       {% endfor %}

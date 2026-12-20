@@ -62,23 +62,41 @@ Siquan Chen 陈思全 的个人主页：学术（Research / CV / Publications / 
 
 YAML 注意：缩进用空格；文字里有英文冒号 `:` 时整段加引号。
 
-### 2. 写一篇游记（支持静音循环微电影头图）
-在 `_posts/` 新建 `2027-08-15-iceland.md`（文件名：`日期-英文短标题.md`，短标题会成为网址）：
+### 2. 写一篇游记（中英双语，支持静音循环微电影头图）
+在 `_posts/` 新建 `2027-08-15-iceland.md`（文件名：`日期-英文短标题.md`，短标题会成为网址）。
+不带后缀的字段写英文，带 `_zh` 的写中文；右上角「中 / EN」按钮会在两种语言间切换：
 ```markdown
 ---
 layout: post
-title: 冰岛环岛十天
+title: Ten days around Iceland
+title_zh: 冰岛环岛十天
 location: Iceland
-lang: zh                 # zh 或 en，列表里会标注“中文”
+location_zh: 冰岛
+lang: zh                 # 原文是用哪种语言写的（zh 或 en）
+excerpt: One-line English summary for the journal list.
+excerpt_zh: 列表里显示的一句话中文简介。
 cover: /assets/img/travel/iceland-1.jpg
 cover_video: /assets/video/iceland-dawn.mp4  # 可选：5-12秒静音循环短片（自动带播放/暂停按钮与减少动效回退）
-cover_credit: 摄影：Siquan
+cover_credit: Photo by Siquan
+cover_credit_zh: 摄影：Siquan
 ---
 
-正文用 Markdown 写。插图：
+<div class="en" markdown="1">
+
+English text in Markdown. Photos:
+
+![Waterfall](/assets/img/travel/iceland-2.jpg)
+
+</div>
+<div class="zh" markdown="1">
+
+中文正文用 Markdown 写。插图：
 
 ![瀑布](/assets/img/travel/iceland-2.jpg)
+
+</div>
 ```
+`<div ...>` 前后要各留一个空行。可选的 `guide:` 攻略卡片里，每个字段也都可以加 `_zh` 版本（`kicker_zh`、`title_zh`、`season_zh`、`route_zh`、`label_zh`、`text_zh`、`table_headers_zh`、`table_rows_zh`），参考现有游记。
 网址就是 `/blog/2027/08/iceland/`，可以填到地图地点的 `post` 字段里。
 
 ### 3. 更新学术信息

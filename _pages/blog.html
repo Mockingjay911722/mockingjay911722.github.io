@@ -8,11 +8,12 @@ permalink: /blog/
 <div class="post-list">
   {% for post in site.posts %}
   <a class="post-row" href="{{ post.url | relative_url }}">
-    {% if post.cover %}<img src="{{ post.cover | replace: 'width=1280', 'width=640' | relative_url }}" alt="" loading="lazy" decoding="async">{% else %}<div class="ph"><span class="ph-loc">{{ post.location | default: 'Journal' }}</span><span class="ph-date">{{ post.date | date: '%Y · %m' }}</span></div>{% endif %}
+    {% if post.cover %}<img src="{{ post.cover | replace: 'width=1280', 'width=640' | relative_url }}" alt="" loading="lazy" decoding="async">{% else %}<div class="ph"><span class="ph-loc">{% include bi.html en=post.location zh=post.location_zh %}</span><span class="ph-date">{{ post.date | date: '%Y · %m' }}</span></div>{% endif %}
     <div>
-      <p class="meta">{{ post.date | date: '%Y-%m-%d' }}{% if post.location %} · {{ post.location }}{% endif %}{% if post.lang == 'zh' %} · 中文{% endif %}{% if post.guide %} · <span class="en">Field guide</span><span class="zh">含攻略</span>{% endif %}</p>
-      <h2>{{ post.title }}</h2>
-      <p>{{ post.excerpt | strip_html | truncate: 140 }}</p>
+      <p class="meta">{{ post.date | date: '%Y-%m-%d' }}{% if post.location %} · {% include bi.html en=post.location zh=post.location_zh %}{% endif %}{% if post.guide %} · <span class="en">Field guide</span><span class="zh">含攻略</span>{% endif %}</p>
+      <h2>{% include bi.html en=post.title zh=post.title_zh %}</h2>
+      {% assign ex_en = post.excerpt | strip_html | truncate: 140 %}{% assign ex_zh = post.excerpt_zh | strip_html | truncate: 90 %}
+      <p>{% include bi.html en=ex_en zh=ex_zh %}</p>
     </div>
   </a>
   {% endfor %}

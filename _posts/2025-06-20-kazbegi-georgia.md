@@ -1,27 +1,94 @@
 ---
 layout: post
-title: "定格卡兹别克：雪山、细雨与土墙上的狗"
+title: "Framing Kazbegi: snow peaks, drizzle, and the dog on the mud wall"
+title_zh: "定格卡兹别克：雪山、细雨与土墙上的狗"
 location: Kazbegi, Georgia
+location_zh: 格鲁吉亚卡兹别克
 lang: zh
 map_slug: kazbegi
 cover: /assets/img/travel/kazbegi.jpg
-cover_credit: "卡兹别克雪山与山顶教堂 · 摄影：Siquan"
-excerpt: "在格鲁吉亚卡兹别克小居几日：亲测三家小馆、城际大巴与徒步路线笔记，以及雪山清晨里散不尽的云雾、9 点吃到 17 点的早餐与两条每天准时碰面的狗。"
+cover_credit: "Kazbegi peaks and the hilltop church · Photo by Siquan"
+cover_credit_zh: "卡兹别克雪山与山顶教堂 · 摄影：Siquan"
+excerpt: "A few slow days in Kazbegi, Georgia: three tried-and-tested cafés, the intercity bus and two trails, plus misty mornings under the snow peaks, breakfast served from 9 to 5, and two dogs we met every single day."
+excerpt_zh: "在格鲁吉亚卡兹别克小居几日：亲测三家小馆、城际大巴与徒步路线笔记，以及雪山清晨里散不尽的云雾、9 点吃到 17 点的早餐与两条每天准时碰面的狗。"
 guide:
-  kicker: "FIELD NOTES · 格鲁吉亚卡兹别克"
-  title: "路线与实用笔记"
-  season: "2025 年 6 月"
-  route: "第比利斯（Tbilisi） → 卡兹别克 / 斯特潘茨明达（Stepantsminda）"
+  kicker: "FIELD NOTES · Kazbegi, Georgia"
+  kicker_zh: "FIELD NOTES · 格鲁吉亚卡兹别克"
+  title: "Route & practical notes"
+  title_zh: "路线与实用笔记"
+  season: "June 2025"
+  season_zh: "2025 年 6 月"
+  route: "Tbilisi → Kazbegi / Stepantsminda"
+  route_zh: "第比利斯（Tbilisi） → 卡兹别克 / 斯特潘茨明达（Stepantsminda）"
   items:
-    - label: "交通 · Getting There"
-      text: "从第比利斯（143 Akaki Tsereteli Ave）坐城际大巴直达卡兹别克（ს3, Stepantsminda），班次较多，空间略拥挤，大件行李需另收费，但整体靠谱。镇上小居期间，进山徒步多是遇到同路人拼车出发，没拼上就在镇里发呆。"
-    - label: "住宿 · Where to Stay"
-      text: "除第一晚提前订好外，之后都是在镇上散步时看到哪家小屋有意思便现场预订，不少民宿房间自带格鲁吉亚红酒。小提醒：临时续住记得和房东当面确认登记，避免撞房。"
-    - label: "餐饮 · Eating"
-      text: "亲测三家：Restaurant Tiba（Marjanishvili, Stepantsminda 4701，几乎天天当食堂）；Restaurant Cozy Corner（Mtskheta-Stepantsminda-Larsi 125km，烤肉拼盘，可沿河户外坐，室内有一整面贴满各国货币的墙）；Lunch Time Kazbegi（回第比利斯巴士站旁，一份至今回味的沙威玛）。"
-    - label: "徒步 · Trails"
-      text: "Hot chocolate line 与 Juta line，两条路线在 AllTrails 和两步路都能搜到轨迹。"
+    - label: "Getting there"
+      label_zh: "交通 · Getting There"
+      text: "Intercity buses run straight from Tbilisi (143 Akaki Tsereteli Ave) to Kazbegi (ს3, Stepantsminda). They're frequent and reliable, if a bit cramped, and large luggage costs extra. Once in town, we mostly shared a ride to the trailheads with whoever was heading the same way; if nobody was, we just lazed around the village."
+      text_zh: "从第比利斯（143 Akaki Tsereteli Ave）坐城际大巴直达卡兹别克（ს3, Stepantsminda），班次较多，空间略拥挤，大件行李需另收费，但整体靠谱。镇上小居期间，进山徒步多是遇到同路人拼车出发，没拼上就在镇里发呆。"
+    - label: "Where to stay"
+      label_zh: "住宿 · Where to Stay"
+      text: "Apart from the first night, I booked each guesthouse on the spot after spotting it on an evening walk. Many rooms come with a bottle of Georgian wine. Tip: if you extend your stay at short notice, confirm it with the host in person so your room isn't given away."
+      text_zh: "除第一晚提前订好外，之后都是在镇上散步时看到哪家小屋有意思便现场预订，不少民宿房间自带格鲁吉亚红酒。小提醒：临时续住记得和房东当面确认登记，避免撞房。"
+    - label: "Eating"
+      label_zh: "餐饮 · Eating"
+      text: "Three tried and tested: Restaurant Tiba (Marjanishvili, Stepantsminda 4701), practically my canteen; Restaurant Cozy Corner (Mtskheta-Stepantsminda-Larsi 125km) for the grilled-meat platter, with riverside seats outside and a wall covered in banknotes from around the world inside; and Lunch Time Kazbegi next to the bus station back to Tbilisi, for a shawarma I still think about."
+      text_zh: "亲测三家：Restaurant Tiba（Marjanishvili, Stepantsminda 4701，几乎天天当食堂）；Restaurant Cozy Corner（Mtskheta-Stepantsminda-Larsi 125km，烤肉拼盘，可沿河户外坐，室内有一整面贴满各国货币的墙）；Lunch Time Kazbegi（回第比利斯巴士站旁，一份至今回味的沙威玛）。"
+    - label: "Trails"
+      label_zh: "徒步 · Trails"
+      text: "The Hot Chocolate line and the Juta line. You'll find GPS tracks for both on AllTrails and 2bulu."
+      text_zh: "Hot chocolate line 与 Juta line，两条路线在 AllTrails 和两步路都能搜到轨迹。"
 ---
+
+<div class="en" markdown="1">
+
+## Food, lodging and a few small episodes
+
+Life in Kazbegi was so slow it barely needed a plan. **Restaurant Tiba** became the canteen I showed up at almost every day. Once we arrived late and only one table and the bar were left; a German and Iranian couple who'd got there just before us kindly invited us to share their table, and we hit it off. I still feel lucky and grateful for that, and we're still in touch. When I wanted a change, I'd order the grilled-meat platter at **Restaurant Cozy Corner**, or grab a shawarma at **Lunch Time Kazbegi** by the bus station. I still haven't quite stopped thinking about it.
+
+![The leaning clock tower of the puppet theatre in Tbilisi's old town](/assets/img/travel/tbilisi.jpg)
+*The Gabriadze clock tower, passed on a street corner in Tbilisi's old town before heading north into the Caucasus.*
+
+Lodging followed the same easy rhythm. Apart from the first night, which I'd booked in advance, I found most places on evening strolls through the village: if a cottage looked nice, I'd knock on the door or book it right there. In some guesthouses the host had left a bottle of Georgian wine waiting in the room.
+
+There was one fun mix-up, too. One morning we extended our stay at a guesthouse we liked, but the host forgot she'd promised us the room. In the afternoon a new group of guests arrived and we all stood at the door staring at each other. The host didn't panic in the slightest: she called a friend and found us somewhere new to stay. Relaxed, all the way through.
+
+## Notes: mornings without the mountains
+
+Every morning in Kazbegi was different.
+
+On clear days you could watch the church they call "the closest to heaven" grow sharper and brighter against the snow peaks, as the sunlight slid down from its spire to the land it stands on.
+
+If you woke earlier, or the day was wet, the whole mountain would be wrapped in thick fog. Then you might as well go back to sleep, or step out for a breath of cool morning air and wait for the mist to part and show one corner of the mountain after another. Sometimes you had to piece the scattered ridges together in your head; sometimes they slid sideways like a stage curtain. And sometimes all you got was a whole day of drizzle and clouds that never lifted, only swapped places.
+
+On those days the lanes were especially still, yet every window and every house was busy and colourful: someone taking in the laundry, someone on a balcony listening to the rain, someone sipping red wine by the window, a family gathered round the TV. The soft patter outside became the only sound in town.
+
+![A Caucasus valley with clouds drifting across the snow peaks](/assets/img/travel/kazbegi-valley.jpg)
+*Clouds drifting slowly between the ridges of a Caucasus valley.*
+
+On sunny days when we got up late, we'd open the door to find the dog that had once guided us lying quietly on the grass outside. It seemed to be enjoying the view as much as we were, every now and then rolling over in sync with us lounging by the bed. In that moment I felt I had melted into everything around me, and happiness and calm rose up together.
+
+That was what those mornings without the mountains were like. Oh, and breakfast there was served from 9 a.m. all the way to 5 p.m.
+
+Besides our guide dog, we'd also meet its "frenemy" on the way back to our room every time. Whenever they met, the dog inside the yard would jump onto a mud wall (not too high, not too low) and bark at us. It did so from our first day to the day we left. It was probably their daily ritual; the dog on the wall never actually jumped down. The first time it gave a few of us quite a scare, but we got used to it, and by the end felt we understood a little "dog".
+
+![Caucasus horses on an alpine meadow below the snow peaks](/assets/img/travel/kazbegi-horses.jpg)
+*Caucasus horses wandering freely across the Kazbegi meadows on a clear day.*
+
+## A small bit of trivia I picked up
+
+Before the trip I was confused by Kazbegi's three names: **Kazbek**, **Kazbegi** and **Stepantsminda**. After looking it up, it finally made sense:
+
+- **Kazbek**: the 5,047 m peak itself.
+- **Kazbegi**: the old name of the district, after the Kazbegi family who were prominent here in the past. In Soviet times, the town's original name, Stepantsminda, was changed to Kazbegi in the family's honour.
+- **Stepantsminda**: the Georgian government officially restored the original name in 2006.
+
+![Open meadows and snow peaks along the Juta trail](/assets/img/travel/kazbegi-juta.jpg)
+*Wide valley meadows and distant peaks along the Juta trail.*
+
+Back then the walls of the hilltop church were still covered in green cloth. I wonder what it looks like now.
+
+</div>
+<div class="zh" markdown="1">
 
 ## 食、住、行里的小插曲
 
@@ -68,3 +135,5 @@ guide:
 *Juta 徒步沿线开阔的河谷草甸与远峰。*
 
 那时山顶的教堂外墙还蒙着一层绿布，不知道如今再去，它已经变成什么模样了。
+
+</div>

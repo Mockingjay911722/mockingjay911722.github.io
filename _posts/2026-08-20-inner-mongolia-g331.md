@@ -1,24 +1,48 @@
 ---
 layout: post
-title: "内蒙古十日穿行：G331 国道上的万里原野与额尔古纳日落"
+title: "Ten days across Inner Mongolia: endless grassland on the G331 and sunset over the Ergun"
+title_zh: "内蒙古十日穿行：G331 国道上的万里原野与额尔古纳日落"
 location: Inner Mongolia, China
+location_zh: 中国内蒙古
 lang: zh
 map_slug: hulunbuir
 cover: /assets/img/travel/hulunbuir.jpg
-cover_credit: "呼伦贝尔草原上的湿地 · 摄影：Siquan"
-excerpt: "从呼和浩特一路穿行到海拉尔：十天跨越森林草原、草甸草原、典型草原与荒漠草原，沿 G331、332 国道记录下的十日路线表，以及中俄界河边一小时的《呼伦贝尔》与晚霞。"
+cover_credit: "Wetlands on the Hulunbuir grassland · Photo by Siquan"
+cover_credit_zh: "呼伦贝尔草原上的湿地 · 摄影：Siquan"
+excerpt: "From Hohhot all the way to Hailar: ten days crossing forest steppe, meadow steppe, typical steppe and desert steppe along the G331 and G332, with a day-by-day route table, and an hour of the song Hulunbuir and a sunset by the China–Russia border river."
+excerpt_zh: "从呼和浩特一路穿行到海拉尔：十天跨越森林草原、草甸草原、典型草原与荒漠草原，沿 G331、332 国道记录下的十日路线表，以及中俄界河边一小时的《呼伦贝尔》与晚霞。"
 guide:
-  kicker: "FIELD NOTES · 内蒙古十日穿行"
-  title: "十日路线表与实用笔记"
-  season: "2026 年 8 月 11 日 – 8 月 20 日"
-  route: "呼和浩特 → 乌兰察布 → 张家口 → 锡林浩特 → 阿尔山 → 柴河月亮小镇 → 额尔古纳 → 室韦 → 满洲里 → 牙克石 → 海拉尔"
+  kicker: "FIELD NOTES · Ten days in Inner Mongolia"
+  kicker_zh: "FIELD NOTES · 内蒙古十日穿行"
+  title: "Ten-day route table & practical notes"
+  title_zh: "十日路线表与实用笔记"
+  season: "11 – 20 August 2026"
+  season_zh: "2026 年 8 月 11 日 – 8 月 20 日"
+  route: "Hohhot → Ulanqab → Zhangjiakou → Xilinhot → Arxan → Chaihe Moon Town → Ergun → Shiwei → Manzhouli → Yakeshi → Hailar"
+  route_zh: "呼和浩特 → 乌兰察布 → 张家口 → 锡林浩特 → 阿尔山 → 柴河月亮小镇 → 额尔古纳 → 室韦 → 满洲里 → 牙克石 → 海拉尔"
   items:
-    - label: "主要公路 · Highways"
-      text: "一路串联 G331、302、232 / 202 与 332 国道，从南向北完整经历荒漠草原、典型草原、草甸草原到森林草原的地貌过渡。"
-    - label: "风物与餐饮 · Highlights"
-      text: "张家口中国地质博物馆（矿产与地质标本值得细看）、扎兰屯柴河月亮小镇亲测「牧原黑头羊地锅」、室韦口岸与驯鹿、满洲里马戏、牙克石手工画套娃。"
-  table_headers: ["日期", "起止点", "沿途停留 / 看点", "公路 / 备注"]
+    - label: "Highways"
+      label_zh: "主要公路 · Highways"
+      text: "The route strings together national highways G331, G302, G232 / G202 and G332, taking you from south to north through the full transition from desert steppe to typical steppe, meadow steppe and forest steppe."
+      text_zh: "一路串联 G331、302、232 / 202 与 332 国道，从南向北完整经历荒漠草原、典型草原、草甸草原到森林草原的地貌过渡。"
+    - label: "Highlights & food"
+      label_zh: "风物与餐饮 · Highlights"
+      text: "The Geological Museum of China in Zhangjiakou (the mineral and rock specimens deserve a slow look), the tried-and-tested Muyuan black-headed lamb hotpot in Chaihe Moon Town near Zalantun, the Shiwei border port and reindeer, a circus in Manzhouli, and hand-painting matryoshka dolls in Yakeshi."
+      text_zh: "张家口中国地质博物馆（矿产与地质标本值得细看）、扎兰屯柴河月亮小镇亲测「牧原黑头羊地锅」、室韦口岸与驯鹿、满洲里马戏、牙克石手工画套娃。"
+  table_headers: ["Date", "From → To", "Stops / sights", "Road / notes"]
+  table_headers_zh: ["日期", "起止点", "沿途停留 / 看点", "公路 / 备注"]
   table_rows:
+    - ["11 Aug", "Hohhot → Ulanqab", "Shitiao Mountain", "Heavy rain"]
+    - ["12 Aug", "Ulanqab → Zhangjiakou", "Geological Museum of China, Qingshui River", "Superb geology and mineral exhibits"]
+    - ["13 Aug", "Zhangjiakou → Zhenglan Banner → Xilinhot", "Dajiguan Shan (a plains volcano)", "—"]
+    - ["14 Aug", "Xilinhot → East Ujimqin Banner → Arxan", "Ejichuor salt lake", "G331 / G302"]
+    - ["15 Aug", "Arxan → Chaihe Moon Town, Zalantun", "Wusulangzi Lake, Tongxin Tianchi, Shida Wan", "Muyuan black-headed lamb hotpot"]
+    - ["16 Aug", "Chaihe Moon Town → Ergun", "Grassland wetlands along the way", "G232 / G202"]
+    - ["17 Aug", "Ergun → Shiwei", "Border port on the China–Russia river, reindeer, a show", "Sunset over the border river"]
+    - ["18 Aug", "Shiwei → Manzhouli", "Border town at night", "Circus"]
+    - ["19 Aug", "Manzhouli → Yakeshi", "Matryoshka doll workshop", "Hand-painted dolls"]
+    - ["20 Aug", "Yakeshi → Hailar", "Tuga camp", "G332, the finish"]
+  table_rows_zh:
     - ["8.11", "呼和浩特 → 乌兰察布", "石条山", "大雨"]
     - ["8.12", "乌兰察布 → 张家口", "中国地质博物馆、清水河", "地质与矿产展陈很精彩"]
     - ["8.13", "张家口 → 正蓝旗 → 锡林浩特", "大鸡冠山（平原火山）", "—"]
@@ -30,6 +54,48 @@ guide:
     - ["8.19", "满洲里 → 牙克石", "套娃体验", "手绘套娃"]
     - ["8.20", "牙克石 → 海拉尔", "图嘎营地", "G332 收官"]
 ---
+
+<div class="en" markdown="1">
+
+## Zhangjiakou and the staircase of landscapes
+
+Heading north through Zhangjiakou, the Qingshui River running through town unexpectedly reminded me of Kyoto's Kamo River. We were in too much of a hurry to walk down to the bank, but that feeling of water flowing through a city stayed with me. Nature should be shared.
+
+In Ulanqab we were caught in a downpour at Shitiao Mountain. The next day, at the Geological Museum of China in Zhangjiakou, the strange and beautiful patterns of the rock and mineral specimens kept stopping me in my tracks. Further north, the view out the window turned into a three-dimensional geography lesson: from desert steppe to typical steppe, then meadow steppe and forest steppe. In just ten days, the wheels carried us across the whole sequence.
+
+![Dajiguan Shan, a flat-topped volcano on the Xilin Gol grassland](/assets/img/travel/hulunbuir-volcano.jpg)
+*Dajiguan Shan, passed on 13 August between Zhenglan Banner and Xilinhot: a flat-topped volcano rising straight out of the grassland.*
+
+## Arxan: before the autumn colours
+
+In mid-August, Arxan hadn't yet turned to its autumn reds and golds; everything was still a deep, calm green. As we drove slowly along the valleys, flocks of sheep were scattered across the far hillsides, like white marks left on the land by some ancient civilisation.
+
+Wind swept through the feathery reeds at the edge of the wetlands, carrying something almost sacred that's hard to put into words. We passed Wusulangzi Lake, Tongxin Tianchi and Shida Wan, and a steaming pot of Muyuan black-headed lamb in Chaihe Moon Town washed away the whole day's travel.
+
+![Forest-steppe valley along the Arxan–Chaihe road](/assets/img/travel/hulunbuir-valley.jpg)
+*The full, quiet green of the valleys around Arxan and Chaihe in midsummer.*
+
+## G331, G232 and G332: a vastness your eyes have to adjust to
+
+Only once we were actually driving the **G331, G232 and G332**, the national highways that wind along the border, did I understand why people say "national roads, the backbone of a nation".
+
+> Endless plains meet the clouds; long rivers wind their way to the sea.
+
+The grassland and clouds went on without end, and so did the rivers and roads. Endless green and white blended together at the edge of sight. That completely open vastness was so wide that eyes used to city buildings needed a moment to get used to the distance.
+
+## An hour by the Ergun River
+
+The quietest and most unforgettable moment of the whole trip came beside the China–Russia border drawn by the Ergun River.
+
+On the riverbank, an elderly couple and their little grandson sang *Hulunbuir* over and over. For a full hour they repeated almost the same line, and I sat beside them listening for that whole hour without a moment of boredom, feeling a rare kind of calm.
+
+Together we watched the gloomy sky slowly turn pink in the afterglow. The last light of the sunset fell on the still water in front of us, then drifted away as the sky changed, until it vanished where the clouds met the grass.
+
+![Evening light over the Ergun River and the grassland wetlands](/assets/img/travel/hulunbuir-river.jpg)
+*The Ergun wetlands, where grassland and river meet on the horizon.*
+
+</div>
+<div class="zh" markdown="1">
 
 ## 张家口与地貌的阶梯
 
@@ -67,3 +133,5 @@ guide:
 
 ![额尔古纳河畔与草原湿地天光](/assets/img/travel/hulunbuir-river.jpg)
 *草原与河流在天际线交汇的额尔古纳湿地。*
+
+</div>
