@@ -1,15 +1,16 @@
 ---
 layout: page
 title: Curriculum Vitae
+title_zh: 简历
 permalink: /cv/
 banner: cv
 subtitle: "Education, research and skills"
-subtitle_zh: "教育、研究与技能"
+subtitle_zh: "教育背景、科研经历与技能"
 ---
 {% assign cv_file = site.static_files | where: "path", site.cv_pdf | first %}
 <p class="cv-download">
-{% if cv_file %}<a class="btn" href="{{ site.cv_pdf | relative_url }}" download>⬇ Download PDF</a>
-{% else %}<span class="btn disabled" title="Add files/Siquan_Chen_CV.pdf to enable">⬇ PDF coming soon</span>{% endif %}
+{% if cv_file %}<a class="btn" href="{{ site.cv_pdf | relative_url }}" download><span class="en">⬇ Download PDF</span><span class="zh">⬇ 下载 PDF 简历</span></a>
+{% else %}<span class="btn disabled" title="Add files/Siquan_Chen_CV.pdf to enable"><span class="en">⬇ PDF coming soon</span><span class="zh">⬇ PDF 即将上线</span></span>{% endif %}
 <span class="muted"><span class="en">Last updated Dec 2026</span><span class="zh">更新于 2026 年 12 月</span></span>
 </p>
 

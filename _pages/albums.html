@@ -1,11 +1,11 @@
 ---
 layout: page
 title: Photo Albums
-title_zh: 摄影相册
+title_zh: 旅行相册
 permalink: /albums/
 banner: albums
 subtitle: "Curated visual chapters — pick a cover to step inside"
-subtitle_zh: "按旅程策展的影像合集，点开封面进入相册细赏"
+subtitle_zh: "按旅程整理的旅行相册，点开封面翻看照片"
 extra_js: [/assets/js/albums.js]
 ---
 
@@ -18,11 +18,11 @@ extra_js: [/assets/js/albums.js]
 
 <div class="albums-shell" id="albums-shell" data-baseurl="{{ site.baseurl }}">
   <!-- View 1: Album Cover Shelf -->
-  <section class="albums-shelf" id="albums-shelf" aria-label="Photo albums / 摄影相册">
+  <section class="albums-shelf" id="albums-shelf" aria-label="Photo albums / 旅行相册">
     <div class="albums-toolbar">
       <p class="muted albums-summary">
         <span class="en">{{ album_count }} albums · {{ photo_total }} curated frames · also explore on the <a href="{{ '/travel/' | relative_url }}">travel atlas</a> or <a href="{{ '/timeline/' | relative_url }}">Year in Review</a>.</span>
-        <span class="zh">{{ album_count }} 本主题相册 · 共收录 {{ photo_total }} 张精选原片 · 也可在<a href="{{ '/travel/' | relative_url }}">旅行地图</a>或<a href="{{ '/timeline/' | relative_url }}">按年份回顾</a>中联动浏览。</span>
+        <span class="zh">共 {{ album_count }} 本相册 · {{ photo_total }} 张照片 · 也可以去<a href="{{ '/travel/' | relative_url }}">旅行地图</a>或<a href="{{ '/timeline/' | relative_url }}">年度回顾</a>里看看。</span>
       </p>
       <div class="albums-filters" id="albums-filters" role="tablist" aria-label="Filter albums by era / 按年份筛选相册">
         <button type="button" class="chip active" data-era="all" role="tab" aria-selected="true"><span class="en">All</span><span class="zh">全部</span></button>
@@ -50,7 +50,7 @@ extra_js: [/assets/js/albums.js]
           <p class="album-date">{{ a.date }}</p>
           <h2><span class="en">{{ a.title }}</span><span class="zh">{{ a.title_zh }}</span></h2>
           <p class="album-sub"><span class="en">{{ a.subtitle }}</span><span class="zh">{{ a.subtitle_zh }}</span></p>
-          <span class="album-enter"><span class="en">Open album →</span><span class="zh">进入相册 →</span></span>
+          <span class="album-enter"><span class="en">Open album →</span><span class="zh">打开相册 →</span></span>
         </div>
       </a>
       {% endfor %}
@@ -63,12 +63,12 @@ extra_js: [/assets/js/albums.js]
       <button type="button" class="album-back-btn" id="album-back">
         <span aria-hidden="true">←</span>
         <span class="en">All albums</span>
-        <span class="zh">返回全部相册</span>
+        <span class="zh">全部相册</span>
       </button>
       <div class="album-detail-actions">
         <a class="album-action-link" id="album-story-link" href="#" hidden>
           <span class="en">Read travel story →</span>
-          <span class="zh">阅读关联游记 →</span>
+          <span class="zh">读这篇游记 →</span>
         </a>
       </div>
     </div>
@@ -106,9 +106,9 @@ extra_js: [/assets/js/albums.js]
         </div>
         <p class="lb-note" id="alb-lb-note"></p>
         <div class="lb-cap-foot">
-          <span class="lb-credit"><span class="en">Photo by Siquan</span><span class="zh">摄影：Siquan</span></span>
+          <span class="lb-credit"><span class="en">Photo by Siquan</span><span class="zh">自摄</span></span>
           <div class="lb-actions">
-            <a class="lb-link" id="alb-lb-map" href="#" hidden><span class="en">Locate on map →</span><span class="zh">地图定位 →</span></a>
+            <a class="lb-link" id="alb-lb-map" href="#" hidden><span class="en">Locate on map →</span><span class="zh">在地图上看 →</span></a>
             <a class="lb-link" id="alb-lb-raw" href="#" target="_blank" rel="noopener noreferrer"><span class="en">Open original ↗</span><span class="zh">查看原图 ↗</span></a>
           </div>
         </div>
