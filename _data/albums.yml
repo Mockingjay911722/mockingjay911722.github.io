@@ -1,0 +1,565 @@
+# ─────────────────────────────────────────────────────────────
+# Curated Photo Albums for /albums/.
+# Each album displays as a cover card and opens into a full gallery + lightbox.
+# Every photo uses local EXIF-stripped assets in /assets/img/travel/.
+# ─────────────────────────────────────────────────────────────
+
+- slug: swiss-alps
+  title: "Swiss Alps & Medieval Castles"
+  title_zh: "瑞士阿尔卑斯与古堡线"
+  date: "2026"
+  era: "2026"
+  cover: /assets/img/travel/lucerne.jpg
+  subtitle: "Sea of clouds on Mount Rigi, Uetliberg fog sea, Rhine Falls, Geneva wisteria, and Aletsch Glacier."
+  subtitle_zh: "瑞吉山十年重返云海日出、玉特利山雾海灯火、莱茵瀑布、日内瓦紫藤与阿莱奇冰川。"
+  photos:
+    - src: /assets/img/travel/lucerne.jpg
+      place: "Mount Rigi & Lucerne"
+      place_zh: "卢塞恩 · 瑞吉山"
+      caption: "Winter sunrise over a sea of clouds — returning to Mount Rigi ten years later."
+      caption_zh: "十年后再见瑞吉山，冬日山顶俯瞰卢塞恩湖上空的云海日出。"
+    - src: /assets/img/travel/lucerne-2.jpg
+      place: "Mount Rigi & Lucerne"
+      place_zh: "卢塞恩 · 瑞吉山"
+      caption: "Alpenglow breaking across the snow ridge."
+      caption_zh: "晨光跃出阿尔卑斯雪山山脊的一刻。"
+    - src: /assets/img/travel/aletsch.jpg
+      place: "Aletsch Glacier"
+      place_zh: "阿莱奇冰川"
+      caption: "Sweeping curve of the Great Aletsch Glacier along Winter Hiking Line 840."
+      caption_zh: "沿 840 号冬季徒步线眺望蜿蜒壮阔的阿莱奇大冰川。"
+    - src: /assets/img/travel/lac-lioson.jpg
+      place: "Lac Lioson & Sion"
+      place_zh: "利奥松湖 · 锡永"
+      caption: "Frozen alpine tarn at Lac Lioson in April."
+      caption_zh: "四月依然冰封的利奥松湖高山冰湖。"
+    - src: /assets/img/travel/lac-lioson-pass.jpg
+      place: "Lac Lioson & Sion"
+      place_zh: "利奥松湖 · 锡永"
+      caption: "Snow-covered alpine bowl above Lac Lioson."
+      caption_zh: "四月踏雪翻越的高山雪谷。"
+    - src: /assets/img/travel/montreux.jpg
+      place: "Montreux"
+      place_zh: "蒙特勒 · 西庸城堡"
+      caption: "Château de Chillon reflected in calm Lake Geneva."
+      caption_zh: "春日日内瓦湖畔宁静水面上的西庸城堡。"
+    - src: /assets/img/travel/geneva.jpg
+      place: "Geneva"
+      place_zh: "日内瓦"
+      caption: "April wisteria blooming across Old Town Geneva."
+      caption_zh: "四月紫藤花香里的日内瓦老城。"
+    - src: /assets/img/travel/geneva-blossom.jpg
+      place: "Geneva"
+      place_zh: "日内瓦"
+      caption: "Spring cherry blossoms by Lac Léman."
+      caption_zh: "莱芒湖畔盛放的春日樱花。"
+    - src: /assets/img/travel/geneva-cern.jpg
+      place: "Geneva"
+      place_zh: "日内瓦"
+      caption: "Wandering the Immeasurable sculpture at CERN."
+      caption_zh: "CERN 标志性的物理公式丝带雕塑。"
+    - src: /assets/img/travel/zurich.jpg
+      place: "Zurich"
+      place_zh: "苏黎世"
+      caption: "Blue hour along the Limmat and Grossmünster towers."
+      caption_zh: "冬日蓝调时刻的利马特河畔与苏黎世大教堂。"
+    - src: /assets/img/travel/zurich-uetliberg.jpg
+      place: "Zurich"
+      place_zh: "苏黎世"
+      caption: "Looking across Lake Zurich to the Alps from Uetliberg."
+      caption_zh: "从玉特利山俯瞰苏黎世湖与远处的阿尔卑斯雪峰。"
+    - src: /assets/img/travel/zurich-fog.jpg
+      place: "Zurich"
+      place_zh: "苏黎世"
+      caption: "City lights glowing beneath a winter sea of fog from Uetliberg."
+      caption_zh: "冬夜玉特利山顶俯瞰雾海下泛光的苏黎世灯火。"
+    - src: /assets/img/travel/schaffhausen.jpg
+      place: "Schaffhausen & Rhine Falls"
+      place_zh: "沙夫豪森 · 莱茵瀑布"
+      caption: "Munot fortress rising above terraced vineyards after the mist cleared."
+      caption_zh: "云雾骤散后，屹立在葡萄园阶梯之上的穆诺特城堡。"
+    - src: /assets/img/travel/rheinfall.jpg
+      place: "Schaffhausen & Rhine Falls"
+      place_zh: "沙夫豪森 · 莱茵瀑布"
+      caption: "Rhine Falls thundering through heavy winter mist."
+      caption_zh: "冬日浓雾中奔腾咆哮的莱茵瀑布。"
+    - src: /assets/img/travel/schaffhausen-town.jpg
+      place: "Schaffhausen & Rhine Falls"
+      place_zh: "沙夫豪森 · 莱茵瀑布"
+      caption: "Golden twilight over Schaffhausen Old Town."
+      caption_zh: "金色暮色笼罩的沙夫豪森老城尖塔。"
+    - src: /assets/img/travel/schaffhausen-fresco.jpg
+      place: "Schaffhausen & Rhine Falls"
+      place_zh: "沙夫豪森 · 莱茵瀑布"
+      caption: "Painted Renaissance facades in Old Town Schaffhausen."
+      caption_zh: "沙夫豪森老城绘满壁画的彩绘立面。"
+    - src: /assets/img/travel/rapperswil.jpg
+      place: "Rapperswil & Kyburg"
+      place_zh: "拉珀斯维尔 · 温特图尔"
+      caption: "Schloss Rapperswil tower overlooking Lake Zurich."
+      caption_zh: "俯瞰苏黎世湖的拉珀斯维尔古堡塔楼。"
+
+- slug: netherlands-north-sea
+  title: "Netherlands & North Sea"
+  title_zh: "荷兰与北海沿岸"
+  date: "2026"
+  era: "2026"
+  cover: /assets/img/travel/schiermonnikoog.jpg
+  subtitle: "Home base in Leiden, Wadden Sea sunsets on Schiermonnikoog, Deltawerken cycling, and Amsterdam."
+  subtitle_zh: "莱顿日常、斯希蒙尼克奥赫岛渡轮日落、泽兰三角洲工程骑行与阿姆斯特丹。"
+  photos:
+    - src: /assets/img/travel/schiermonnikoog.jpg
+      place: "Schiermonnikoog"
+      place_zh: "斯希蒙尼克奥赫岛"
+      caption: "Bolting onto the return ferry deck for a blazing Wadden Sea sunset."
+      caption_zh: "返程渡轮上放下晚饭冲上甲板追到的瓦登海日落。"
+    - src: /assets/img/travel/schiermonnikoog-tide.jpg
+      place: "Schiermonnikoog"
+      place_zh: "斯希蒙尼克奥赫岛"
+      caption: "Golden dusk across the Wadden Sea tidal flats."
+      caption_zh: "金色暮光下的瓦登海滩涂与潮汐。"
+    - src: /assets/img/travel/leiden.jpg
+      place: "Leiden"
+      place_zh: "莱顿"
+      caption: "Autumn light along the quiet streets of Leiden."
+      caption_zh: "秋日午后安静的莱顿街巷。"
+    - src: /assets/img/travel/leiden-tulips.jpg
+      place: "Leiden"
+      place_zh: "莱顿"
+      caption: "Spring tulip fields blooming near Leiden."
+      caption_zh: "莱顿近郊盛开的春日郁金香花田。"
+    - src: /assets/img/travel/leiden-sunset.jpg
+      place: "Leiden"
+      place_zh: "莱顿"
+      caption: "Evening clouds glowing over Leiden."
+      caption_zh: "莱顿上空泛红的傍晚云霞。"
+    - src: /assets/img/travel/groningen.jpg
+      place: "Groningen"
+      place_zh: "格罗宁根北海堤坝"
+      caption: "Sheep grazing below wind turbines along the northern Dutch dike."
+      caption_zh: "荷兰北部北海堤坝上的风车与羊群。"
+    - src: /assets/img/travel/zeeland.jpg
+      place: "Zeeland"
+      place_zh: "泽兰 · 三角洲工程"
+      caption: "Wide summer skies over the North Sea coast."
+      caption_zh: "盛夏泽兰北海岸辽阔的云层与沙滩。"
+    - src: /assets/img/travel/zeeland-dike.jpg
+      place: "Zeeland"
+      place_zh: "泽兰 · 三角洲工程"
+      caption: "Cycling along the Deltawerken storm-surge barrier."
+      caption_zh: "骑行穿越被称为「荷兰海上长城」的三角洲防洪工程。"
+    - src: /assets/img/travel/zeeland-seal.jpg
+      place: "Zeeland"
+      place_zh: "泽兰 · 三角洲工程"
+      caption: "A wild seal resting on a Zeeland sandbar."
+      caption_zh: "在泽兰沙滩上悠闲晒太阳的野生海豹。"
+    - src: /assets/img/travel/amsterdam.jpg
+      place: "Amsterdam"
+      place_zh: "阿姆斯特丹"
+      caption: "EYE Filmmuseum atrium during IDFA in November."
+      caption_zh: "十一月阿姆斯特丹 EYE 电影博物馆与 IDFA 纪录片节。"
+
+- slug: caucasus-georgia
+  title: "Caucasus & Kazbegi"
+  title_zh: "高加索与卡兹别克"
+  date: "2025-06"
+  era: "2025"
+  cover: /assets/img/travel/kazbegi.jpg
+  post: /blog/2025/06/kazbegi-georgia/
+  subtitle: "Gergeti Trinity Church silhouetted under Mount Kazbek, shifting ridge clouds, Juta meadows, and Old Tbilisi."
+  subtitle_zh: "卡兹别克雪山下的山顶教堂、云雾平移的高加索谷地、Juta 草甸与第比利斯老城。"
+  photos:
+    - src: /assets/img/travel/kazbegi.jpg
+      place: "Kazbegi"
+      place_zh: "卡兹别克"
+      caption: "Gergeti Trinity Church silhouetted beneath sunlit Mount Kazbek."
+      caption_zh: "晨光照亮海拔 5047 米卡兹别克雪山与山顶教堂剪影。"
+    - src: /assets/img/travel/kazbegi-valley.jpg
+      place: "Kazbegi"
+      place_zh: "卡兹别克"
+      caption: "Shifting clouds moving like stage curtains across the Caucasus ridges."
+      caption_zh: "像舞台幕布般在山脊间缓缓平移的高加索云雾。"
+    - src: /assets/img/travel/kazbegi-horses.jpg
+      place: "Kazbegi"
+      place_zh: "卡兹别克"
+      caption: "Horses grazing freely on alpine meadows under Mount Kazbek."
+      caption_zh: "晴日里在雪山草甸间自在漫步的高加索马群。"
+    - src: /assets/img/travel/kazbegi-juta.jpg
+      place: "Kazbegi"
+      place_zh: "卡兹别克"
+      caption: "Open valley meadows along the Juta hiking line."
+      caption_zh: "Juta 徒步沿线开阔的河谷草甸与远峰。"
+    - src: /assets/img/travel/tbilisi.jpg
+      place: "Tbilisi"
+      place_zh: "第比利斯"
+      caption: "The leaning Gabriadze Clock Tower in Old Tbilisi."
+      caption_zh: "北上高加索前路过的第比利斯老城 Gabriadze 钟楼。"
+
+- slug: inner-mongolia
+  title: "Inner Mongolia G331"
+  title_zh: "内蒙古 G331 十日原野"
+  date: "2026-08"
+  era: "2026"
+  cover: /assets/img/travel/hulunbuir-river.jpg
+  post: /blog/2026/08/inner-mongolia-g331/
+  subtitle: "Ten days from Hohhot to Hailar across steppe volcanoes, Arxan green valleys, and Ergun River sunsets."
+  subtitle_zh: "十天从呼和浩特穿行至海拉尔：草原平顶火山、盛夏阿尔山谷地与额尔古纳湿地天光。"
+  photos:
+    - src: /assets/img/travel/hulunbuir-river.jpg
+      place: "Hulunbuir"
+      place_zh: "呼伦贝尔"
+      caption: "Ergun River wetlands where endless grassland meets the sky."
+      caption_zh: "万里原野接云天，长河弯弯向海间——额尔古纳湿地。"
+    - src: /assets/img/travel/hulunbuir.jpg
+      place: "Hulunbuir"
+      place_zh: "呼伦贝尔"
+      caption: "Meandering wetland streams across the Hulunbuir steppe."
+      caption_zh: "呼伦贝尔草原上蜿蜒伸展的湿地水系。"
+    - src: /assets/img/travel/hulunbuir-volcano.jpg
+      place: "Hulunbuir"
+      place_zh: "呼伦贝尔"
+      caption: "Dajiguanshan — a flat-topped volcano rising from the Xilin Gol plains."
+      caption_zh: "正蓝旗至锡林浩特沿线平地而起的大鸡冠山平顶火山。"
+    - src: /assets/img/travel/hulunbuir-valley.jpg
+      place: "Hulunbuir"
+      place_zh: "呼伦贝尔"
+      caption: "Deep summer green across the Arxan and Chaihe valleys."
+      caption_zh: "尚未层林尽染的盛夏阿尔山与柴河谷地。"
+
+- slug: silk-road-stars
+  title: "Silk Road & Milky Way"
+  title_zh: "甘青环线与暗夜星空"
+  date: "2025-09 – 2025-10"
+  era: "2025"
+  cover: /assets/img/travel/qaidam.jpg
+  subtitle: "Crystal-clear Milky Way over the Qaidam Basin, Dunhuang desert night skies, and early snow at Qinghai Lake."
+  subtitle_zh: "柴达木盆地澄澈银河、敦煌大漠星空与十月初雪覆盖的青海湖高原。"
+  photos:
+    - src: /assets/img/travel/qaidam.jpg
+      place: "Qaidam Basin"
+      place_zh: "柴达木盆地"
+      caption: "The Milky Way rising cleanly above the Qaidam Basin."
+      caption_zh: "柴达木盆地澄澈无比的夜空与银河。"
+    - src: /assets/img/travel/dunhuang.jpg
+      place: "Dunhuang"
+      place_zh: "敦煌"
+      caption: "Clear desert starfield above Dunhuang."
+      caption_zh: "敦煌晴朗透彻的大漠星空。"
+    - src: /assets/img/travel/qinghailake.jpg
+      place: "Qinghai Lake"
+      place_zh: "青海湖"
+      caption: "Early October snow dusting the plateau hills."
+      caption_zh: "十月初雪覆盖山脊的青海湖高原。"
+    - src: /assets/img/travel/qinghailake-2.jpg
+      place: "Qinghai Lake"
+      place_zh: "青海湖"
+      caption: "Sapphire horizon stretching across Qinghai Lake."
+      caption_zh: "蔚蓝开阔的青海湖湖面与天际线。"
+
+- slug: yunnan-sichuan
+  title: "Yunnan & Western Sichuan"
+  title_zh: "云南与川西高原"
+  date: "2023 – 2024"
+  era: "2024"
+  cover: /assets/img/travel/garze.jpg
+  subtitle: "Alpine lakes and rhododendrons in Garzê, Shangri-La skies, Jingmai tea forests, Dali, and Lugu Lake."
+  subtitle_zh: "川西甘孜的雪山湖泊与高原杜鹃、香格里拉、景迈古茶林、大理与泸沽湖。"
+  photos:
+    - src: /assets/img/travel/garze.jpg
+      place: "Garzê, Sichuan"
+      place_zh: "甘孜"
+      caption: "Mountains and an emerald valley lake in western Sichuan."
+      caption_zh: "川西的雪山、草甸与碧绿高山湖。"
+    - src: /assets/img/travel/garze-flowers.jpg
+      place: "Garzê, Sichuan"
+      place_zh: "甘孜"
+      caption: "Purple alpine rhododendrons carpeting the high valley slope."
+      caption_zh: "漫山遍野盛开的高原杜鹃花海。"
+    - src: /assets/img/travel/garze-moon.jpg
+      place: "Garzê, Sichuan"
+      place_zh: "甘孜"
+      caption: "Bright moonbeams piercing plateau clouds at night."
+      caption_zh: "高原夜空里穿透云层的清亮月光。"
+    - src: /assets/img/travel/shangrila.jpg
+      place: "Shangri-La"
+      place_zh: "香格里拉"
+      caption: "Wide blue sky on the Shangri-La plateau."
+      caption_zh: "香格里拉高原上的澄澈蓝天。"
+    - src: /assets/img/travel/jingmai.jpg
+      place: "Jingmai & Ailao Mountain"
+      place_zh: "景迈山 · 哀牢山"
+      caption: "Golden sunset breaking over the mountain cloud sea."
+      caption_zh: "景迈山与哀牢山间金色云海漫过山脊的日落。"
+    - src: /assets/img/travel/jingmai-forest.jpg
+      place: "Jingmai & Ailao Mountain"
+      place_zh: "景迈山 · 哀牢山"
+      caption: "Ancient stone stairway winding through the Jingmai tea forest."
+      caption_zh: "穿行于千年古茶林间的景迈山石阶。"
+    - src: /assets/img/travel/puer.jpg
+      place: "Pu'er"
+      place_zh: "普洱"
+      caption: "Sunbeams breaking through clouds over Pu'er."
+      caption_zh: "普洱云层里透出的一束光。"
+    - src: /assets/img/travel/dali.jpg
+      place: "Dali"
+      place_zh: "大理"
+      caption: "Temple eaves curving against a crisp winter sky."
+      caption_zh: "大理蓝天下的古建飞檐。"
+    - src: /assets/img/travel/lugu.jpg
+      place: "Lugu Lake"
+      place_zh: "泸沽湖"
+      caption: "Winter reeds swaying along the shore of Lugu Lake."
+      caption_zh: "冬日泸沽湖岸边的芦苇。"
+
+- slug: japan-seasons
+  title: "Japan Across Three Seasons"
+  title_zh: "三季日本"
+  date: "2024"
+  era: "2024"
+  cover: /assets/img/travel/kyoto-winter.jpg
+  post: /blog/2024/04/getting-lost-in-kyoto/
+  subtitle: "Spring alleys in Kyoto, Shinjuku neon, Osaka skyline sunsets, and December maple leaves before first snow."
+  subtitle_zh: "春日京都小巷、新宿霓虹、大阪阿倍野日落，以及十二月初雪前飘落溪水的红叶。"
+  photos:
+    - src: /assets/img/travel/kyoto-winter.jpg
+      place: "Kyoto"
+      place_zh: "京都"
+      caption: "Fallen maple leaves drifting on a quiet garden stream, December 2024."
+      caption_zh: "2024 年 12 月冬初重返京都，庭院溪水里飘落的红叶。"
+    - src: /assets/img/travel/kyoto.jpg
+      place: "Kyoto"
+      place_zh: "京都"
+      caption: "Quiet spring lanes found off the map near Fushimi Inari."
+      caption_zh: "伏见稻荷附近迷路闯进的安静春日街区。"
+    - src: /assets/img/travel/tokyo.jpg
+      place: "Tokyo"
+      place_zh: "东京"
+      caption: "Neon night streets of Shinjuku."
+      caption_zh: "新宿的霓虹夜街。"
+    - src: /assets/img/travel/japan-trip.jpg
+      place: "Osaka"
+      place_zh: "大阪"
+      caption: "Sunset over the Osaka skyline with Abeno Harukas."
+      caption_zh: "城市上空的日落与阿倍野 Harukas 天际线。"
+    - src: /assets/img/travel/toyohashi.jpg
+      place: "Toyohashi"
+      place_zh: "丰桥"
+      caption: "Evening glow along the Pacific coast."
+      caption_zh: "太平洋海边的傍晚日落。"
+
+- slug: bohemia-central-europe
+  title: "Bohemia, Paris & Tyrol"
+  title_zh: "波西米亚、巴黎与蒂罗尔"
+  date: "2015 – 2026"
+  era: "2026"
+  cover: /assets/img/travel/prague-dawn.jpg
+  post: /blog/2026/08/return-to-bohemia/
+  subtitle: "Returning to Prague after eight years, Pilsen sunsets, restored Notre-Dame at night, and Innsbruck snow peaks."
+  subtitle_zh: "八年后重返布拉格查理大桥日出、皮尔森晚霞、夜色重开的巴黎圣母院与因斯布鲁克雪峰。"
+  photos:
+    - src: /assets/img/travel/prague-dawn.jpg
+      place: "Prague"
+      place_zh: "布拉格"
+      caption: "Golden dawn over Charles Bridge — an eight-year loop completed."
+      caption_zh: "2026 年 8 月清晨查理大桥的金色晨光，完成相隔八年的闭环。"
+    - src: /assets/img/travel/prague.jpg
+      place: "Prague"
+      place_zh: "布拉格"
+      caption: "Red rooftops and spires of Prague across the Vltava."
+      caption_zh: "伏尔塔瓦河畔的布拉格红屋顶与尖塔。"
+    - src: /assets/img/travel/pilsen.jpg
+      place: "Pilsen"
+      place_zh: "皮尔森"
+      caption: "Pink evening clouds over Pilsen's main square."
+      caption_zh: "傍晚粉色晚霞下的皮尔森广场。"
+    - src: /assets/img/travel/berlin.jpg
+      place: "Berlin"
+      place_zh: "柏林"
+      caption: "An unplanned arrival at Berlin Hauptbahnhof courtesy of Deutsche Bahn."
+      caption_zh: "集齐德铁 DB 全套晚点与改道后意外抵达的柏林中央火车站。"
+    - src: /assets/img/travel/innsbruck.jpg
+      place: "Innsbruck"
+      place_zh: "因斯布鲁克"
+      caption: "Fresh November snow emerging through alpine mist."
+      caption_zh: "十一月因斯布鲁克云雾间露出的阿尔卑斯雪峰。"
+    - src: /assets/img/travel/innsbruck-peaks.jpg
+      place: "Innsbruck"
+      place_zh: "因斯布鲁克"
+      caption: "Jagged Karwendel snow peaks above Tyrol."
+      caption_zh: "锯齿般冷峻的卡尔文德尔雪峰。"
+    - src: /assets/img/travel/innsbruck-summit.jpg
+      place: "Innsbruck"
+      place_zh: "因斯布鲁克"
+      caption: "Summit cross panorama under deep November blue skies."
+      caption_zh: "蒂罗尔晴空下的山顶十字架与群峰远眺。"
+    - src: /assets/img/travel/paris-notredame.jpg
+      place: "Paris"
+      place_zh: "巴黎"
+      caption: "Restored Notre-Dame illuminated at night, April 2026."
+      caption_zh: "2026 年 4 月夜色中修缮重开的巴黎圣母院。"
+    - src: /assets/img/travel/paris.jpg
+      place: "Paris"
+      place_zh: "巴黎"
+      caption: "First visit to Notre-Dame in August 2015."
+      caption_zh: "2015 年 8 月初见的巴黎圣母院。"
+    - src: /assets/img/travel/salzkammergut.jpg
+      place: "Salzkammergut"
+      place_zh: "萨尔茨卡默古特"
+      caption: "Alpine lakes between St. Wolfgang and Hallstatt."
+      caption_zh: "圣沃尔夫冈到哈尔施塔特之间的湖光山色。"
+    - src: /assets/img/travel/krumlov.jpg
+      place: "Český Krumlov"
+      place_zh: "克鲁姆洛夫"
+      caption: "Red roofs and the painted castle tower."
+      caption_zh: "克鲁姆洛夫的红屋顶与城堡塔楼。"
+    - src: /assets/img/travel/vienna.jpg
+      place: "Vienna"
+      place_zh: "维也纳"
+      caption: "The Hofburg Palace in Vienna."
+      caption_zh: "维也纳霍夫堡皇宫。"
+    - src: /assets/img/travel/budapest.jpg
+      place: "Budapest"
+      place_zh: "布达佩斯"
+      caption: "Matthias Church overlooking the Danube."
+      caption_zh: "多瑙河畔的马加什教堂。"
+
+- slug: britain-ireland
+  title: "Britain & Ireland"
+  title_zh: "英伦与爱尔兰"
+  date: "2017 – 2026"
+  era: "2026"
+  cover: /assets/img/travel/peakdistrict.jpg
+  post: /blog/2026/09/summer-2026-odyssey/
+  subtitle: "Four undergrad years in Liverpool, Bamford Edge in the Peak District, monochrome Thames, Oxford, and Giant's Causeway."
+  subtitle_zh: "利物浦本科四年、峰区 Bamford Edge、黑白泰晤士河、牛津重游与北爱巨人之路。"
+  photos:
+    - src: /assets/img/travel/peakdistrict.jpg
+      place: "Peak District"
+      place_zh: "峰区 · Bamford Edge"
+      caption: "Looking down over Ladybower Reservoir and its stone viaduct from Bamford Edge."
+      caption_zh: "从 Bamford Edge 俯瞰 Ladybower 水库与石拱高架桥。"
+    - src: /assets/img/travel/liverpool.jpg
+      place: "Liverpool"
+      place_zh: "利物浦"
+      caption: "The Royal Liver Building along the Mersey waterfront."
+      caption_zh: "默西河畔的皇家利物大厦——读数学四年的熟悉风景。"
+    - src: /assets/img/travel/london-mono.jpg
+      place: "London"
+      place_zh: "伦敦"
+      caption: "Monochrome skyline along the Thames, September 2026."
+      caption_zh: "2026 年 9 月黑白影调下的泰晤士河天际线。"
+    - src: /assets/img/travel/london.jpg
+      place: "London"
+      place_zh: "伦敦"
+      caption: "Tower Bridge over the Thames."
+      caption_zh: "泰晤士河上的伦敦塔桥。"
+    - src: /assets/img/travel/oxford-street.jpg
+      place: "Oxford"
+      place_zh: "牛津"
+      caption: "Oxford High Street bathed in late-summer light, 2026."
+      caption_zh: "九年后重游，夏末晴光里的牛津高街。"
+    - src: /assets/img/travel/oxford.jpg
+      place: "Oxford"
+      place_zh: "牛津"
+      caption: "The Radcliffe Camera in Oxford."
+      caption_zh: "牛津拉德克利夫图书馆。"
+    - src: /assets/img/travel/cambridge.jpg
+      place: "Cambridge"
+      place_zh: "剑桥"
+      caption: "King's College Chapel."
+      caption_zh: "剑桥国王学院礼拜堂。"
+    - src: /assets/img/travel/edinburgh.jpg
+      place: "Edinburgh"
+      place_zh: "爱丁堡"
+      caption: "Looking out over Edinburgh from the castle."
+      caption_zh: "从爱丁堡城堡俯瞰整座古城。"
+    - src: /assets/img/travel/lakedistrict.jpg
+      place: "Lake District"
+      place_zh: "湖区"
+      caption: "Summer hydrangeas along Lake Windermere."
+      caption_zh: "温德米尔湖边盛开的绣球花。"
+    - src: /assets/img/travel/causeway.jpg
+      place: "Giant's Causeway"
+      place_zh: "巨人之路"
+      caption: "Basalt cliffs along the north coast of Northern Ireland."
+      caption_zh: "北爱尔兰壮阔的玄武岩海岸。"
+
+- slug: nordic-greater-bay
+  title: "Nordic Fjords, Bay Area & Beyond"
+  title_zh: "北欧峡湾、大湾区与远方"
+  date: "2016 – 2026"
+  era: "earlier"
+  cover: /assets/img/travel/fjords.jpg
+  subtitle: "Norwegian fjord rainbows, Saint Petersburg & Stockholm, Shenzhen & Hong Kong skylines, Kuala Lumpur, and Abu Dhabi."
+  subtitle_zh: "挪威峡湾彩虹、圣彼得堡与斯德哥尔摩、深港大湾区天际线、吉隆坡日出与阿布扎比穹顶。"
+  photos:
+    - src: /assets/img/travel/fjords.jpg
+      place: "Aurlandsfjord"
+      place_zh: "艾于兰峡湾"
+      caption: "A faint rainbow arching over Aurlandsfjord in Norway."
+      caption_zh: "挪威艾于兰峡湾上方淡淡的彩虹。"
+    - src: /assets/img/travel/stpetersburg.jpg
+      place: "Saint Petersburg"
+      place_zh: "圣彼得堡"
+      caption: "Church of the Savior on Spilled Blood."
+      caption_zh: "圣彼得堡滴血大教堂。"
+    - src: /assets/img/travel/moscow.jpg
+      place: "Moscow"
+      place_zh: "莫斯科"
+      caption: "St Basil's Cathedral on Red Square."
+      caption_zh: "红场上的圣瓦西里大教堂。"
+    - src: /assets/img/travel/stockholm.jpg
+      place: "Stockholm"
+      place_zh: "斯德哥尔摩"
+      caption: "Drottningholm Palace reflected on Lake Mälaren."
+      caption_zh: "湖畔的斯德哥尔摩皇后岛宫。"
+    - src: /assets/img/travel/helsinki.jpg
+      place: "Helsinki"
+      place_zh: "赫尔辛基"
+      caption: "Looking up through the steel pipes of the Sibelius Monument."
+      caption_zh: "从西贝柳斯纪念碑仰望天空。"
+    - src: /assets/img/travel/shenzhen.jpg
+      place: "Shenzhen"
+      place_zh: "深圳"
+      caption: "Sweeping skyline avenue across Shenzhen."
+      caption_zh: "俯瞰深圳城市天际线与绿荫大道。"
+    - src: /assets/img/travel/shenzhen-night.jpg
+      place: "Shenzhen"
+      place_zh: "深圳"
+      caption: "Shenzhen illuminated at night."
+      caption_zh: "夜色流光里的深圳天际线。"
+    - src: /assets/img/travel/shenzhen-coast.jpg
+      place: "Shenzhen"
+      place_zh: "深圳"
+      caption: "Calm coastal cove and wooden boats at dusk."
+      caption_zh: "暮色里平静的海湾与渔船。"
+    - src: /assets/img/travel/guangzhou-tower.jpg
+      place: "Guangzhou"
+      place_zh: "广州"
+      caption: "Aerial view over Canton Tower and the Pearl River."
+      caption_zh: "俯瞰广州塔与珠江新城。"
+    - src: /assets/img/travel/hongkong.jpg
+      place: "Hong Kong"
+      place_zh: "香港"
+      caption: "Late-night streets of Causeway Bay."
+      caption_zh: "深夜灯火通明的香港铜锣湾街角。"
+    - src: /assets/img/travel/kualalumpur.jpg
+      place: "Kuala Lumpur"
+      place_zh: "吉隆坡"
+      caption: "First light over the Kuala Lumpur skyline."
+      caption_zh: "一月清晨天际线上的吉隆坡日出。"
+    - src: /assets/img/travel/abudhabi.jpg
+      place: "Abu Dhabi"
+      place_zh: "阿布扎比"
+      caption: "White domes of the Sheikh Zayed Grand Mosque."
+      caption_zh: "烈日下的谢赫扎耶德大清真寺洁白穹顶。"
+    - src: /assets/img/travel/sydney.jpg
+      place: "Sydney"
+      place_zh: "悉尼"
+      caption: "St Mary's Cathedral in Sydney."
+      caption_zh: "悉尼圣玛丽大教堂。"
+    - src: /assets/img/travel/goldcoast.jpg
+      place: "Gold Coast"
+      place_zh: "黄金海岸"
+      caption: "A sunlit marina on Australia's Gold Coast."
+      caption_zh: "澳大利亚黄金海岸的游艇码头。"

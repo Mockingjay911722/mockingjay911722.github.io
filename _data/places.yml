@@ -167,12 +167,16 @@
   name_zh: 广州
   lat: 23.13
   lng: 113.26
-  date: "2022-01"
+  date: "2022-01; 2025-12"
   category: trip
   photo: /assets/img/travel/guangzhou.jpg
   credit: Photo by Siquan
-  note: "Guangzhou lit up at night."
-  note_zh: "夜色里的广州。"
+  gallery:
+    - photo: /assets/img/travel/guangzhou-tower.jpg
+      caption: "Aerial view over Canton Tower and the Pearl River."
+      caption_zh: "俯瞰广州塔与珠江新城。"
+  note: "Guangzhou lit up at night, and returning to the Greater Bay Area."
+  note_zh: "夜色里的广州，以及重返珠江畔。"
 
 - name: "Nanjing"
   name_zh: 南京
@@ -270,6 +274,13 @@
   category: trip
   photo: /assets/img/travel/garze.jpg
   credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/garze-flowers.jpg
+      caption: "Purple alpine rhododendrons carpeting the high valley slope."
+      caption_zh: "漫山遍野盛开的高原杜鹃花海。"
+    - photo: /assets/img/travel/garze-moon.jpg
+      caption: "Moonbeams piercing plateau clouds at night."
+      caption_zh: "高原夜空里穿透云层的清亮月光。"
   tags: ["Western Sichuan", "Alpine Lake", "Hiking"]
   tags_zh: ["川西", "高山湖泊", "徒步"]
   note: "Mountains and a green valley lake in western Sichuan."
@@ -717,14 +728,21 @@
   name_zh: 苏黎世
   lat: 47.37
   lng: 8.54
-  date: "2026-01"
+  date: "2026-01; 2026-02"
   category: trip
   photo: /assets/img/travel/zurich.jpg
   credit: Photo by Siquan
-  tags: ["Switzerland", "Blue Hour", "Limmat"]
-  tags_zh: ["瑞士", "蓝调时刻", "利马特河"]
-  note: "Blue hour along the Limmat and Grossmünster towers in winter."
-  note_zh: "冬日蓝调时刻的利马特河畔与苏黎世大教堂。"
+  gallery:
+    - photo: /assets/img/travel/zurich-uetliberg.jpg
+      caption: "View from Uetliberg over Lake Zurich and the distant Alps."
+      caption_zh: "从玉特利山俯瞰苏黎世湖与远处的阿尔卑斯雪峰。"
+    - photo: /assets/img/travel/zurich-fog.jpg
+      caption: "City lights glowing beneath a winter sea of fog from Uetliberg."
+      caption_zh: "冬夜玉特利山顶俯瞰雾海下泛光的苏黎世灯火。"
+  tags: ["Switzerland", "Uetliberg", "Limmat"]
+  tags_zh: ["瑞士", "玉特利山", "利马特河"]
+  note: "Blue hour along the Limmat and hiking Uetliberg overlooking Lake Zurich like a quiet inland sea."
+  note_zh: "冬日蓝调时刻的利马特河畔，以及俯瞰苏黎世湖与雾海灯火的玉特利山。"
 
 - name: "Mount Rigi & Lucerne"
   name_zh: 卢塞恩 · 瑞吉山
@@ -766,8 +784,8 @@
   credit: Photo by Siquan
   tags: ["Swiss Alps", "Glacier", "Valais"]
   tags_zh: ["阿尔卑斯", "冰川", "瓦莱州"]
-  note: "Sweeping curve of the Great Aletsch Glacier under clear spring skies."
-  note_zh: "春日晴空下蜿蜒壮阔的阿莱奇大冰川。"
+  note: "Sweeping curve of the Great Aletsch Glacier along Winter Hiking Line 840 (Riederalp – Moosfluh)."
+  note_zh: "沿 840 号冬季徒步线（Riederalp – Moosfluh）眺望蜿蜒壮阔的阿莱奇大冰川。"
 
 - name: "Groningen"
   name_zh: 格罗宁根北海堤坝
@@ -783,17 +801,24 @@
   note_zh: "荷兰北部北海堤坝上，风车与悠闲吃草的羊群。"
 
 - name: "Zeeland"
-  name_zh: 泽兰海岸
+  name_zh: 泽兰 · 三角洲工程
   lat: 51.60
   lng: 3.70
   date: "2026-07"
   category: trip
   photo: /assets/img/travel/zeeland.jpg
   credit: Photo by Siquan
-  tags: ["Netherlands", "North Sea", "Summer"]
-  tags_zh: ["荷兰", "北海", "盛夏"]
-  note: "Wide North Sea skies and summer clouds over the Zeeland coast."
-  note_zh: "盛夏泽兰北海岸辽阔的云层与沙滩。"
+  gallery:
+    - photo: /assets/img/travel/zeeland-dike.jpg
+      caption: "Cycling along the Deltawerken — the Great Wall of the North Sea."
+      caption_zh: "骑行穿越被称为「荷兰海上长城」的三角洲防洪工程（Deltawerken）。"
+    - photo: /assets/img/travel/zeeland-seal.jpg
+      caption: "A wild seal resting on the Zeeland sandbar."
+      caption_zh: "在泽兰沙滩上悠闲晒太阳的野生海豹。"
+  tags: ["Netherlands", "Deltawerken", "Cycling"]
+  tags_zh: ["荷兰", "三角洲工程", "骑行"]
+  note: "Cycling the Deltawerken storm-surge barrier, spotting wild seals, and wide summer skies over the North Sea."
+  note_zh: "盛夏骑行泽兰三角洲防洪工程，偶遇沙滩海豹与辽阔北海云层。"
 
 - name: "Berlin"
   name_zh: 柏林
@@ -859,6 +884,13 @@
   category: trip
   photo: /assets/img/travel/innsbruck.jpg
   credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/innsbruck-peaks.jpg
+      caption: "Jagged Karwendel snow peaks above Innsbruck."
+      caption_zh: "锯齿般冷峻的卡尔文德尔雪峰。"
+    - photo: /assets/img/travel/innsbruck-summit.jpg
+      caption: "Clear blue summit cross panorama over Tyrol."
+      caption_zh: "蒂罗尔晴空下的山顶十字架与群峰远眺。"
   tags: ["Austria", "Tyrol", "Alps"]
   tags_zh: ["奥地利", "蒂罗尔", "雪山"]
   note: "Fresh November snow peaks emerging through alpine mist above Innsbruck."
@@ -890,3 +922,132 @@
   tags_zh: ["阿姆斯特丹首马", "IDFA 纪录片节", "EYE 电影博物馆"]
   note: "Completed my first full marathon here in autumn 2026, and returned in November for IDFA at the EYE Filmmuseum."
   note_zh: "2026 年秋在这里完成人生首场全程马拉松，十一月又重返 EYE 电影博物馆打卡 IDFA 纪录片节。"
+
+# ── Synced from Siquan's Instagram archive (city-level coords; EXIF/GPS stripped) ──
+
+- name: "Shenzhen"
+  name_zh: 深圳
+  lat: 22.54
+  lng: 114.06
+  date: "2025-01; 2025-12"
+  category: trip
+  photo: /assets/img/travel/shenzhen.jpg
+  credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/shenzhen-night.jpg
+      caption: "Shenzhen skyline illuminated at night."
+      caption_zh: "夜色流光里的深圳天际线。"
+    - photo: /assets/img/travel/shenzhen-coast.jpg
+      caption: "Quiet coastal cove and wooden boats at dusk."
+      caption_zh: "暮色里平静的海湾与渔船。"
+  tags: ["Greater Bay Area", "Nanshan Half Marathon", "Skyline"]
+  tags_zh: ["大湾区", "南山半马", "城市天际线"]
+  note: "Nanshan Half Marathon, 24-hour bookstores, and memories spanning the beginning and end of my bachelor's."
+  note_zh: "深圳南山半马、不打烊书店，以及贯穿本科头尾的大湾区记忆。"
+
+- name: "Schiermonnikoog"
+  name_zh: 斯希蒙尼克奥赫岛
+  lat: 53.48
+  lng: 6.16
+  date: "2026-11"
+  category: trip
+  photo: /assets/img/travel/schiermonnikoog.jpg
+  credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/schiermonnikoog-tide.jpg
+      caption: "Golden dusk across the Wadden Sea mudflats."
+      caption_zh: "金色暮光下的瓦登海滩涂与潮汐。"
+  tags: ["Wadden Sea", "Cycling", "Ferry Sunset"]
+  tags_zh: ["瓦登海", "骑行", "渡轮日落"]
+  note: "Cycling Groningen – Baflo – Lauwersoog to the island, then bolting onto the return ferry deck for an unforgettable Wadden Sea sunset."
+  note_zh: "沿 Groningen – Baflo – Lauwersoog 骑行登岛，返程渡轮上放下晚饭冲上甲板追到的瓦登海绝美日落。"
+
+- name: "Geneva"
+  name_zh: 日内瓦
+  lat: 46.20
+  lng: 6.14
+  date: "2026-04"
+  category: trip
+  photo: /assets/img/travel/geneva.jpg
+  credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/geneva-blossom.jpg
+      caption: "April cherry blossoms along Lake Geneva."
+      caption_zh: "四月日内瓦湖畔盛放的春花。"
+    - photo: /assets/img/travel/geneva-cern.jpg
+      caption: "Wandering the Immeasurable sculpture at CERN."
+      caption_zh: "CERN 标志性的物理公式丝带雕塑。"
+  tags: ["Lac Léman", "Spring Blossoms", "CERN"]
+  tags_zh: ["莱芒湖", "春日花开", "CERN"]
+  note: "Tracing the shores of Lac Léman through wisteria-scented Old Town Geneva and Bourg-de-Four gelato right after exams."
+  note_zh: "考完试循着紫藤花香漫步莱芒湖畔与日内瓦老城，一路吃到 Bourg-de-Four 冰淇淋。"
+
+- name: "Lac Lioson & Sion"
+  name_zh: 利奥松湖 · 锡永
+  lat: 46.39
+  lng: 7.13
+  date: "2026-04"
+  category: trip
+  photo: /assets/img/travel/lac-lioson.jpg
+  credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/lac-lioson-pass.jpg
+      caption: "Snow-covered alpine bowl above Lac Lioson."
+      caption_zh: "四月仍被积雪覆盖的高山雪谷。"
+  tags: ["Swiss Alps", "Alpine Lake", "Winter Hike"]
+  tags_zh: ["阿尔卑斯", "高山冰湖", "踏雪徒步"]
+  note: "April flowers in the valleys and frozen alpine snow around Lac Lioson on the way to Sion and Aletsch."
+  note_zh: "山脚春花烂漫、山顶白雪皑皑的瑞士四月——从利奥松湖冰湖一路前往锡永与阿莱奇。"
+
+- name: "Schaffhausen & Rhine Falls"
+  name_zh: 沙夫豪森 · 莱茵瀑布
+  lat: 47.68
+  lng: 8.62
+  date: "2026-02"
+  category: trip
+  photo: /assets/img/travel/schaffhausen.jpg
+  credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/rheinfall.jpg
+      caption: "Rhine Falls thundering through heavy winter mist."
+      caption_zh: "冬日浓雾中奔腾咆哮的莱茵瀑布。"
+    - photo: /assets/img/travel/schaffhausen-town.jpg
+      caption: "Golden twilight over Schaffhausen Old Town after the mist lifted."
+      caption_zh: "浓雾骤散后，暮色笼罩的沙夫豪森老城尖塔。"
+    - photo: /assets/img/travel/schaffhausen-fresco.jpg
+      caption: "Painted Renaissance facades in Old Town Schaffhausen."
+      caption_zh: "沙夫豪森老城绘满壁画的彩绘立面。"
+  tags: ["Rhine Falls", "Munot Fortress", "Switzerland"]
+  tags_zh: ["莱茵瀑布", "穆诺特城堡", "瑞士"]
+  note: "Walking in heavy mist from Rhine Falls to Schaffhausen, climbing vineyard stairs to Munot just as the sky lifted like a curtain."
+  note_zh: "从浓雾中的莱茵瀑布沿河步行至沙夫豪森，顺葡萄园阶梯登上穆诺特城堡时，云雾如幕布般骤然散开。"
+
+- name: "Rapperswil & Kyburg"
+  name_zh: 拉珀斯维尔 · 温特图尔
+  lat: 47.23
+  lng: 8.82
+  date: "2026-02"
+  category: trip
+  photo: /assets/img/travel/rapperswil.jpg
+  credit: Photo by Siquan
+  tags: ["Schloss Rapperswil", "Lake Zurich", "Castles"]
+  tags_zh: ["拉珀斯维尔城堡", "苏黎世湖", "古堡线"]
+  note: "A winter castle loop from Schloss Rapperswil overlooking Lake Zurich through Winterthur and Schloss Kyburg."
+  note_zh: "从俯瞰苏黎世湖的拉珀斯维尔城堡出发，串联温特图尔与基堡古堡的冬日历史漫游。"
+
+- name: "Jingmai & Ailao Mountain"
+  name_zh: 景迈山 · 哀牢山
+  lat: 22.18
+  lng: 100.01
+  date: "2024-02"
+  category: trip
+  photo: /assets/img/travel/jingmai.jpg
+  credit: Photo by Siquan
+  gallery:
+    - photo: /assets/img/travel/jingmai-forest.jpg
+      caption: "Ancient stone steps winding through the Jingmai tea forest."
+      caption_zh: "穿行于千年古茶林间的景迈山石阶。"
+  tags: ["Yunnan", "Tea Forest", "Cloud Sea"]
+  tags_zh: ["云南", "千年古茶林", "云海日落"]
+  note: "Golden cloud-sea sunsets and ancient tea-forest trails across Jingmai and the Ailao Mountains."
+  note_zh: "景迈山古茶林与哀牢山群峰间，金色云海漫过山脊的冬日旅程。"

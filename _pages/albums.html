@@ -1,0 +1,128 @@
+---
+layout: page
+title: Photo Albums
+title_zh: 摄影相册
+permalink: /albums/
+banner: albums
+subtitle: "Curated visual chapters — pick a cover to step inside"
+subtitle_zh: "按旅程策展的影像合集，点开封面进入相册细赏"
+extra_js: [/assets/js/albums.js]
+---
+
+{% assign albums = site.data.albums %}
+{% assign album_count = albums | size %}
+{% assign photo_total = 0 %}
+{% for a in albums %}
+  {% assign photo_total = photo_total | plus: a.photos.size %}
+{% endfor %}
+
+<div class="albums-shell" id="albums-shell" data-baseurl="{{ site.baseurl }}">
+  <!-- View 1: Album Cover Shelf -->
+  <section class="albums-shelf" id="albums-shelf" aria-label="Photo albums / 摄影相册">
+    <div class="albums-toolbar">
+      <p class="muted albums-summary">
+        <span class="en">{{ album_count }} albums · {{ photo_total }} curated frames · also explore on the <a href="{{ '/travel/' | relative_url }}">travel atlas</a> or <a href="{{ '/timeline/' | relative_url }}">Year in Review</a>.</span>
+        <span class="zh">{{ album_count }} 本主题相册 · 共收录 {{ photo_total }} 张精选原片 · 也可在<a href="{{ '/travel/' | relative_url }}">旅行地图</a>或<a href="{{ '/timeline/' | relative_url }}">按年份回顾</a>中联动浏览。</span>
+      </p>
+      <div class="albums-filters" id="albums-filters" role="tablist" aria-label="Filter albums by era / 按年份筛选相册">
+        <button type="button" class="chip active" data-era="all" role="tab" aria-selected="true"><span class="en">All</span><span class="zh">全部</span></button>
+        <button type="button" class="chip" data-era="2026" role="tab" aria-selected="false">2026</button>
+        <button type="button" class="chip" data-era="2025" role="tab" aria-selected="false">2025</button>
+        <button type="button" class="chip" data-era="2024" role="tab" aria-selected="false">2024</button>
+        <button type="button" class="chip" data-era="earlier" role="tab" aria-selected="false"><span class="en">Earlier</span><span class="zh">更早</span></button>
+      </div>
+    </div>
+
+    <div class="album-grid" id="album-grid">
+      {% for a in albums %}
+      {% assign cover_thumb = a.cover | replace: '/assets/img/travel/', '/assets/img/travel/thumb/' %}
+      <a class="album-card" href="{{ '/albums/?album=' | append: a.slug | relative_url }}" data-album="{{ a.slug }}" data-era="{{ a.era }}">
+        <div class="album-cover-stack">
+          <div class="album-cover-frame">
+            <img src="{{ cover_thumb | relative_url }}" alt="{{ a.title }}" loading="lazy" decoding="async">
+            <span class="album-count-pill">
+              <span class="en">{{ a.photos.size }} photos</span>
+              <span class="zh">{{ a.photos.size }} 张</span>
+            </span>
+          </div>
+        </div>
+        <div class="album-card-body">
+          <p class="album-date">{{ a.date }}</p>
+          <h2><span class="en">{{ a.title }}</span><span class="zh">{{ a.title_zh }}</span></h2>
+          <p class="album-sub"><span class="en">{{ a.subtitle }}</span><span class="zh">{{ a.subtitle_zh }}</span></p>
+          <span class="album-enter"><span class="en">Open album →</span><span class="zh">进入相册 →</span></span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- View 2: Inside a Selected Album -->
+  <section class="album-detail" id="album-detail" hidden aria-live="polite">
+    <div class="album-detail-bar">
+      <button type="button" class="album-back-btn" id="album-back">
+        <span aria-hidden="true">←</span>
+        <span class="en">All albums</span>
+        <span class="zh">返回全部相册</span>
+      </button>
+      <div class="album-detail-actions">
+        <a class="album-action-link" id="album-story-link" href="#" hidden>
+          <span class="en">Read travel story →</span>
+          <span class="zh">阅读关联游记 →</span>
+        </a>
+      </div>
+    </div>
+
+    <header class="album-detail-head">
+      <p class="album-date" id="ad-meta"></p>
+      <h2 id="ad-title"></h2>
+      <p class="album-detail-sub" id="ad-sub"></p>
+    </header>
+
+    <div class="album-photos" id="album-photos"></div>
+
+    <nav class="album-pager" id="album-pager" aria-label="Adjacent albums / 切换相册">
+      <button type="button" class="album-pager-btn" id="album-prev-btn"></button>
+      <button type="button" class="album-pager-btn next" id="album-next-btn"></button>
+    </nav>
+  </section>
+</div>
+
+<!-- Glassmorphic Album Lightbox -->
+<div class="lightbox" id="alb-lightbox" role="dialog" aria-modal="true" aria-labelledby="alb-lb-title" hidden>
+  <div class="lb-backdrop" id="alb-lb-backdrop"></div>
+  <div class="lb-frame">
+    <button type="button" class="lb-close" id="alb-lb-close" aria-label="Close lightbox / 关闭大图">×</button>
+    <button type="button" class="lb-nav lb-prev" id="alb-lb-prev" aria-label="Previous photo / 上一张">‹</button>
+    <figure class="lb-figure lb-glass-card">
+      <div class="lb-media" id="alb-lb-media"></div>
+      <figcaption class="lb-caption">
+        <div class="lb-cap-head">
+          <div>
+            <h2 id="alb-lb-title"></h2>
+            <p class="lb-slide-cap" id="alb-lb-sub" hidden></p>
+          </div>
+          <span class="lb-coords" id="alb-lb-counter"></span>
+        </div>
+        <p class="lb-note" id="alb-lb-note"></p>
+        <div class="lb-cap-foot">
+          <span class="lb-credit"><span class="en">Photo by Siquan</span><span class="zh">摄影：Siquan</span></span>
+          <div class="lb-actions">
+            <a class="lb-link" id="alb-lb-map" href="#" hidden><span class="en">Locate on map →</span><span class="zh">地图定位 →</span></a>
+            <a class="lb-link" id="alb-lb-raw" href="#" target="_blank" rel="noopener noreferrer"><span class="en">Open original ↗</span><span class="zh">查看原图 ↗</span></a>
+          </div>
+        </div>
+      </figcaption>
+      <div class="lb-strip-bar" id="alb-lb-strip-bar" hidden>
+        <div class="lb-strip-head">
+          <span class="lb-strip-label" id="alb-lb-strip-label"></span>
+          <span class="lb-strip-count" id="alb-lb-strip-count"></span>
+        </div>
+        <div class="lb-strip" id="alb-lb-strip" role="list"></div>
+      </div>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="alb-lb-next" aria-label="Next photo / 下一张">›</button>
+  </div>
+</div>
+
+<script id="albums-data" type="application/json">{{ site.data.albums | jsonify | replace: '</', '<\/' }}</script>
