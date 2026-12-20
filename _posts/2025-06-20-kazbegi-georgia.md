@@ -35,15 +35,15 @@ guide:
       text_zh: "亲测三家：Restaurant Tiba（Marjanishvili, Stepantsminda 4701，几乎天天当食堂）；Restaurant Cozy Corner（Mtskheta-Stepantsminda-Larsi 125km，烤肉拼盘，可沿河户外坐，室内有一整面贴满各国货币的墙）；Lunch Time Kazbegi（回第比利斯巴士站旁，一份至今回味的沙威玛）。"
     - label: "Trails"
       label_zh: "徒步 · Trails"
-      text: "The Hot Chocolate line and the Juta line. You'll find GPS tracks for both on AllTrails and 2bulu."
-      text_zh: "Hot chocolate line 与 Juta line，两条路线在 AllTrails 和两步路都能搜到轨迹。"
+      text: "The Hot Chocolate trail (signposted below Gergeti church, under Mount Kazbek) and the Juta → Roshka traverse across the Chaukhi massif. You'll find GPS tracks for both on AllTrails and 2bulu."
+      text_zh: "Hot chocolate trail（教堂下有指引，在 Kazbek 山下）与 Juta → Roshka 穿越 Chaukhi 山脉的路线，两条在 AllTrails 和两步路都能搜到轨迹。"
 ---
 
 <div class="en" markdown="1">
 
 ## Food, lodging and a few small episodes
 
-Life in Kazbegi was so slow it barely needed a plan. **Restaurant Tiba** became the canteen I showed up at almost every day. Once we arrived late and only one table and the bar were left; a German and Iranian couple who'd got there just before us kindly invited us to share their table, and we hit it off. I still feel lucky and grateful for that, and we're still in touch. When I wanted a change, I'd order the grilled-meat platter at **Restaurant Cozy Corner**, or grab a shawarma at **Lunch Time Kazbegi** by the bus station. I still haven't quite stopped thinking about it.
+Life in Kazbegi was so slow it barely needed a plan. **Restaurant Tiba** became the canteen I showed up at almost every day. One evening we arrived at the same time as an Iranian and Austrian couple. They took the last table and we sat at the bar, so they came over and invited us to share their table. We hit it off (they turned out to have quite a connection with China), and we're still in touch. I still feel lucky and grateful for that. When I wanted a change, I'd order the grilled-meat platter at **Restaurant Cozy Corner**, or grab a shawarma at **Lunch Time Kazbegi** by the bus station. I still haven't quite stopped thinking about it.
 
 ![The leaning clock tower of the puppet theatre in Tbilisi's old town](/assets/img/travel/tbilisi.jpg)
 *The Gabriadze clock tower, passed on a street corner in Tbilisi's old town before heading north into the Caucasus.*
@@ -51,6 +51,28 @@ Life in Kazbegi was so slow it barely needed a plan. **Restaurant Tiba** became 
 Lodging followed the same easy rhythm. Apart from the first night, which I'd booked in advance, I found most places on evening strolls through the village: if a cottage looked nice, I'd knock on the door or book it right there. In some guesthouses the host had left a bottle of Georgian wine waiting in the room.
 
 There was one fun mix-up, too. One morning we extended our stay at a guesthouse we liked, but the host forgot she'd promised us the room. In the afternoon a new group of guests arrived and we all stood at the door staring at each other. The host didn't panic in the slightest: she called a friend and found us somewhere new to stay. Relaxed, all the way through.
+
+## Hot Chocolate ridgeline
+
+At noon we went to the bus station and set off for Kazbegi. All the way there were the grasslands, streams, snow peaks and glaciers I hadn't seen in so long. The wooden houses at the foot of the mountains and along the river made me long for that kind of country life after the city, and the mountain views were the journey I'd been waiting for.
+
+On paper our first route was "Kazbegi to Gergeti Glacier", but the trail marked below the church, the **Hot Chocolate trail**, looked more fun. As for the chocolate I'd brought, I forgot it on every hike: carefully packed, it travelled the whole loop with us still sealed.
+
+This trail under Mount Kazbek seemed to have a spirit of its own. Prometheus, chained here in the myth, still seemed to hand us a spark of fire of our own, and the day turned out lucky and full of fun. Right at the start we met an English couple who catch snakes. After a few words they walked towards us holding a bag and said they'd just show us. For a second we were startled, but "luckily" they showed us photos on a phone instead of opening the bag. We didn't really understand the Caucasian viper they were talking about until the last day, when we saw the description and specimens at the national museum.
+
+Walking on, we gradually noticed we weren't the only ones on the move: there were horses, cattle and sheep, eagles, flies (ha) and ants, along with time and nature itself. Everything in this time and space was playing the music of a rich world together. Every step, every tiny detail was a note, with its own beat and volume, expressing our moods and thoughts: heavy, solemn, tender, gentle, cheerful, bright, stirring, fiery... flowing and weaving without end. Sometimes they repeated, sometimes they rose and fell anew, wandering, lost in themselves, heading towards the endless distance. And the ending? Perhaps we won't know until the very last moment.
+
+Along the way we kept meeting a Czech couple. We each took the branches we preferred and met again at the next rest point, chatting happily every time. On the last stretch we saw a double rainbow shining against the snow peaks. After that, every rainbow on this trip lost a little of that thrill of believing it would bring good luck.
+
+On the way down, at the foot of the mountain, we came across some locals having a feast. After the usual hellos, they surprisingly invited us to walk in and drink with them. Drinking-table culture seems to be the same everywhere, though: I didn't down the tangerine liqueur they offered, but a certain someone did. Then, when they shared out a local stew called **chakapuli**, my bowl was all wild herbs while that someone happily got two pieces of lamb. Of course, it may just have been my bad luck. And the result of downing it in one? That someone was tipsy and rowdy the whole way home.
+
+Funnily enough, on the second route we also met a soldier serving in Israel. Oh, and when we first arrived, there was the American soldier who kept "escorting" us around.
+
+## From Juta to Roshka
+
+Our second route was the traverse from the village of Juta to another village called Roshka, crossing the Chaukhi massif. On the way to the start at Juta we passed some stone carvings. Later, by coincidence, on the way back I came across an interview with the sculptor: "When I touch these stones, nature teaches me what to do. Nature has already created the premise of every mountain and river; it is the best sculptor." Every living thing is her unique and mysterious masterpiece. "And I am just helping her."
+
+It often feels as if we can't stop for nature, and even when we do, the camera becomes our eyes. But standing on a high summit is the moment closest to heaven, and moments like that always stir a resonance between us and nature. Maybe nothing can change nature and its beauty is forever. But can it really not be changed? I thought of the bartender in Tbilisi who agreed that global warming is fake news. Under that view, the nature of beauty may not change, but beauty itself may melt away and move elsewhere.
 
 ## Notes: mornings without the mountains
 
@@ -92,7 +114,7 @@ Back then the walls of the hilltop church were still covered in green cloth. I w
 
 ## 食、住、行里的小插曲
 
-在卡兹别克小居的几天，生活节奏慢得几乎不需要计划。**Restaurant Tiba** 成了我几乎每天报到的食堂；有一次去晚了，店里只剩一张桌子和吧台，比我们先到一步的一对德国与伊朗情侣非常友善地邀请我们拼桌，聊得格外投机——很幸运也一直很感谢，大家至今仍保持着联系。换口味的时候就去 **Restaurant Cozy Corner** 点份烤肉拼盘，或者去巴士站旁的 **Lunch Time Kazbegi** 买一个沙威玛，直到现在想起来仍觉得意犹未尽。
+在卡兹别克小居的几天，生活节奏慢得几乎不需要计划。**Restaurant Tiba** 成了我几乎每天报到的食堂；有一次和一对伊朗与奥地利夫妇同时到店，他们坐了最后一张桌子，我们便坐在吧台，结果他们主动过来邀请我们拼桌，聊得格外投机（原来他们和中国还颇有渊源）——很幸运也一直很感谢，大家至今仍保持着联系。换口味的时候就去 **Restaurant Cozy Corner** 点份烤肉拼盘，或者去巴士站旁的 **Lunch Time Kazbegi** 买一个沙威玛，直到现在想起来仍觉得意犹未尽。
 
 ![第比利斯老城歪斜的木偶剧院钟楼](/assets/img/travel/tbilisi.jpg)
 *北上高加索之前，在第比利斯老城街角路过的 Gabriadze 钟楼。*
@@ -100,6 +122,28 @@ Back then the walls of the hilltop church were still covered in green cloth. I w
 住宿也是同样的松弛节奏。除了第一晚提前订妥，后面几晚几乎都是傍晚在镇上散步时，看中哪栋小屋顺眼就直接敲门或现订，有些民宿进门就会看到房东留好的格鲁吉亚特色红酒。
 
 中间还出过一段很有意思的小插曲：有天早晨我们原本续订了觉得很不错的一家民宿，结果房东忘了已经答应留房，下午来了一波新客人，大家在门口面面相觑。最后房东丝毫不慌，直接帮我们联系了她的朋友，又安排了一处新住处——真是大家一起松弛到底。
+
+## Hot chocolate 山脊线
+
+又慵懒地度过了一个早晨。中午去车站，走上了前往卡兹别克（Qazbegi）的路。一路上是久违了很久的草原、溪流、雪山与冰川；山脚下与河岸边的木屋，让在城市里待久了的人多么憧憬这样的田园生活，而山中的景色，便是我所期盼的接下来的旅途。
+
+我们走的第一条路线，在路书上是「Qazbegi to Gergeti glacier」，但还是教堂下指引牌上的 **hot chocolate trail** 更有意思。而我带的 chocolate 却每次徒步都忘了吃：专门准备好，结果原封不动地和我们一起兜了一圈，哈哈哈。
+
+这一条在 Kazbek 山下的路线，仿佛有着她自己的灵性：被囚禁于此的普罗米修斯，好像在被囚禁时依旧给我们带来了属于我们的火种，让我们那一日如此幸运又有趣。路线刚开始，我们就遇到了一对捕蛇的英格兰人，几句聊天之后，他们提着包边向我们走来边说直接给我们看看，一时还吓了一跳。所「幸」他们没有打开袋子，而是先给我们看了手机。当时他们说的高加索特有的 viper 我们并不理解，直到最后一天的归途中，才在国家博物馆里看到了介绍与标本。
+
+告别之后继续向前，渐渐发现行进的不止是我们，也有骏马、牛羊、苍鹰，也有苍蝇（hhh）、蚂蚁，还有行进的时间与自然。我们这些时空中的万物，共同交响着这丰繁世界的乐章。每一步、每一丝微毫都是一个音符，以不同的节拍与响度表达着我们的情绪与所思所想：沉重、庄严，柔情、舒缓，欢快、明亮，激昂、热烈……无尽地流淌着、穿梭着。它们时而重复，时而有新的起伏，随想着、沉醉着，朝着无尽的远方前进。而终点呢？不到最后一刻，或许也不知道吧……
+
+一路上我们也多次与一对来自捷克的 couple 相遇：分别走上各自偏爱的岔路，又在下一个休息站重逢，一路相谈甚欢。在最后向前的路上，我们遇到了双彩虹与雪山交相辉映，以至于这次旅途中再遇到彩虹，都没了那种相信它能带来好运的兴奋。
+
+返程途中，在山脚下，我们又遇到了正在聚餐的当地人。日常的打招呼之后，他们很意外地直接邀请我们 walk in 喝酒。不过 hhh，「酒桌文化」好像在哪都是一样啊：我没有一饮而尽招待的橘酒，某人则一饮而尽。之后分一种当地特色炖汤 **Chakapuli** 时，我被分到的全是野菜，而某人则美美吃了两块羊羔肉——当然，也可能纯属我运气不好哈哈哈。而一饮而尽的后果呢，则是某人在返回途中一路「酒疯」相伴哈哈哈哈哈。
+
+此外，那段时间滑稽的是，之后在第二条路线中我们又遇到了一位在以色列服役的军人。哦对还有，在我们初到时一直「护送」我们的美国大兵，哈哈哈。
+
+## 从 Juta 到 Roshka
+
+走的第二条路线，是从 Juta 村到另一个名为 Roshka 的小镇、通往 Chaukhi 山脉的穿越线。在前往起点 Juta 村前，我们路过了一些石刻；后来在归途中，很巧合地看到了对作者的采访，他说：「当我触碰这些石材时，大自然会教我怎么做。大自然中的一切山水，大自然已经创造好了前提，它就是最好的雕刻家。」万千生灵都是她独特而又神秘的杰作，「而我只是在帮她忙」。
+
+我们仿佛总是无法为自然驻足，甚至驻足时，相机却「成」了我们的眼。但当站在高山之巅时，那便是离天堂最近的时刻，而这样的时刻总会激发我们内心与自然的共鸣吧。或许没有什么可以改变自然，它的美丽是永远的，但又真的无法改变么？又想到了第比利斯那位认同 global warming 是 fake news 的侍酒师：在这样的观念下，美丽的特性或许不会改变，但这样的美丽或会消融与迁移吧～
 
 ## 札记：不进山的清晨
 
