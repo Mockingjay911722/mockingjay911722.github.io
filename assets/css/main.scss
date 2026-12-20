@@ -793,10 +793,11 @@ main.wrap:has(> .post > .intro:first-child) { padding-top: 0; }
   pointer-events: none;
   background: linear-gradient(180deg, rgba(10, 15, 24, 0.56) 0%, rgba(10, 15, 24, 0.24) 45%, rgba(10, 15, 24, 0.58) 100%);
 }
-/* Stronger readability scrim on subpage banners over bright stone/sky imagery */
+/* Subpage banners: a soft centre vignette keeps the title readable without
+   dimming the whole photo (the earlier double layer made photos look grey). */
 .intro.banner::after {
-  background: radial-gradient(ellipse at center, rgba(10, 15, 24, 0.44) 0%, rgba(10, 15, 24, 0.56) 100%),
-              linear-gradient(180deg, rgba(10, 15, 24, 0.52) 0%, rgba(10, 15, 24, 0.25) 50%, rgba(10, 15, 24, 0.62) 100%);
+  background: radial-gradient(ellipse 60% 55% at center, rgba(10, 15, 24, 0.38) 0%, rgba(10, 15, 24, 0) 100%),
+              linear-gradient(180deg, rgba(10, 15, 24, 0.42) 0%, rgba(10, 15, 24, 0.08) 45%, rgba(10, 15, 24, 0.45) 100%);
 }
 .intro-inner { position: relative; z-index: 1; padding: 48px 24px 0; max-width: 880px; will-change: opacity, transform; }
 .intro-inner > * { animation: rise .75s cubic-bezier(.2,.7,.2,1) both; }
@@ -1790,3 +1791,6 @@ body.lb-open { overflow: hidden; }
   .cv-item { page-break-inside: avoid; border-bottom-color: #ddd; }
   a { color: #111; text-decoration: none; }
 }
+
+/* Long links (e.g. GitHub URL) must not push the contact page wider than a phone screen. */
+.contact-list a { overflow-wrap: anywhere; }
