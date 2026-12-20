@@ -86,8 +86,8 @@ body_class: home
     <a class="post-card" href="{{ post.url | relative_url }}">
       {% if post.cover %}<div class="pc-img"><img src="{{ post.cover | replace: 'width=1280', 'width=640' | relative_url }}" alt="" loading="lazy" decoding="async"></div>{% endif %}
       <div class="pc-body">
-        <p class="meta">{{ post.date | date: '%Y-%m-%d' }}{% if post.location %} · {{ post.location }}{% endif %}</p>
-        <h3>{{ post.title }}</h3>
+        <p class="meta">{{ post.date | date: '%Y-%m-%d' }}{% if post.location %} · {% include bi.html en=post.location zh=post.location_zh %}{% endif %}</p>
+        <h3>{% include bi.html en=post.title zh=post.title_zh %}</h3>
       </div>
     </a>
     {% endfor %}

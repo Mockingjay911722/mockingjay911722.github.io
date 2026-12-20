@@ -1,22 +1,25 @@
 {%- comment -%}
   Lonely Planet-style compact field guide rendered at the top of travel posts
   when `guide:` is defined in front matter. Built purely from the author's own trip notes.
+  Every text field has an optional Chinese twin with the `_zh` suffix
+  (kicker_zh, title_zh, season_zh, route_zh, items[].label_zh / text_zh,
+  table_headers_zh, table_rows_zh); the site's 中/EN toggle switches between them.
 {%- endcomment -%}
 {%- assign g = page.guide -%}
 {%- if g -%}
-<aside class="trip-guide" aria-label="{{ g.title | default: 'Trip field guide / 路线与攻略' }}">
+<aside class="trip-guide" aria-label="{{ g.title | default: 'Trip field guide' }}">
   <div class="tg-head">
     <div>
-      <p class="tg-kicker">{{ g.kicker | default: 'FIELD NOTES · 行程速览' }}</p>
-      <h2 class="tg-title">{{ g.title | default: '路线与实用笔记' }}</h2>
+      <p class="tg-kicker">{% include bi.html en=g.kicker zh=g.kicker_zh %}</p>
+      <h2 class="tg-title">{% include bi.html en=g.title zh=g.title_zh %}</h2>
     </div>
-    {%- if g.season %}<span class="tg-pill">{{ g.season }}</span>{% endif -%}
+    {%- if g.season %}<span class="tg-pill">{% include bi.html en=g.season zh=g.season_zh %}</span>{% endif -%}
   </div>
 
   {%- if g.route %}
   <p class="tg-route">
-    <span class="tg-route-label">路线</span>
-    <span>{{ g.route }}</span>
+    <span class="tg-route-label"><span class="en">Route</span><span class="zh">路线</span></span>
+    <span>{% include bi.html en=g.route zh=g.route_zh %}</span>
   </p>
   {%- endif %}
 
@@ -24,8 +27,8 @@
   <dl class="tg-grid">
     {%- for item in g.items %}
     <div class="tg-cell">
-      <dt>{{ item.label }}</dt>
-      <dd>{{ item.text }}</dd>
+      <dt>{% include bi.html en=item.label zh=item.label_zh %}</dt>
+      <dd>{% include bi.html en=item.text zh=item.text_zh %}</dd>
     </div>
     {%- endfor %}
   </dl>
@@ -36,13 +39,14 @@
     <table class="tg-table">
       <thead>
         <tr>
-          {%- for th in g.table_headers %}<th>{{ th }}</th>{% endfor -%}
+          {%- for th in g.table_headers %}{% assign zth = g.table_headers_zh[forloop.index0] %}<th>{% include bi.html en=th zh=zth %}</th>{% endfor -%}
         </tr>
       </thead>
       <tbody>
         {%- for row in g.table_rows %}
+        {%- assign zrow = g.table_rows_zh[forloop.index0] %}
         <tr>
-          {%- for cell in row %}<td>{{ cell }}</td>{% endfor -%}
+          {%- for cell in row %}{% assign zcell = zrow[forloop.index0] %}<td>{% include bi.html en=cell zh=zcell %}</td>{% endfor -%}
         </tr>
         {%- endfor %}
       </tbody>

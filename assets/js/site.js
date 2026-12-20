@@ -62,7 +62,7 @@
   var items = document.querySelectorAll([
     'main .card', 'main .atlas-banner', 'main .post-card', 'main .post-row',
     'main .section-head', 'main .hero', 'main .life > p',
-    '.page > :not(.en):not(.zh)', '.page > div > *', '.post-body > *', '.post-header', '.back',
+    '.page > :not(.en):not(.zh)', '.page > div > *', '.post-body > :not(.en):not(.zh)', '.post-body > .en > *', '.post-body > .zh > *', '.post-header', '.back',
     'main > .muted', '.pubs > li', '.contact-list > li'
   ].join(','));
 

@@ -1,0 +1,5 @@
+{%- comment -%}
+  Bilingual text helper: {% include bi.html en=page.title zh=page.title_zh %}
+  Shows one language at a time via the site's 中/EN toggle; falls back to `en` when `zh` is empty.
+{%- endcomment -%}
+{%- if include.zh and include.zh != include.en -%}<span class="en">{{ include.en }}</span><span class="zh">{{ include.zh }}</span>{%- else -%}{{ include.en }}{%- endif -%}
