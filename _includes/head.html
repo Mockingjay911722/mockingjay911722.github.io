@@ -4,9 +4,14 @@
   Security: GitHub Pages can't send custom HTTP headers, so the Content-Security-Policy is a meta tag.
   Only scripts from this site may run (no inline scripts, no external JS CDNs).
   style-src keeps 'unsafe-inline' only because Leaflet positioning and scroll parallax update element.style.
+  Visitor statistics: when `goatcounter` is set in _config.yml, its origin is added to img-src/connect-src only.
   If you embed something new (e.g. another video host), add its exact origin to the matching directive below.
 {%- endcomment %}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://server.arcgisonline.com https://tile.openstreetmap.org https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://i.ytimg.com; media-src 'self' https://commons.wikimedia.org https://upload.wikimedia.org; frame-src https://www.youtube-nocookie.com; connect-src 'self'; font-src 'self'; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'{% if jekyll.environment == 'production' %}; upgrade-insecure-requests{% endif %}">
+{%- if site.goatcounter != "" and site.goatcounter -%}{%- assign gc_origin = 'https://' | append: site.goatcounter | append: '.goatcounter.com' -%}{%- assign gc_src = ' ' | append: gc_origin -%}{%- else -%}{%- assign gc_src = '' -%}{%- endif %}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://server.arcgisonline.com https://tile.openstreetmap.org https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://i.ytimg.com{{ gc_src }}; media-src 'self' https://commons.wikimedia.org https://upload.wikimedia.org; frame-src https://www.youtube-nocookie.com; connect-src 'self'{{ gc_src }}; font-src 'self'; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'{% if jekyll.environment == 'production' %}; upgrade-insecure-requests{% endif %}">
+{%- if gc_src != '' %}
+<meta name="goatcounter" content="{{ site.goatcounter | escape }}">
+{%- endif %}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f9f8f5" media="(prefers-color-scheme: light)">

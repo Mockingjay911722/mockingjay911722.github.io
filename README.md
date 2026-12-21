@@ -105,6 +105,15 @@ English text in Markdown. Photos:
 - **论文 / 报告**：`publications.md` 里有注释掉的模板，复制一行改即可。
 - **研究页**：`research.md`，中英文各一段（`<div class="en">` / `<div class="zh">`）。
 
+### 访问量统计（GoatCounter）
+网站内置了 [GoatCounter](https://www.goatcounter.com) 访问统计：免费、无 Cookie、不收集个人信息，不需要弹 Cookie 提示。
+1. 在 <https://www.goatcounter.com/signup> 注册，**Code** 填一个短名字（例如 `siquan`，后台地址就是 `siquan.goatcounter.com`）。
+2. 登录后台 → **Settings** → 勾选 **Allow adding visitor counts on your website**（否则页脚数字不显示）→ Save。
+3. 把 `_config.yml` 里的 `goatcounter: ""` 改成你的 Code，例如 `goatcounter: "siquan"`，推送即可。
+
+生效后：每个页面自动计一次访问；页脚显示「访问量 总数 · 本页 次数 · 统计详情」；点「统计详情」或直接打开 `你的code.goatcounter.com` 看每天访问量、来源、国家、设备等。
+本地预览（localhost）和带 `#no-count` 的网址不计数；想排除自己的访问，在后台 Settings 里把自己的 IP 加进 *Ignore IPs*。留空 `goatcounter` 即可完全关闭统计。
+
 ### 4. 自动检查
 每次推送或开 PR，GitHub Actions 会自动：
 - 校验 `places.yml` 坐标、URL 协议安全与本地照片/视频存在性；
@@ -122,7 +131,7 @@ English text in Markdown. Photos:
 ## 速度与安全（已经做了什么，以后注意什么）
 - **照片与隐私**：使用 `scripts/prepare-photo.py` 压缩到长边 1600 px 以内并自动清除 EXIF/GPS；CI 会自动阻止带 EXIF 的图片进入仓库。
 - **视频**：大于 25 MB 的视频放 YouTube（以 `youtube-nocookie.com` 隐私增强模式 + iframe `sandbox` 嵌入），不要放进仓库。
-- **内容安全策略（CSP）**：`_includes/head.html` 限制仅运行本站脚本（无外部 JS CDN、无内联脚本、`form-action 'none'`、`worker-src 'none'`，生产环境自动启用 `upgrade-insecure-requests`）。图片仅允许本站、Esri/OSM 地图瓦片、Wikimedia 与 YouTube 封面。
+- **内容安全策略（CSP）**：`_includes/head.html` 限制仅运行本站脚本（无外部 JS CDN、无内联脚本、`form-action 'none'`、`worker-src 'none'`，生产环境自动启用 `upgrade-insecure-requests`）。图片仅允许本站、Esri/OSM 地图瓦片、Wikimedia 与 YouTube 封面；开启访问统计后会自动只额外放行你自己的 `xxx.goatcounter.com`。
 - **安全联系文件**：`/.well-known/security.txt` 符合 RFC 9116 规范。
 - **邮箱防爬虫**：联系页的邮箱以 “name [at] domain” 写在网页源码里，浏览器打开后才变成可点击的链接。
 - **账号安全**（需要你自己在 GitHub 设置）：开启两步验证（Settings → Password and authentication）；仓库 Settings → Pages 已开启 “Enforce HTTPS”。

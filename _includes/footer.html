@@ -12,5 +12,16 @@
       <span aria-hidden="true">·</span>
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
     </p>
+    {%- if site.goatcounter != "" and site.goatcounter %}
+    <p class="footer-stats" data-visit-stats hidden>
+      <span class="en">Visits</span><span class="zh">访问量</span>
+      <span data-visit-total>—</span>
+      <span aria-hidden="true">·</span>
+      <span class="en">this page</span><span class="zh">本页</span>
+      <span data-visit-page>—</span>
+      <span aria-hidden="true">·</span>
+      <a href="https://{{ site.goatcounter }}.goatcounter.com" target="_blank" rel="noopener noreferrer"><span class="en">Stats</span><span class="zh">统计详情</span></a>
+    </p>
+    {%- endif %}
   </div>
 </footer>
