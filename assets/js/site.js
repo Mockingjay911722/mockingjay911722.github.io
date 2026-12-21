@@ -212,3 +212,52 @@
     vio.observe(ambVid);
   }
 })();
+
+// ───────── Visitor statistics (GoatCounter) ─────────
+// Only active when `goatcounter` is set in _config.yml (head.html then emits
+// <meta name="goatcounter">). Sends one page view without cookies, then fills in
+// the footer counters. Local previews, headless browsers and #no-count are skipped.
+(function () {
+  var meta = document.querySelector('meta[name="goatcounter"]');
+  var code = meta && (meta.getAttribute('content') || '').trim();
+  if (!code || !/^[a-z0-9-]+$/i.test(code)) return;
+  var base = 'https://' + code + '.goatcounter.com';
+  var path = location.pathname || '/';
+  var local = location.protocol === 'file:' ||
+    /(^localhost$|^127\.|^10\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\.|^0\.0\.0\.0$)/.test(location.hostname);
+  var skip = local || navigator.webdriver || location.hash === '#no-count';
+
+  if (!skip) {
+    var q = {
+      p: path,
+      t: document.title,
+      r: document.referrer,
+      s: window.screen ? screen.width : '',
+      q: location.search,
+      rnd: Math.random().toString(36).slice(2, 7)
+    };
+    var parts = [];
+    for (var k in q) if (q[k] !== '' && q[k] != null) parts.push(k + '=' + encodeURIComponent(q[k]));
+    var url = base + '/count?' + parts.join('&');
+    if (!(navigator.sendBeacon && navigator.sendBeacon(url))) {
+      var img = new Image(1, 1);
+      img.alt = '';
+      img.src = url;
+    }
+  }
+
+  var box = document.querySelector('[data-visit-stats]');
+  if (!box || !window.fetch) return;
+  function get(p) {
+    return fetch(base + '/counter/' + encodeURIComponent(p) + '.json', { credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  Promise.all([get('TOTAL'), get(path)]).then(function (res) {
+    var total = res[0], page = res[1];
+    if (!total) return; // counter not public yet, or GoatCounter unreachable: keep hidden
+    box.querySelector('[data-visit-total]').textContent = total.count;
+    box.querySelector('[data-visit-page]').textContent = page ? page.count : '0';
+    box.hidden = false;
+  });
+})();

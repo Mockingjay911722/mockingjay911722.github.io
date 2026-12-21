@@ -509,6 +509,10 @@ main.wrap { padding-top: 32px; padding-bottom: 72px; min-height: 70vh; }
 .footer-links { display: flex; align-items: center; gap: 10px; }
 .footer-links a { color: var(--muted); }
 .footer-links a:hover { color: var(--text); }
+.footer-stats { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.footer-stats[hidden] { display: none; }
+.footer-stats a { color: var(--muted); }
+.footer-stats a:hover { color: var(--text); }
 
 /* ───────── Year in Review (/timeline/) ───────── */
 .page:has(.timeline) { max-width: 100%; }
