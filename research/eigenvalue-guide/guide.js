@@ -339,7 +339,7 @@
   var PRESETS = [
     { id: 'gentle', label: bi('Gentle 3 × 3', '温和的 3 × 3'), A: [[4, 1, 0], [1, 3, 1], [0, 1, 2]], note: bi('Three well separated eigenvalues.', '三个特征值分得很开。') },
     { id: 'close', label: bi('Close pair', '靠近的一对'), A: [[5, 0.2, 0], [0.2, 5, 1], [0, 1, 2]], note: bi('Two eigenvalues are close, so plain QR iteration is slow. Compare the shifts.', '有两个特征值很接近，所以不带位移的 QR 迭代很慢。比较一下加位移的效果。') },
-    { id: 'chain', label: '−1, 2, −1', A: TOEPLITZ, note: bi('The matrix of a second derivative on a grid, as in module 4. It can trap the Rayleigh shift.', '网格上二阶导数的矩阵，第 4 部分会用到。它会让 Rayleigh 位移卡住。') },
+    { id: 'chain', label: '−1, 2, −1', A: TOEPLITZ, note: bi('The matrix of a second derivative on a grid, as in module 4. It can trap the Rayleigh quotient shift.', '网格上二阶导数的矩阵，第 4 部分会用到。它会让 Rayleigh 商位移卡住。') },
     { id: 'full', label: bi('Full 4 × 4', '满的 4 × 4'), A: [[4, 1, -1, 2], [1, 3, 0, 1], [-1, 0, 2, 1], [2, 1, 1, -1]], note: bi('No zeros. Switch the Hessenberg form on and off to see the difference.', '没有零元素。开关 Hessenberg 形式，看看区别。') },
     { id: 'stuck', label: bi('Stuck', '卡住'), A: [[0, 1], [1, 0]], note: bi('The eigenvalues are 1 and −1, equally large. Without a shift nothing ever changes.', '特征值是 1 和 −1，大小相同。没有位移时矩阵永远不变。') },
     { id: 'complex', label: bi('Complex pair', '复数对'), A: [[1, -2, 1], [2, 1, 1], [1, 0, 4]], note: bi('Not symmetric: one real eigenvalue and one complex pair. A 2 × 2 block stays.', '不对称：一个实特征值和一对复特征值，会留下一个 2 × 2 块。') }
@@ -446,7 +446,7 @@
       : bi('The matrix no longer changes, but it is not finished: this shift lies exactly halfway between two eigenvalues, or cannot reach a complex pair. Switch to the Wilkinson shift.', '矩阵不再变化，但还没有完成：这个位移正好落在两个特征值中间，或者无法到达复数对。换成 Wilkinson 位移试试。');
     else if (k === last && run.status === 'limit') text = bi('Not finished after ' + run.work + ' steps. Two eigenvalues are nearly the same size, or the last ones are a complex pair that this shift cannot reach.', run.work + ' 步后仍未完成：有两个特征值大小几乎相同，或者剩下的是这种位移无法到达的复数对。');
     else if (k === 0) text = bi('Press play. Colour shows size on a log scale.', '点播放开始。颜色按对数表示大小。');
-    else if (step.kind === 'double') text = bi('Double step with the complex pair μ = ' + complex(step.pair[0], 4) + '.', '双位移步，使用复数对 μ = ' + complex(step.pair[0], 4) + '。');
+    else if (step.kind === 'double') text = bi('Double step with the complex conjugate pair μ = ' + complex(step.pair[0], 4) + '.', '双位移步，使用共轭复数对 μ = ' + complex(step.pair[0], 4) + '。');
     else if (step.kind === 'exceptional') text = bi('Rescue step: ten steps without progress, so one unusual shift μ = ' + fixed(step.mu, 4) + ' is used to break the cycle.', '救援步：十步没有进展，所以用一次特殊的位移 μ = ' + fixed(step.mu, 4) + ' 打破循环。');
     else if (shifted) text = bi('Shift μ = ' + fixed(step.mu, 6) + ' on the active ' + step.size + ' × ' + step.size + ' block.', '在当前 ' + step.size + ' × ' + step.size + ' 块上使用位移 μ = ' + fixed(step.mu, 6) + '。');
     else text = bi('Plain step: A = QR, next A = RQ.', '普通步：A = QR，下一个 A = RQ。');
@@ -531,7 +531,7 @@
   $('qr-end').onclick = function () { stop(); setStep(Infinity); };
   $('qr-k').oninput = function () { stop(); setStep(Number(this.value)); };
   pills($('qr-speed'), [{ id: 'slow', label: bi('Slow', '慢') }, { id: 'normal', label: bi('Normal', '中') }, { id: 'fast', label: bi('Fast', '快') }], function () { return Q.speed; }, function (s) { Q.speed = s; });
-  pills($('qr-shift'), [{ id: 'none', label: bi('None', '无') }, { id: 'rayleigh', label: 'Rayleigh' }, { id: 'wilkinson', label: 'Wilkinson' }],
+  pills($('qr-shift'), [{ id: 'none', label: bi('None', '无') }, { id: 'rayleigh', label: bi('Rayleigh quotient', 'Rayleigh 商') }, { id: 'wilkinson', label: 'Wilkinson' }],
     function () { return Q.shift; }, function (s) { Q.shift = s; compute(); render(); });
   updateSize = pills($('qr-size'), [2, 3, 4, 5].map(function (n) { return { id: n, label: n + ' × ' + n }; }), function () { return Q.A ? Q.A.length : 3; }, function (n) {
     n = Number(n);
@@ -548,7 +548,7 @@
   // ═════════ 3 · Shifts ═════════
   var STRATEGIES = [
     { id: 'none', key: 'var(--s1)', label: bi('No shift', '无位移') },
-    { id: 'rayleigh', key: 'var(--s2)', label: bi('Rayleigh shift', 'Rayleigh 位移') },
+    { id: 'rayleigh', key: 'var(--s2)', label: bi('Rayleigh quotient shift', 'Rayleigh 商位移') },
     { id: 'wilkinson', key: 'var(--s3)', label: bi('Wilkinson shift', 'Wilkinson 位移') }
   ];
   var race = null, raceState = { k: 0, zoom: 'first' };
