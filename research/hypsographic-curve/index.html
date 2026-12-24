@@ -1,0 +1,181 @@
+---
+layout: default
+title: "Hypsographic curve: an interactive guide"
+description: "Sort a landscape by height, pour in water, and watch sea level, land area and ocean depth change. By Siquan Chen."
+extra_css: [/research/hypsographic-curve/style.css]
+extra_js: [/research/hypsographic-curve/model.js, /research/hypsographic-curve/demo.js]
+---
+<div class="hyp" id="hyp">
+  <p class="hyp-back"><a href="/research/"><span class="en">← Research</span><span class="zh">← 研究</span></a></p>
+
+  <header class="hyp-head">
+    <h1><span class="en">How much land does an ocean leave?</span><span class="zh">一片海洋会留下多少陆地？</span></h1>
+    <p class="hyp-lead">
+      <span class="en">It depends on how much water there is, and on how much of the ground is high or low. The <strong>hypsographic curve</strong> puts the second part in one line. Build one below, then pour water on it.</span>
+      <span class="zh">这取决于有多少水，也取决于高处和低处各占多少面积。<strong>海陆起伏曲线</strong>（hypsographic curve）用一条线概括了后者。先在下面做出一条曲线，再往里倒水。</span>
+    </p>
+    <details class="hyp-details">
+      <summary><span class="en">What is real on this page</span><span class="zh">这一页里哪些是真实数据</span></summary>
+      <p>
+        <span class="en">Only Earth is real: its heights come from ETOPO1, a public NOAA model. All other terrains are invented to show the idea, and no research results appear here. Every number is calculated in your browser.</span>
+        <span class="zh">只有地球是真实的：高程来自 NOAA 公开的 ETOPO1 模型。其他地形都是为了说明概念而编的示意地形，这里没有任何研究结果。所有数字都在你的浏览器里实时计算。</span>
+      </p>
+    </details>
+  </header>
+
+  <section class="hyp-panel" aria-labelledby="h-sort">
+    <div class="hyp-title">
+      <div>
+        <h2 id="h-sort"><span class="en">1. Sort a landscape by height</span><span class="zh">1. 把一片地形按高度排序</span></h2>
+        <p>
+          <span class="en">Cut a map into 60 tiles of equal area and give each one a bar for its height. Then line the bars up from highest to lowest.</span>
+          <span class="zh">把地图切成 60 块面积相等的小格，每格用一根柱子表示高度，再把柱子从高到低排好。</span>
+        </p>
+      </div>
+      <div class="hyp-actions">
+        <button type="button" class="hyp-btn primary" id="sort-btn"></button>
+        <button type="button" class="hyp-btn" id="sort-new"><span class="en">New landscape</span><span class="zh">换一片地形</span></button>
+      </div>
+    </div>
+    <div class="hyp-sort">
+      <div>
+        <h3><span class="en">The map</span><span class="zh">地图</span></h3>
+        <div class="hyp-plot" id="tiles" data-ratio="0.6"></div>
+      </div>
+      <div>
+        <h3 id="bars-title"></h3>
+        <div class="hyp-plot" id="bars" data-height="230"></div>
+      </div>
+    </div>
+    <label class="hyp-slider">
+      <span><span class="en">Height of the dashed line</span><span class="zh">虚线的高度</span><output id="level-out"></output></span>
+      <input type="range" id="level" min="0" max="6" step="0.05" value="3">
+    </label>
+    <p class="hyp-say" id="sort-say" aria-live="polite"></p>
+  </section>
+
+  <section class="hyp-panel" aria-labelledby="h-pour">
+    <div class="hyp-title">
+      <div>
+        <h2 id="h-pour"><span class="en">2. Pour in the water</span><span class="zh">2. 往里倒水</span></h2>
+        <p>
+          <span class="en">Water fills the lowest ground first. Where its surface meets the curve is the coast: land is on the left, sea is on the right.</span>
+          <span class="zh">水先淹没最低的地方。水面与曲线相交的位置就是海岸：左边是陆地，右边是海洋。</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="hyp-pills" role="group" aria-label="Terrain / 地形" id="terrains">
+      <button type="button" data-terrain="earth"><span class="en">Earth (real)</span><span class="zh">地球（真实）</span></button>
+      <button type="button" data-terrain="slope"><span class="en">Even slope</span><span class="zh">均匀斜坡</span></button>
+      <button type="button" data-terrain="peaks"><span class="en">Few high peaks</span><span class="zh">少数高峰</span></button>
+      <button type="button" data-terrain="levels"><span class="en">Two levels</span><span class="zh">高低两级</span></button>
+      <button type="button" data-terrain="own"><span class="en">Draw your own</span><span class="zh">自己画</span></button>
+    </div>
+
+    <div class="hyp-pour">
+      <figure class="hyp-globe">
+        <canvas id="globe" role="img" aria-label="Rotating planet / 旋转的行星"></canvas>
+        <figcaption><span id="globe-say"></span> <button type="button" class="hyp-link" id="spin"></button></figcaption>
+      </figure>
+      <div>
+        <h3 id="curve-title"></h3>
+        <div class="hyp-plot" id="curve" data-height="320"></div>
+      </div>
+    </div>
+
+    <div class="hyp-water">
+      <button type="button" class="hyp-btn primary" id="pour"></button>
+      <label class="hyp-slider">
+        <span><span class="en">Water, in Earth oceans</span><span class="zh">水量（以地球海洋为单位）</span><output id="water-out"></output></span>
+        <input type="range" id="water" min="0" max="3" step="0.01" value="1">
+      </label>
+    </div>
+
+    <dl class="hyp-stats">
+      <div><dt><span class="en">Sea level</span><span class="zh">海平面</span></dt><dd id="s-sea"></dd><dd class="sub" id="s-sea-sub"></dd></div>
+      <div><dt><span class="en">Land</span><span class="zh">陆地比例</span></dt><dd id="s-land"></dd><dd class="sub" id="s-land-sub"></dd></div>
+      <div><dt><span class="en">Mean ocean depth</span><span class="zh">海洋平均水深</span></dt><dd id="s-mean"></dd><dd class="sub"><span class="en">over the flooded part</span><span class="zh">只算被淹没的部分</span></dd></div>
+      <div><dt><span class="en">Water spread evenly</span><span class="zh">水均匀铺开的厚度</span></dt><dd id="s-layer"></dd><dd class="sub"><span class="en">over the whole planet</span><span class="zh">铺满整个行星</span></dd></div>
+    </dl>
+
+    <div class="hyp-two">
+      <label class="hyp-slider">
+        <span><span class="en">Planet radius</span><span class="zh">行星半径</span><output id="radius-out"></output></span>
+        <input type="range" id="radius" min="0.5" max="1.5" step="0.01" value="1">
+      </label>
+      <label class="hyp-slider">
+        <span><span class="en">Highest to lowest point</span><span class="zh">最高点到最低点</span><output id="relief-out"></output></span>
+        <input type="range" id="relief" min="0.25" max="2" step="0.05" value="1">
+      </label>
+    </div>
+
+    <div class="hyp-two">
+      <div>
+        <h3><span class="en">Sea level so far (km)</span><span class="zh">到目前为止的海平面（km）</span></h3>
+        <div class="hyp-plot" id="trail-sea" data-height="170"></div>
+      </div>
+      <div>
+        <h3><span class="en">Land so far (% of the surface)</span><span class="zh">到目前为止的陆地比例（占全球 %）</span></h3>
+        <div class="hyp-plot" id="trail-land" data-height="170"></div>
+      </div>
+    </div>
+    <p class="hyp-say">
+      <span class="en">Watch the sea-level line bend. The same extra water raises a wide ocean less than a narrow one, because it is spread over more area.</span>
+      <span class="zh">注意海平面这条线会变弯：同样多的水倒进宽阔的海洋，水面升得比狭窄的海洋少，因为水摊得更开。</span>
+    </p>
+  </section>
+
+  <section class="hyp-panel" aria-labelledby="h-try">
+    <div class="hyp-title">
+      <div>
+        <h2 id="h-try"><span class="en">3. Change one thing at a time</span><span class="zh">3. 每次只改一个条件</span></h2>
+        <p>
+          <span class="en">Each row changes one thing from the first row. Press “Show” to load it into the picture above.</span>
+          <span class="zh">每一行都只比第一行改变一个条件。点“查看”，上面的图就会换成这一行。</span>
+        </p>
+      </div>
+    </div>
+    <div class="hyp-table"><table>
+      <thead><tr>
+        <th scope="col"><span class="en">Planet</span><span class="zh">行星</span></th>
+        <th scope="col"><span class="en">Water spread evenly</span><span class="zh">水均匀铺开的厚度</span></th>
+        <th scope="col"><span class="en">Land</span><span class="zh">陆地</span></th>
+        <th scope="col"><span class="en">Mean ocean depth</span><span class="zh">海洋平均水深</span></th>
+        <th scope="col"><span class="hyp-sr">Show / 查看</span></th>
+      </tr></thead>
+      <tbody id="cases"></tbody>
+    </table></div>
+  </section>
+
+  <section class="hyp-panel" aria-labelledby="h-how">
+    <div class="hyp-title"><div><h2 id="h-how"><span class="en">How it is calculated</span><span class="zh">怎样计算</span></h2></div></div>
+    <p>
+      <span class="en">Call the curve <i>h</i>(<i>f</i>): a share <i>f</i> of the surface is higher than <i>h</i>. If the sea level is <i>h</i><sub>sea</sub> and land covers a share <i>f</i><sub>land</sub>, the water volume is the planet’s area <i>A</i> times the blue area in the picture:</span>
+      <span class="zh">把曲线写成 <i>h</i>(<i>f</i>)：有比例为 <i>f</i> 的表面高于 <i>h</i>。海平面为 <i>h</i><sub>sea</sub>、陆地占比为 <i>f</i><sub>land</sub> 时，水的体积等于行星表面积 <i>A</i> 乘以图中的蓝色面积：</span>
+    </p>
+    <p class="hyp-eq"><i>V</i> = <i>A</i> ∫<span class="hyp-limits"><span>1</span><span><i>f</i><sub>land</sub></span></span> [<i>h</i><sub>sea</sub> − <i>h</i>(<i>f</i>)] d<i>f</i>, &nbsp; <i>A</i> = 4π<i>R</i>²</p>
+    <p>
+      <span class="en">The page knows <i>V</i> and searches for the sea level that gives it. A quick check: water spread evenly over the planet must equal the sea’s share times its mean depth.</span>
+      <span class="zh">页面已知 <i>V</i>，反过来找出对应的海平面。可以这样检验：把水均匀铺满全球的厚度，应当等于海洋占比乘以平均水深。</span>
+    </p>
+    <p class="hyp-eq" id="check"></p>
+    <details class="hyp-details">
+      <summary><span class="en">What this simple picture leaves out</span><span class="zh">这个简化模型忽略了什么</span></summary>
+      <ul>
+        <li><span class="en">All low ground is connected, so inland basins below sea level fill too.</span><span class="zh">假设所有低地都连通，所以低于海平面的内陆盆地也会进水。</span></li>
+        <li><span class="en">The ground does not sink under the weight of the water, and nothing is eroded.</span><span class="zh">地面不会被水的重量压沉，也没有侵蚀。</span></li>
+        <li><span class="en">The ocean is thin compared with the planet, so its area does not grow with depth.</span><span class="zh">海洋相对行星很薄，所以不计面积随水深的变化。</span></li>
+        <li><span class="en">Radius and terrain are set separately. On a real planet, gravity affects how high mountains can stand.</span><span class="zh">半径和地形分开设定。真实行星上，重力会影响山能有多高。</span></li>
+      </ul>
+    </details>
+    <details class="hyp-details">
+      <summary><span class="en">Sources</span><span class="zh">数据来源</span></summary>
+      <ul>
+        <li><span class="en">Earth’s heights: ETOPO1 Global Relief Model, U.S. National Oceanic and Atmospheric Administration, averaged to about 20 km through the public</span><span class="zh">地球高程：美国国家海洋和大气管理局（NOAA）的 ETOPO1 全球地形模型，约 20 km 分辨率，取自公开的</span> <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Terrain Tiles</a><span class="en">. Ice sheets count as ground.</span><span class="zh">。冰盖表面算作地面。</span></li>
+        <li><span class="en">One Earth ocean = 1.332 billion km³:</span><span class="zh">一个地球海洋 = 13.32 亿 km³：</span> Charette &amp; Smith (2010), <a href="https://doi.org/10.5670/oceanog.2010.51" target="_blank" rel="noopener noreferrer"><i>The volume of Earth’s ocean</i></a>, Oceanography 23(2).<span class="en"> They give a mean depth of 3,682 m. This page gets <span class="js-earth-depth"></span> with its coarser map.</span><span class="zh">论文给出的平均水深是 3682 m；本页用较粗的地图算得 <span class="js-earth-depth"></span>。</span></li>
+      </ul>
+    </details>
+  </section>
+  <noscript><p>This page needs JavaScript. 这一页需要 JavaScript。</p></noscript>
+</div>

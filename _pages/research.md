@@ -29,6 +29,7 @@ Weak gravitational lensing maps carry information about the growth of structure 
   <div class="project-item">
     <div class="project-item-head"><strong>Surface water coverage of exoplanets</strong><span class="project-item-meta">Prof. Thijs Kouwenhoven · 2024, 2025 – present</span></div>
     <p>Numerical hypsographic curves and multi-component Gaussian topography to estimate how surface water is distributed, and what that means for carbon-cycle stability and habitability.</p>
+    <p><a href="/research/hypsographic-curve/">What a hypsographic curve is: interactive guide</a></p>
   </div>
   <div class="project-item">
     <div class="project-item-head"><strong>Solar physics research internship</strong><span class="project-item-meta">Chinese Academy of Sciences · Jul 2025</span></div>
@@ -65,6 +66,7 @@ Weak gravitational lensing maps carry information about the growth of structure 
   <div class="project-item">
     <div class="project-item-head"><strong>系外行星表面水覆盖</strong><span class="project-item-meta">Prof. Thijs Kouwenhoven · 2024，2025 至今</span></div>
     <p>用数值 hypsographic 曲线和多分量高斯地形估算表面水分布，评估碳循环稳定性与宜居性。</p>
+    <p><a href="/research/hypsographic-curve/">什么是海陆起伏曲线：互动演示</a></p>
   </div>
   <div class="project-item">
     <div class="project-item-head"><strong>太阳物理科研实习</strong><span class="project-item-meta">中国科学院 · 2025.07</span></div>
