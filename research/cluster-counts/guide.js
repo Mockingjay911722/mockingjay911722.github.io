@@ -68,7 +68,7 @@
   }
   function bar(x, px, y, w, y0, color) { // rounded at the data end, square at the baseline
     const h = y0 - y;
-    if (h <= 0.3) return;
+    if (h <= 0.3 || w <= 0) return; // nothing to draw, or the page has no width yet
     const r = Math.min(4, h, w / 2);
     x.beginPath(); x.moveTo(px, y0); x.lineTo(px, y + r); x.arcTo(px, y, px + r, y, r);
     x.lineTo(px + w - r, y); x.arcTo(px + w, y, px + w, y + r, r); x.lineTo(px + w, y0); x.closePath();
@@ -808,7 +808,10 @@
   $('theme').addEventListener('click', () => flip('data-theme', 'theme', 'dark', 'light'));
 
   let width = 0;
-  window.addEventListener('resize', () => { if (window.innerWidth !== width) { width = window.innerWidth; draw(); } });
+  new ResizeObserver(e => { // redraw when the page gets its width or changes it
+    const w = Math.round(e[0].contentRect.width);
+    if (w && w !== width) { width = w; draw(); }
+  }).observe(document.querySelector('.wrap'));
 
   readTheme(); labels(); showSliders();
   sv.front = calm ? M.Z_MAX : 0; sv.playing = !calm;
