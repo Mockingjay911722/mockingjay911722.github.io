@@ -1,0 +1,190 @@
+---
+layout: default
+title: How gas turns into stars and stellar remnants
+description: Interactive model of how mass moves from gas to stars, white dwarfs, neutron stars and black holes, by Siquan Chen.
+body_class: stellar-guide
+extra_css: [/research/stellar-evolution/style.css]
+extra_js: [/research/stellar-evolution/model.js, /research/stellar-evolution/guide.js]
+---
+<p class="sg-back"><a href="/research/">← <span class="en">Research</span><span class="zh">研究</span></a></p>
+
+<header class="sg-card">
+  <p class="sg-kicker"><span class="en">Stellar populations · interactive model</span><span class="zh">恒星族群 · 互动模型</span></p>
+  <h1><span class="en">How gas turns into stars, and stars into white dwarfs, neutron stars and black holes</span><span class="zh">气体怎样变成恒星，恒星又怎样变成白矮星、中子星和黑洞</span></h1>
+  <p class="sg-sub"><span class="en">Set how fast stars form and how many of them are massive, then follow where the mass goes. The model is a simplified one and runs in your browser. Time is counted in model steps, not in years.</span><span class="zh">调整恒星形成的快慢和大质量恒星的多少，看质量最后去了哪里。这是一个简化模型，直接在浏览器里计算。时间以模型的步数计，不是年。</span></p>
+  <div class="sg-tabs" role="tablist" aria-label="Sections / 章节">
+    <button type="button" role="tab" id="tab-flow" aria-controls="panel-flow" aria-selected="true"><span class="en">1 · Follow the mass</span><span class="zh">1 · 跟着质量走</span></button>
+    <button type="button" role="tab" id="tab-imf" aria-controls="panel-imf" aria-selected="false" tabindex="-1"><span class="en">2 · Initial mass function</span><span class="zh">2 · 初始质量分布</span></button>
+    <button type="button" role="tab" id="tab-step" aria-controls="panel-step" aria-selected="false" tabindex="-1"><span class="en">3 · One step, in numbers</span><span class="zh">3 · 拆开看一步</span></button>
+    <button type="button" role="tab" id="tab-limits" aria-controls="panel-limits" aria-selected="false" tabindex="-1"><span class="en">4 · What is simplified</span><span class="zh">4 · 模型的简化</span></button>
+  </div>
+</header>
+
+<section class="sg-card" id="controls" aria-label="Settings / 设置">
+  <div class="sg-controls">
+    <div class="sg-box">
+      <div class="sg-row"><label for="rate"><span class="en">Star formation rate</span><span class="zh">恒星形成速率</span></label><output id="rate-out" for="rate"></output></div>
+      <input id="rate" type="range" min="-3" max="-1" step="0.01" value="-2">
+      <div class="sg-row sg-small"><span><span class="en">0.1% (slow)</span><span class="zh">0.1%（慢）</span></span><span><span class="en">10% (fast)</span><span class="zh">10%（快）</span></span></div>
+    </div>
+    <div class="sg-box">
+      <div class="sg-row"><span class="sg-label" id="imf-label"><span class="en">Initial mass function (IMF)</span><span class="zh">初始质量分布（IMF）</span></span></div>
+      <div class="sg-pills" role="group" aria-labelledby="imf-label">
+        <button type="button" data-imf="kroupa">Kroupa 2001</button>
+        <button type="button" data-imf="salpeter">Salpeter 1955</button>
+        <button type="button" data-imf="custom"><span class="en">Your own</span><span class="zh">自定义</span></button>
+      </div>
+      <p class="sg-small" id="imf-note"></p>
+    </div>
+    <div class="sg-box">
+      <div class="sg-row"><label for="slope"><span class="en">Slope for massive stars</span><span class="zh">大质量端的斜率</span></label><output id="slope-out" for="slope"></output></div>
+      <input id="slope" type="range" min="-3" max="-1.6" step="0.05" value="-2.3">
+      <div class="sg-row sg-small"><span><span class="en">−3.0 (few massive stars)</span><span class="zh">−3.0（大质量星少）</span></span><span><span class="en">−1.6 (many)</span><span class="zh">−1.6（多）</span></span></div>
+    </div>
+  </div>
+  <div class="sg-sharebar-wrap">
+    <p class="sg-small"><span class="en">How the mass of new stars is shared</span><span class="zh">新生恒星的质量怎样分配</span></p>
+    <div class="sg-sharebar" id="sharebar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="sg-legend" id="share-legend"></p>
+  </div>
+</section>
+
+<section class="sg-panel" id="panel-flow" role="tabpanel" aria-labelledby="tab-flow">
+  <div class="sg-card">
+    <div class="sg-head">
+      <div>
+        <h2><span class="en">Where is the mass now?</span><span class="zh">质量现在在哪里？</span></h2>
+        <p><span class="en">Everything starts as gas. The area of each circle is its share of the total mass, and the dots show mass on the move. Half of the mass that dying stars lose goes back to the gas.</span><span class="zh">一开始全部是气体。圆的面积是它占总质量的比例，小点是正在转移的质量。恒星死亡时失去的质量有一半回到气体。</span></p>
+      </div>
+      <div class="sg-play">
+        <button type="button" class="sg-primary" id="play"></button>
+        <div class="sg-pills" role="group" aria-label="Speed / 速度">
+          <button type="button" data-speed="0.5">0.5×</button><button type="button" data-speed="1">1×</button><button type="button" data-speed="2">2×</button>
+        </div>
+      </div>
+    </div>
+    <canvas id="flow" class="sg-flow" role="img" aria-label="Mass moving between gas, stars and remnants; the values are in the table below / 质量在气体、恒星和遗迹之间流动，数值见下表"></canvas>
+    <div class="sg-row"><label for="time"><span class="en">Time step</span><span class="zh">时间步</span></label><output id="time-out" for="time"></output></div>
+    <input id="time" type="range" min="0" max="1000" step="1" value="0">
+  </div>
+
+  <div class="sg-card">
+    <div class="sg-head">
+      <div>
+        <h2><span class="en">Mass over time</span><span class="zh">质量随时间的变化</span></h2>
+        <p><span class="en">Drag on the chart to move through time.</span><span class="zh">在图上拖动可以改变时间。</span></p>
+      </div>
+      <div class="sg-pillrow">
+        <div class="sg-pills" role="group" aria-label="Chart type / 图的类型">
+          <button type="button" data-view="lines"><span class="en">Lines</span><span class="zh">曲线</span></button><button type="button" data-view="stack"><span class="en">Stacked</span><span class="zh">堆叠</span></button>
+        </div>
+        <div class="sg-pills" role="group" aria-label="Time axis / 时间轴">
+          <button type="button" data-xaxis="log"><span class="en">Log time</span><span class="zh">对数时间</span></button><button type="button" data-xaxis="linear"><span class="en">Linear time</span><span class="zh">线性时间</span></button>
+        </div>
+        <div class="sg-pills" role="group" aria-label="Mass axis / 质量轴">
+          <button type="button" data-yaxis="linear"><span class="en">Linear mass</span><span class="zh">线性质量</span></button><button type="button" data-yaxis="log"><span class="en">Log mass</span><span class="zh">对数质量</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="sg-chartgrid">
+      <div class="sg-chartbox">
+        <canvas id="chart" class="sg-chart" role="img" aria-label="Mass of each part over time; the values are in the table / 各部分质量随时间变化，数值见表"></canvas>
+        <div class="sg-tip" id="tip" hidden></div>
+      </div>
+      <div>
+        <table class="sg-table" id="live"></table>
+        <button type="button" class="sg-ghost" id="keep"></button>
+      </div>
+    </div>
+    <div class="sg-tiles" id="tiles"></div>
+    <div class="sg-try">
+      <strong><span class="en">Try this</span><span class="zh">试一试</span></strong>
+      <ul>
+        <li><span class="en">Keep this run, then change only the star formation rate. The curves move in time, but a run that finishes ends with the same remnants.</span><span class="zh">先保留这次的曲线，再只改恒星形成速率。曲线在时间上移动，但只要跑完，最后剩下的遗迹是一样的。</span></li>
+        <li><span class="en">Now change only the IMF. This time the ending changes: more massive stars leave more black holes and fewer white dwarfs.</span><span class="zh">再只改初始质量分布。这次结局变了：大质量恒星越多，留下的黑洞越多，白矮星越少。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sg-panel" id="panel-imf" role="tabpanel" aria-labelledby="tab-imf" hidden>
+  <div class="sg-card">
+    <div class="sg-head">
+      <div>
+        <h2><span class="en">How many stars of each mass are born?</span><span class="zh">每种质量的恒星各诞生多少？</span></h2>
+        <p><span class="en">The initial mass function answers this. The area under the curve in each colour is the share of that group. The dashed line is the other published IMF.</span><span class="zh">这就是初始质量分布要回答的。每种颜色下的面积是这一组所占的比例。虚线是另一种已发表的分布，供比较。</span></p>
+      </div>
+      <div class="sg-pills" role="group" aria-label="Count or mass / 数目或质量">
+        <button type="button" data-moment="0"><span class="en">Count the stars</span><span class="zh">按数目</span></button><button type="button" data-moment="1"><span class="en">Weigh the stars</span><span class="zh">按质量</span></button>
+      </div>
+    </div>
+    <canvas id="imf" class="sg-chart sg-imf" role="img" aria-label="Initial mass function; the shares are in the table below / 初始质量分布，各组比例见下表"></canvas>
+    <div class="sg-scroll"><table class="sg-table sg-wide" id="imf-table"></table></div>
+  </div>
+  <div class="sg-card">
+    <div class="sg-head">
+      <div>
+        <h2><span class="en">1,000 newborn stars</span><span class="zh">1000 颗新生恒星</span></h2>
+        <p><span class="en">Drawn at random from the IMF above. The area of a dot is the mass of the star.</span><span class="zh">按上面的分布随机抽取。圆点的面积是恒星的质量。</span></p>
+      </div>
+      <button type="button" class="sg-primary" id="redraw"><span class="en">Draw again</span><span class="zh">重新抽取</span></button>
+    </div>
+    <canvas id="stars" class="sg-stars" role="img" aria-label="1,000 random stars; the counts are written below / 随机抽取的 1000 颗恒星，数目见下方文字"></canvas>
+    <p id="stars-note"></p>
+  </div>
+</section>
+
+<section class="sg-panel" id="panel-step" role="tabpanel" aria-labelledby="tab-step" hidden>
+  <div class="sg-card">
+    <div class="sg-head">
+      <div>
+        <h2><span class="en">What happens in one step</span><span class="zh">一步里发生了什么</span></h2>
+        <p><span class="en">The whole model is this small calculation, repeated 3,000 times. The numbers are percentages of the total mass.</span><span class="zh">整个模型就是把这个小计算重复 3000 次。数字是占总质量的百分比。</span></p>
+      </div>
+      <div class="sg-play">
+        <div class="sg-pills" role="group" aria-label="Move in time / 移动时间">
+          <button type="button" data-jump="reset"><span class="en">Start</span><span class="zh">起点</span></button><button type="button" data-jump="1">+1</button><button type="button" data-jump="10">+10</button><button type="button" data-jump="100">+100</button>
+        </div>
+      </div>
+    </div>
+    <p id="step-title" class="sg-steptitle" aria-live="polite"></p>
+    <div class="sg-scroll"><table class="sg-table sg-wide" id="step-table"></table></div>
+    <p id="step-sum"></p>
+  </div>
+  <div class="sg-card">
+    <h2><span class="en">The same step as equations</span><span class="zh">写成公式</span></h2>
+    <div class="sg-eq">
+      <p>G<sub>t+1</sub> = G<sub>t</sub> − a G<sub>t</sub> + ½ Σ<sub>j</sub> d<sub>j</sub> S<sub>j,t</sub></p>
+      <p>S<sub>j,t+1</sub> = S<sub>j,t</sub> + a I<sub>j</sub> G<sub>t</sub> − d<sub>j</sub> S<sub>j,t</sub></p>
+      <p>R<sub>j,t+1</sub> = R<sub>j,t</sub> + ½ d<sub>j</sub> S<sub>j,t</sub></p>
+    </div>
+    <p><span class="en">G is the gas, S<sub>j</sub> the three groups of stars and R<sub>j</sub> their remnants. The star formation rate is a, and I<sub>j</sub> is the share of new stellar mass that the IMF gives to group j. The fractions that die per step are d = 1%, 3% and 5%.</span><span class="zh">G 是气体，S<sub>j</sub> 是三组恒星，R<sub>j</sub> 是它们的遗迹。a 是恒星形成速率，I<sub>j</sub> 是初始质量分布分给第 j 组的新生恒星质量比例。每步死亡的比例 d 是 1%、3% 和 5%。</span></p>
+    <p><span class="en">I<sub>j</sub> comes from adding up the mass of the new stars between the limits of each group:</span><span class="zh">I<sub>j</sub> 是把每组质量范围内新生恒星的质量加起来：</span></p>
+    <div class="sg-eq"><p>I<sub>j</sub> = ∫<sub><span class="en">group j</span><span class="zh">第 j 组</span></sub> M χ(M) dM ÷ ∫<sub><span class="en">all</span><span class="zh">全部</span></sub> M χ(M) dM</p></div>
+  </div>
+</section>
+
+<section class="sg-panel" id="panel-limits" role="tabpanel" aria-labelledby="tab-limits" hidden>
+  <div class="sg-card">
+    <h2><span class="en">What this model leaves out</span><span class="zh">这个模型省略了什么</span></h2>
+    <p><span class="en">It shows how the parts are connected. It does not predict how much of each a real galaxy contains.</span><span class="zh">它展示各部分之间的联系，不预测真实星系里各有多少。</span></p>
+    <div class="sg-limits">
+      <div class="sg-box"><h3><span class="en">Steps are not years</span><span class="zh">步数不是年</span></h3><p><span class="en">The star formation rate and the death rates are chosen numbers, not measurements, and one step has no fixed length in years. Compare the order and the shape of the curves, not the dates.</span><span class="zh">恒星形成速率和死亡比例是设定的数，不是测量值，一步也没有对应的年数。可以比较曲线的先后和形状，不要读成年代。</span></p></div>
+      <div class="sg-box"><h3><span class="en">One death rate per group</span><span class="zh">每组只有一个死亡比例</span></h3><p><span class="en">Real lifetimes depend strongly on mass, even inside one group: a star like the Sun lives about 10 billion years, and the smallest ones live for trillions. Here a fixed fraction dies in every step, and some stars die right after birth.</span><span class="zh">真实寿命和质量关系很大，同一组内也是：太阳这样的恒星约活 100 亿年，最小的能活数万亿年。这里每步死亡的比例固定，有些恒星刚诞生就死亡。</span></p></div>
+      <div class="sg-box"><h3><span class="en">Always half to the gas</span><span class="zh">总是一半回到气体</span></h3><p><span class="en">In reality it depends on the star. A star of 1 M☉ leaves a white dwarf of about 0.57 M☉, but one of 7 M☉ leaves only about 1.2 M☉ [3]. The model therefore gives massive stars remnants that are too heavy.</span><span class="zh">实际比例因星而异。1 M☉ 的恒星留下约 0.57 M☉ 的白矮星，7 M☉ 的只留下约 1.2 M☉ [3]。所以模型里大质量恒星的遗迹偏重。</span></p></div>
+      <div class="sg-box"><h3><span class="en">Sharp borders at 8 and 15 M☉</span><span class="zh">8 和 15 M☉ 是硬边界</span></h3><p><span class="en">About 8 M☉ is a common estimate for the lightest stars that explode as core-collapse supernovae [4]. The border between neutron stars and black holes is much less certain, and it is probably not a single mass. The value of 15 M☉ is a choice of this model.</span><span class="zh">能发生核心坍缩超新星的最小质量，常见估计约为 8 M☉ [4]。中子星和黑洞之间的界线不确定得多，很可能不是单一的质量。15 M☉ 是这个模型的取值。</span></p></div>
+      <div class="sg-box"><h3><span class="en">A closed box</span><span class="zh">封闭的盒子</span></h3><p><span class="en">No gas flows in or out, and all gas can form stars at the same rate. Binary stars, mergers, brown dwarfs and the build-up of heavy elements are left out.</span><span class="zh">没有气体流入或流出，所有气体都以同样的速率形成恒星。没有考虑双星、并合、褐矮星和重元素的积累。</span></p></div>
+      <div class="sg-box"><h3><span class="en">The IMF never changes</span><span class="zh">初始质量分布不变</span></h3><p><span class="en">Every generation of stars has the same mix of masses. The Salpeter line is also stretched: it was measured between about 0.4 and 10 M☉, and here it runs from 0.08 to 125 M☉.</span><span class="zh">每一代恒星的质量组成都相同。Salpeter 的分布也被外推了：它是在约 0.4 到 10 M☉ 之间测得的，这里用在 0.08 到 125 M☉。</span></p></div>
+    </div>
+  </div>
+  <div class="sg-card">
+    <h2><span class="en">Where it comes from</span><span class="zh">来源</span></h2>
+    <p><span class="en">The model is from my BSc final year project on stellar populations (2024 – 2025), supervised by Prof. Thijs Kouwenhoven. The Kroupa IMF uses the published slopes: −1.3 from 0.08 to 0.5 M☉ and −2.3 above.</span><span class="zh">模型来自我的本科毕业设计（恒星族群，2024 – 2025），导师是 Prof. Thijs Kouwenhoven。Kroupa 分布采用原文的斜率：0.08 到 0.5 M☉ 为 −1.3，以上为 −2.3。</span></p>
+    <ol class="sg-refs">
+      <li>Salpeter, E. E. (1955). The luminosity function and stellar evolution. <i>ApJ</i> 121, 161.</li>
+      <li>Kroupa, P. (2001). <a href="https://arxiv.org/abs/astro-ph/0009005" target="_blank" rel="noopener noreferrer">On the variation of the initial mass function</a>. <i>MNRAS</i> 322, 231.</li>
+      <li>Cummings, J. D., et al. (2018). <a href="https://arxiv.org/abs/1809.01673" target="_blank" rel="noopener noreferrer">The white dwarf initial–final mass relation for progenitor stars from 0.85 to 7.5 M☉</a>. <i>ApJ</i> 866, 21.</li>
+      <li>Smartt, S. J. (2009). <a href="https://arxiv.org/abs/0908.0700" target="_blank" rel="noopener noreferrer">Progenitors of core-collapse supernovae</a>. <i>ARA&amp;A</i> 47, 63.</li>
+    </ol>
+  </div>
+</section>

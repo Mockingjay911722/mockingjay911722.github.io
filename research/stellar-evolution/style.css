@@ -1,0 +1,145 @@
+/* Interactive stellar evolution model. Colours of the site come from assets/css/main.scss. */
+.stellar-guide {
+  --sg-gas: #7b8794;
+  --sg-1: #257de0;   /* below 8 solar masses, white dwarfs */
+  --sg-2: #f47230;   /* 8 to 15 solar masses, neutron stars */
+  --sg-3: #00b894;   /* above 15 solar masses, black holes */
+}
+[data-theme="dark"] .stellar-guide { --sg-gas: #93a0ae; --sg-1: #338ced; --sg-2: #e76624; --sg-3: #00a888; }
+
+.stellar-guide main.wrap { max-width: 1140px; padding: 20px 20px 64px; font-size: .95rem; line-height: 1.6; }
+.stellar-guide [hidden] { display: none !important; }
+.sg-back { margin: 0 0 10px; }
+.sg-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.sg-card > :first-child { margin-top: 0; }
+.sg-card > :last-child { margin-bottom: 0; }
+.sg-card h1 { font-size: 1.5rem; margin: 4px 0 6px; }
+.sg-card h2 { font-size: 1.15rem; margin: 0 0 4px; }
+.sg-card h3 { font-size: .95rem; margin: 0 0 4px; }
+.sg-kicker { margin: 0; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.sg-sub { color: var(--muted); max-width: 75ch; margin: 0 0 14px; }
+.sg-small { color: var(--muted); font-size: .8rem; margin: 0; }
+
+/* Buttons */
+.sg-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.sg-tabs button, .sg-pills button, .sg-primary, .sg-ghost {
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 13px;
+}
+.sg-tabs button:hover, .sg-pills button:hover, .sg-ghost:hover { background: var(--surface-2); }
+.sg-tabs [aria-selected="true"], .sg-tabs [aria-selected="true"]:hover, .sg-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+[data-theme="dark"] .sg-tabs [aria-selected="true"], [data-theme="dark"] .sg-primary { color: #0d1117; }
+.sg-pills { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.sg-pills button { border: 0; border-radius: 0; padding: 7px 11px; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.sg-pills button + button { border-left: 1px solid var(--line); }
+.sg-pills [aria-pressed="true"], .sg-pills [aria-pressed="true"]:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+.sg-pills button:disabled { opacity: .45; cursor: not-allowed; }
+.sg-pills button:focus-visible { outline-offset: -3px; }
+.sg-ghost { width: 100%; margin-top: 10px; }
+.sg-primary { min-width: 92px; }
+
+/* Settings */
+.sg-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.sg-box { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; min-width: 0; }
+.sg-box .sg-pills { display: flex; margin: 6px 0; background: var(--surface); }
+.sg-box .sg-pills button { flex: 1; padding: 7px 4px; }
+.sg-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.sg-row label, .sg-label { font-weight: 600; font-size: .88rem; }
+.sg-row output { font-family: var(--font-mono); font-size: .82rem; font-weight: 600; text-align: right; }
+.stellar-guide input[type="range"] { display: block; width: 100%; height: 28px; margin: 2px 0; accent-color: var(--accent); cursor: pointer; }
+.sg-sharebar-wrap { margin-top: 14px; }
+.sg-sharebar { display: flex; gap: 2px; height: 10px; margin: 6px 0; }
+.sg-sharebar i { flex: 0 1 0; border-radius: 3px; }
+.sg-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; font-size: .82rem; }
+.sg-key { display: inline-block; width: 18px; height: 0; margin-right: 7px; vertical-align: middle; border-top: 3px solid; }
+.sg-key.dashed { border-top-style: dashed; }
+.sg-swatch { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 3px; }
+
+/* Panels */
+.sg-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 20px; margin-bottom: 12px; }
+.sg-head > div:first-child { flex: 1 1 340px; }
+.sg-head p { margin: 0; color: var(--muted); font-size: .88rem; max-width: 72ch; }
+.sg-play, .sg-pillrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.stellar-guide canvas { display: block; width: 100%; }
+.sg-flow { height: 400px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 10px; }
+.sg-chartgrid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; align-items: start; }
+.sg-chartbox { position: relative; }
+.sg-chart { height: 390px; }
+#chart { cursor: ew-resize; touch-action: pan-y; }
+.sg-imf { height: 300px; }
+.sg-stars { height: 260px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.sg-tip {
+  position: absolute;
+  top: 12px;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 8px 11px;
+  font-size: .78rem;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.sg-tip div { display: flex; justify-content: space-between; gap: 14px; }
+.sg-tip b { font-variant-numeric: tabular-nums; }
+
+/* Tables */
+.sg-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.sg-table th, .sg-table td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.sg-table th { font-weight: 600; }
+.sg-table thead th { color: var(--muted); font-size: .78rem; }
+.sg-table th:first-child { text-align: left; font-weight: 500; }
+.sg-scroll { overflow-x: auto; }
+.sg-wide { min-width: 540px; margin-top: 8px; }
+.sg-steptitle { font-weight: 600; margin: 0 0 4px; }
+
+.sg-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.sg-tiles > div { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 14px; }
+.sg-tiles b { display: block; font-size: 1.25rem; line-height: 1.35; }
+.sg-tiles span { color: var(--muted); font-size: .82rem; }
+.sg-try { border-left: 3px solid var(--accent); padding-left: 14px; font-size: .9rem; }
+.sg-try ul { margin: 4px 0 0; padding-left: 1.1em; }
+.sg-eq { overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 16px; font-family: var(--font-serif); font-size: 1.05rem; white-space: nowrap; }
+.sg-eq p { margin: 4px 0; }
+.sg-limits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.sg-limits p { margin: 0; font-size: .88rem; }
+.sg-refs { padding-left: 1.4em; font-size: .88rem; }
+
+@media (max-width: 900px) {
+  .sg-controls { grid-template-columns: 1fr; }
+  .sg-chartgrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .stellar-guide main.wrap { padding: 14px 12px 48px; }
+  .sg-card { padding: 14px; }
+  .sg-card h1 { font-size: 1.25rem; }
+  .sg-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .sg-tabs button { padding: 8px 6px; }
+  .sg-flow { height: 350px; }
+  .sg-chart { height: 300px; }
+  .sg-imf { height: 250px; }
+  .sg-tiles, .sg-limits { grid-template-columns: 1fr; }
+  /* Narrow screens keep the numbers and drop the explanatory columns. */
+  .sg-wide { min-width: 0; }
+  .sg-wide th, .sg-wide td { padding: 6px 3px; }
+  #step-table { font-size: .74rem; }
+  #step-table th:nth-child(6), #step-table td:nth-child(6),
+  #imf-table th:nth-child(4), #imf-table td:nth-child(4),
+  #imf-table th:nth-child(5), #imf-table td:nth-child(5) { display: none; }
+}

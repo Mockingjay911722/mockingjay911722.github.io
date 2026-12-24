@@ -38,6 +38,7 @@ Weak gravitational lensing maps carry information about the growth of structure 
   <div class="project-item">
     <div class="project-item-head"><strong>Stellar population evolution (BSc thesis)</strong><span class="project-item-meta">University of Liverpool · 2024 – 2025</span></div>
     <p>With Prof. Thijs Kouwenhoven. Python simulations of stellar populations across cosmic time, combining an IMF with logarithmic time-stepping.</p>
+    <p><a href="/research/stellar-evolution/">Interactive model: follow the mass from gas to remnants</a></p>
   </div>
   <div class="project-item">
     <div class="project-item-head"><strong>Galaxy-cluster cosmology code</strong><span class="project-item-meta">Dr. Denis Tramonte · Summer 2023</span></div>
@@ -77,6 +78,7 @@ Weak gravitational lensing maps carry information about the growth of structure 
   <div class="project-item">
     <div class="project-item-head"><strong>恒星族群演化模拟（本科毕设）</strong><span class="project-item-meta">利物浦大学 · 2024 – 2025</span></div>
     <p>合作导师 Prof. Thijs Kouwenhoven。结合 IMF 与对数时间步长，用 Python 模拟不同宇宙时期的恒星族群演化。</p>
+    <p><a href="/research/stellar-evolution/">互动模型：看质量怎样从气体变成遗迹</a></p>
   </div>
   <div class="project-item">
     <div class="project-item-head"><strong>星系团宇宙学代码</strong><span class="project-item-meta">Dr. Denis Tramonte · 2023 年夏</span></div>
