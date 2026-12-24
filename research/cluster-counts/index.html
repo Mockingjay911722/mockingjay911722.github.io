@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Counting Galaxy Clusters · Siquan Chen</title>
+  <meta name="description" content="Interactive guide: how the number of galaxy clusters at each redshift depends on H0, Ωm and σ8, and how an MCMC works back from the counts, by Siquan Chen.">
+  <link rel="canonical" href="https://mockingjay911722.github.io/research/cluster-counts/">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="row between">
+    <a class="back" href="/research/">← <span class="en">Siquan Chen · Research</span><span class="zh">陈思全 · 研究</span></a>
+    <div class="row">
+      <button class="btn" id="lang" type="button" aria-label="Switch language / 切换语言">中</button>
+      <button class="btn" id="theme" type="button" aria-label="Toggle dark mode / 切换深浅色">☾</button>
+    </div>
+  </div>
+
+  <header class="card stack">
+    <div>
+      <p class="eyebrow"><span class="en">Galaxy cluster number counts · interactive guide</span><span class="zh">星系团计数 · 互动指南</span></p>
+      <h1><span class="en">What counting galaxy clusters says about the universe</span><span class="zh">数一数星系团，能知道宇宙的什么？</span></h1>
+      <p class="muted" style="margin-top:4px">
+        <span class="en">Galaxy clusters are the heaviest objects held together by gravity. How many there are at each distance depends on how much matter the universe has and how clumpy it is. The model runs in your browser. The skies are simulated, not observed.</span>
+        <span class="zh">星系团是靠自身引力束缚的最重的天体。不同距离上有多少星系团，取决于宇宙里有多少物质、物质聚集得有多厉害。模型直接在你的浏览器里计算；页面上的天空是模拟的，不是观测数据。</span>
+      </p>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist">
+      <button class="btn" type="button" role="tab" data-tab="survey"><span class="en">1 · Survey the sky</span><span class="zh">1 · 巡天</span></button>
+      <button class="btn" type="button" role="tab" data-tab="ingredients"><span class="en">2 · Three ingredients</span><span class="zh">2 · 三个组成部分</span></button>
+      <button class="btn" type="button" role="tab" data-tab="knobs"><span class="en">3 · Change the universe</span><span class="zh">3 · 改变宇宙</span></button>
+      <button class="btn" type="button" role="tab" data-tab="fit"><span class="en">4 · Work backwards (MCMC)</span><span class="zh">4 · 反推参数（MCMC）</span></button>
+      <button class="btn" type="button" role="tab" data-tab="checks"><span class="en">5 · Method and checks</span><span class="zh">5 · 方法与核对</span></button>
+    </nav>
+  </header>
+
+  <section class="card" id="params" aria-label="Cosmological parameters / 宇宙学参数">
+    <div class="sliders">
+      <div class="slider">
+        <label for="H0">H<sub>0</sub><span class="long muted"> · <span class="en">expansion rate, km/s/Mpc</span><span class="zh">膨胀速率，km/s/Mpc</span></span></label>
+        <output id="H0-out" for="H0"></output>
+        <input id="H0" type="range" min="60" max="80" step="0.1">
+      </div>
+      <div class="slider">
+        <label for="Om0">Ω<sub>m</sub><span class="long muted"> · <span class="en">amount of matter</span><span class="zh">物质的多少</span></span></label>
+        <output id="Om0-out" for="Om0"></output>
+        <input id="Om0" type="range" min="0.2" max="0.4" step="0.001">
+      </div>
+      <div class="slider">
+        <label for="sigma8">σ<sub>8</sub><span class="long muted"> · <span class="en">clumpiness of matter</span><span class="zh">物质的成团程度</span></span></label>
+        <output id="sigma8-out" for="sigma8"></output>
+        <input id="sigma8" type="range" min="0.6" max="1" step="0.001">
+      </div>
+    </div>
+    <div class="row presets">
+      <button class="btn" type="button" data-preset="reference"><span class="en">Reference: 70, 0.3, 0.8</span><span class="zh">参考值：70、0.3、0.8</span></button>
+      <button class="btn" type="button" data-preset="planck"><span class="en">Planck 2018</span><span class="zh">Planck 2018</span></button>
+      <button class="btn" type="button" data-preset="twin"><span class="en">Less matter, same total</span><span class="zh">物质更少，总数相同</span></button>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="card stack" id="tab-survey" role="tabpanel">
+    <div class="head row between">
+      <div>
+        <h2><span class="en">Look deeper and count what you find</span><span class="zh">越看越远，边看边数</span></h2>
+        <p class="muted">
+          <span class="en">You are at the left tip. The survey moves out to higher redshift, which means further away and further back in time. Each dot is a simulated cluster, and a bigger dot is a heavier one.</span>
+          <span class="zh">你在左边的尖端。巡天向高红移推进，也就是看得更远、更早。每个点是一个模拟的星系团，点越大质量越大。</span>
+        </p>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="sv-play"></button>
+        <button class="btn" type="button" id="sv-new"><span class="en">New sky</span><span class="zh">换一片天空</span></button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span><span class="en">Found so far</span><span class="zh">已找到</span></span><b id="sv-found"></b></div>
+      <div class="stat"><span><span class="en">Expected, whole sky</span><span class="zh">全天平均应有</span></span><b id="sv-expected"></b></div>
+      <div class="stat"><span><span class="en">Survey has reached</span><span class="zh">巡天已到</span></span><b id="sv-z"></b></div>
+      <div class="stat"><span><span class="en">Light left them</span><span class="zh">这些光出发于</span></span><b id="sv-age"></b></div>
+    </div>
+    <div class="box">
+      <canvas id="cv-cone" style="height:250px" role="img"></canvas>
+      <canvas id="cv-found" style="height:190px" role="img"></canvas>
+      <div class="legend">
+        <span><i class="k-dot"></i><span id="sv-share"></span></span>
+        <span id="sv-missed-key" hidden><i class="k-ring"></i><span class="en">missed, heavier than 10<sup>14.6</sup> M<sub>☉</sub>/h</span><span class="zh">漏掉的，质量大于 10<sup>14.6</sup> M<sub>☉</sub>/h</span></span>
+        <span><i class="k-dash"></i><span class="en">average number expected per bin</span><span class="zh">每个区间平均应有的个数</span></span>
+        <label><input type="checkbox" id="sv-missed"> <span class="en">Show clusters the survey misses</span><span class="zh">显示没被探测到的星系团</span></label>
+      </div>
+    </div>
+    <p class="small muted">
+      <span class="en">Few clusters are found nearby because there is little volume there. Few are found far away because gravity had not yet had time to build them. The height inside the cone is random and only spreads the dots out.</span>
+      <span class="zh">近处找到的少，是因为那里体积小；远处找到的少，是因为当时引力还没来得及聚成这么重的天体。点在锥内的高度是随机的，只是为了把点分开。</span>
+    </p>
+  </section>
+
+  <!-- 2 -->
+  <section class="card stack" id="tab-ingredients" role="tabpanel" hidden>
+    <div class="head">
+      <h2><span class="en">The count is a product of three things</span><span class="zh">个数是三样东西相乘的结果</span></h2>
+      <p class="muted">
+        <span class="en">At each redshift: how much space there is, how many clusters of each mass sit in it, and how likely the survey is to see them.</span>
+        <span class="zh">在每个红移处：空间有多大，里面各种质量的星系团有多少，以及巡天能看到它们的概率有多大。</span>
+      </p>
+    </div>
+    <div class="row">
+      <label for="ing-z" style="font-weight:600"><span class="en">Redshift</span><span class="zh">红移</span></label>
+      <input id="ing-z" type="range" min="0.02" max="2" step="0.01" value="0.35" style="flex:1 1 180px;width:auto">
+      <output id="ing-z-out" class="mono" style="font-weight:700"></output>
+      <button class="btn primary" type="button" id="ing-play"></button>
+    </div>
+    <div class="sum">
+      <div class="box"><span class="small muted"><span class="en">Volume per unit redshift</span><span class="zh">单位红移的体积</span></span><b id="ing-v"></b><span class="small muted">(Gpc/h)³</span></div>
+      <span class="op">×</span>
+      <div class="box"><span class="small muted"><span class="en">Detectable clusters per volume</span><span class="zh">单位体积里能探测到的个数</span></span><b id="ing-n"></b><span class="small muted"><span class="en">per (Gpc/h)³</span><span class="zh">每 (Gpc/h)³</span></span></div>
+      <span class="op">=</span>
+      <div class="box"><span class="small muted"><span class="en">dN/dz, whole sky</span><span class="zh">dN/dz，全天</span></span><b id="ing-p"></b><span class="small muted"><span class="en">clusters per unit redshift</span><span class="zh">个 / 单位红移</span></span></div>
+    </div>
+    <div class="cols two">
+      <div class="box">
+        <h3><span class="en">A. Volume: grows with distance</span><span class="zh">A. 体积：越远越大</span></h3>
+        <canvas id="cv-vol" style="height:210px" role="img"></canvas>
+      </div>
+      <div class="box">
+        <h3><span class="en">B. Halo mass function: heavy clusters are rare, and rarer early on</span><span class="zh">B. 晕质量函数：重的星系团很少，早期更少</span></h3>
+        <canvas id="cv-mf" style="height:210px" role="img"></canvas>
+        <div class="legend">
+          <span><i class="k-line"></i><span class="en">all clusters at this redshift</span><span class="zh">该红移处的全部星系团</span></span>
+          <span><i class="k-line c2"></i><span class="en">detected</span><span class="zh">能探测到的</span></span>
+          <span><i class="k-dash"></i><span class="en">all, close to today (z = 0.02)</span><span class="zh">接近今天的全部（z = 0.02）</span></span>
+        </div>
+      </div>
+      <div class="box">
+        <h3><span class="en">C. Selection function: chance of detecting a cluster</span><span class="zh">C. 选择函数：探测到一个星系团的概率</span></h3>
+        <canvas id="cv-sel" style="height:210px" role="img"></canvas>
+      </div>
+      <div class="box">
+        <h3><span class="en">D. The product: dN/dz</span><span class="zh">D. 相乘的结果：dN/dz</span></h3>
+        <canvas id="cv-dndz" style="height:210px" role="img"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card stack" id="tab-knobs" role="tabpanel" hidden>
+    <div class="head">
+      <h2><span class="en">Move the sliders and watch the counts</span><span class="zh">拖动滑块，看个数怎样变</span></h2>
+      <p class="muted">
+        <span class="en">A small change in Ω<sub>m</sub> or σ<sub>8</sub> changes the number of clusters a lot, because clusters form only from the rarest, densest regions. H<sub>0</sub> matters much less.</span>
+        <span class="zh">Ω<sub>m</sub> 或 σ<sub>8</sub> 稍微一变，星系团的数量就会变很多，因为星系团只在最稀少、最致密的区域形成。H<sub>0</sub> 的影响小得多。</span>
+      </p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span><span class="en">Clusters, whole sky</span><span class="zh">全天星系团总数</span></span><b id="kn-total"></b></div>
+      <div class="stat"><span><span class="en">Compared with reference</span><span class="zh">与参考值相比</span></span><b id="kn-ratio"></b></div>
+      <div class="stat"><span><span class="en">Median redshift</span><span class="zh">红移中位数</span></span><b id="kn-median"></b></div>
+      <div class="stat"><span><span class="en">Beyond redshift 1</span><span class="zh">红移大于 1 的</span></span><b id="kn-far"></b></div>
+    </div>
+    <div class="box">
+      <div class="row between">
+        <h3 id="kn-title"></h3>
+        <div class="pills" id="kn-mode">
+          <button type="button" data-v="N"><span class="en">Number per bin</span><span class="zh">每个区间的个数</span></button>
+          <button type="button" data-v="dNdz">dN/dz</button>
+        </div>
+      </div>
+      <canvas id="cv-knobs" style="height:290px" role="img"></canvas>
+      <div class="legend">
+        <span><i class="k-bar"></i><span class="en">your universe</span><span class="zh">你设的宇宙</span></span>
+        <span><i class="k-dash"></i><span class="en">reference (70, 0.3, 0.8)</span><span class="zh">参考值（70、0.3、0.8）</span></span>
+      </div>
+      <details class="small">
+        <summary><span class="en">Show the numbers</span><span class="zh">显示数值</span></summary>
+        <div class="scroll"><table id="kn-table"></table></div>
+      </details>
+    </div>
+    <div class="cols two">
+      <div class="box">
+        <h3><span class="en">What a 1% increase in each parameter does to the total</span><span class="zh">每个参数增加 1%，总数变化多少</span></h3>
+        <canvas id="cv-sens" style="height:230px" role="img"></canvas>
+        <p class="small muted">
+          <span class="en">Worked out at the current slider values, with the other two parameters held fixed.</span>
+          <span class="zh">在当前滑块的取值处计算，另外两个参数保持不变。</span>
+        </p>
+      </div>
+      <div class="box">
+        <h3><span class="en">Total number for every Ω<sub>m</sub> and σ<sub>8</sub></span><span class="zh">不同 Ω<sub>m</sub> 和 σ<sub>8</sub> 下的总数</span></h3>
+        <canvas id="cv-map" style="height:270px;cursor:crosshair" role="img"></canvas>
+        <p class="small muted">
+          <span class="en">Click the map to move there. Along the orange line the total stays at the reference value: less matter can be made up for by more clumping. Only the spread over redshift tells such universes apart.</span>
+          <span class="zh">点一下图就能移到那里。沿着橙线走，总数始终等于参考值：物质少一些，可以用成团更强来补偿。只有个数随红移的分布能区分这些宇宙。</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card stack" id="tab-fit" role="tabpanel" hidden>
+    <div class="head">
+      <h2><span class="en">Start from the counts and recover the universe</span><span class="zh">从个数出发，反推宇宙</span></h2>
+      <p class="muted">
+        <span class="en">The sliders above now set a hidden true universe, and one sky is drawn from it. 24 walkers start at random and see only the counts. Each one keeps trying new parameters and tends to stay where the counts are more likely. Where they spend their time is the answer, with its uncertainty.</span>
+        <span class="zh">现在上面的滑块设定的是“真实宇宙”，并从中抽出一片天空。24 个行走者从随机位置出发，只能看到星系团的个数。它们不断尝试新参数，更愿意留在让这些个数更可能出现的地方。它们停留的分布就是答案，也包含了误差。</span>
+      </p>
+    </div>
+    <div class="row" style="align-items:end">
+      <button class="btn primary" type="button" id="ft-run"></button>
+      <button class="btn" type="button" id="ft-new"><span class="en">New sky</span><span class="zh">换一片天空</span></button>
+      <div class="field"><span><span class="en">Sky covered</span><span class="zh">巡天面积</span></span>
+        <div class="pills" id="ft-sky">
+          <button type="button" data-v="1"><span class="en">All</span><span class="zh">全天</span></button>
+          <button type="button" data-v="0.25">25%</button>
+          <button type="button" data-v="0.05">5%</button>
+        </div>
+      </div>
+      <div class="field"><span><span class="en">Known beforehand about H<sub>0</sub></span><span class="zh">事先对 H<sub>0</sub> 的了解</span></span>
+        <div class="pills" id="ft-prior">
+          <button type="button" data-v="gauss">70 ± 1</button>
+          <button type="button" data-v="flat"><span class="en">only 60 to 80</span><span class="zh">只知道 60 到 80</span></button>
+        </div>
+      </div>
+    </div>
+    <p id="ft-status" aria-live="off"></p>
+    <div class="cols two">
+      <div class="box">
+        <h3><span class="en">Where the walkers go</span><span class="zh">行走者去了哪里</span></h3>
+        <canvas id="cv-corner" role="img"></canvas>
+        <div class="legend">
+          <span><i class="k-dot"></i><span class="en">walkers now</span><span class="zh">行走者当前位置</span></span>
+          <span><i class="k-line"></i><span class="en">68% and 95% regions</span><span class="zh">68% 和 95% 区域</span></span>
+          <span><i class="k-line c2"></i><span class="en">true value</span><span class="zh">真实值</span></span>
+          <span><i class="k-dash"></i><span class="en">H<sub>0</sub> prior</span><span class="zh">H<sub>0</sub> 先验</span></span>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3><span class="en">What was recovered</span><span class="zh">反推结果</span></h3>
+          <div class="scroll"><table id="ft-table"></table></div>
+          <p class="small" id="ft-note"></p>
+        </div>
+        <div class="box">
+          <h3><span class="en">The data, and what the walkers predict</span><span class="zh">数据，和行走者给出的预测</span></h3>
+          <canvas id="cv-data" style="height:190px" role="img"></canvas>
+          <div class="legend">
+            <span><i class="k-dot c2"></i><span class="en">counted clusters ± √N</span><span class="zh">数到的个数 ± √N</span></span>
+            <span><i class="k-line"></i><span class="en">one line per walker</span><span class="zh">每个行走者一条线</span></span>
+          </div>
+        </div>
+        <div class="box">
+          <div class="row between">
+            <h3><span class="en">Path of each walker</span><span class="zh">每个行走者的轨迹</span></h3>
+            <div class="pills" id="ft-trace">
+              <button type="button" data-v="0">H<sub>0</sub></button>
+              <button type="button" data-v="1">Ω<sub>m</sub></button>
+              <button type="button" data-v="2">σ<sub>8</sub></button>
+            </div>
+          </div>
+          <canvas id="cv-trace" style="height:170px" role="img"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card stack" id="tab-checks" role="tabpanel" hidden>
+    <div class="head">
+      <h2><span class="en">How the numbers are made, and how far to trust them</span><span class="zh">这些数怎么算的，能信到什么程度</span></h2>
+    </div>
+    <div class="cols two">
+      <div class="box">
+        <h3><span class="en">The model</span><span class="zh">模型</span></h3>
+        <ul class="small">
+          <li><span class="en">Flat ΛCDM with Ω<sub>b</sub> = 0.05 and n<sub>s</sub> = 0.96, over the full sky from redshift 0 to 2.</span><span class="zh">平坦 ΛCDM，Ω<sub>b</sub> = 0.05，n<sub>s</sub> = 0.96；全天，红移 0 到 2。</span></li>
+          <li><span class="en">Halo mass function of <a href="https://arxiv.org/abs/1212.0095">Watson et al. (2013)</a> for M<sub>500c</sub>, with the transfer function of <a href="https://arxiv.org/abs/astro-ph/9709112">Eisenstein &amp; Hu (1998)</a>.</span><span class="zh">晕质量函数用 <a href="https://arxiv.org/abs/1212.0095">Watson et al. (2013)</a>，质量定义为 M<sub>500c</sub>；转移函数用 <a href="https://arxiv.org/abs/astro-ph/9709112">Eisenstein &amp; Hu (1998)</a>。</span></li>
+          <li><span class="en">Selection function: the detection probability is one half at 10<sup>14.8</sup> M<sub>☉</sub>/h. The transition widens from 0.25 at z = 0 to 0.40 at z = 2. It is a simple made-up survey, not a real one.</span><span class="zh">选择函数：质量为 10<sup>14.8</sup> M<sub>☉</sub>/h 时探测概率为一半，过渡宽度从 z = 0 的 0.25 增加到 z = 2 的 0.40。这是一个简化的假想巡天，不是真实巡天。</span></li>
+          <li><span class="en">The fit uses 20 redshift bins, a Poisson likelihood, and flat priors over the slider ranges, plus the H<sub>0</sub> prior you choose. The walkers use the stretch move of <a href="https://msp.org/camcos/2010/5-1/p04.xhtml">Goodman &amp; Weare (2010)</a>, the same method as emcee.</span><span class="zh">拟合用 20 个红移区间、泊松似然，先验在滑块范围内均匀，再加上你选的 H<sub>0</sub> 先验。行走者用 <a href="https://msp.org/camcos/2010/5-1/p04.xhtml">Goodman &amp; Weare (2010)</a> 的 stretch move，和 emcee 的方法相同。</span></li>
+          <li><span class="en">Only counting noise is included. A real analysis is less precise, mainly because cluster masses are hard to measure.</span><span class="zh">这里只考虑计数的随机误差。真实分析没有这么精确，主要因为星系团的质量很难测准。</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3><span class="en">Compared with the Python tools</span><span class="zh">与 Python 工具对比</span></h3>
+        <div class="scroll"><table>
+          <tr><th><span class="en">Quantity</span><span class="zh">量</span></th><th class="num">Python</th><th class="num"><span class="en">This page</span><span class="zh">本页</span></th></tr>
+          <tr><td><span class="en">Total at the reference values (colossus)</span><span class="zh">参考值下的总数（colossus）</span></td><td class="num">734.6</td><td class="num">733.4</td></tr>
+          <tr><td>Ω<sub>m</sub><span class="en">, one simulated sky (emcee)</span><span class="zh">，同一片模拟天空（emcee）</span></td><td class="num">0.3018 ± 0.0047</td><td class="num">0.3019 ± 0.0045</td></tr>
+          <tr><td>σ<sub>8</sub><span class="en">, same sky</span><span class="zh">，同一片天空</span></td><td class="num">0.7972 ± 0.0063</td><td class="num">0.7972 ± 0.0061</td></tr>
+          <tr><td>H<sub>0</sub><span class="en">, same sky, prior 70 ± 1</span><span class="zh">，同一片天空，先验 70 ± 1</span></td><td class="num">70.0 ± 1.0</td><td class="num">70.0 ± 1.0</td></tr>
+        </table></div>
+        <p class="small muted">
+          <span class="en">Over 40 points across the slider ranges, the total differs from colossus by at most 0.7%, and the number in a bin by at most 1.3%. At the three points checked this way, almost all of the difference comes from the lookup tables colossus uses: with them turned off it agrees to 0.03%.</span>
+          <span class="zh">在滑块范围内取 40 个点，总数与 colossus 最多差 0.7%，单个区间最多差 1.3%。在专门核对的 3 个点上，差别几乎都来自 colossus 自己的插值表：关掉插值表后，相差不到 0.03%。</span>
+        </p>
+      </div>
+    </div>
+    <div class="box">
+      <h3><span class="en">Why the numbers differ from the code repository</span><span class="zh">为什么和代码仓库里的数不同</span></h3>
+      <p class="small">
+        <span class="en">The model comes from my <a href="https://github.com/Mockingjay911722/Cluster-Number-Counts">Cluster-Number-Counts</a> project. Its README gives about 1,050 clusters for the reference universe. This page gives about 733.</span>
+        <span class="zh">模型来自我的 <a href="https://github.com/Mockingjay911722/Cluster-Number-Counts">Cluster-Number-Counts</a> 项目。仓库 README 给出参考宇宙约有 1,050 个星系团，本页约为 733 个。</span>
+      </p>
+      <ul class="small">
+        <li><span class="en"><b>Units.</b> The script combines distances in Mpc/h with H<sub>0</sub> per Mpc. That makes the count 1/h = 1.43 times too high and exaggerates the effect of H<sub>0</sub>. Here both use Mpc/h.</span><span class="zh"><b>单位。</b>原脚本把以 Mpc/h 为单位的距离和以 Mpc 为单位的 H<sub>0</sub> 混在一起用，个数因此偏高 1/h = 1.43 倍，H<sub>0</sub> 的影响也被放大。本页统一用 Mpc/h。</span></li>
+        <li><span class="en"><b>Counts.</b> The figures there add up dN/dz at the sampled redshifts, which gives a shape but not a number of clusters. Here dN/dz is integrated over each bin.</span><span class="zh"><b>个数。</b>仓库里的图把各采样红移处的 dN/dz 直接相加，只能看形状，不是星系团个数。本页对每个区间积分。</span></li>
+        <li><span class="en"><b>Likelihood.</b> The fit there halves the Poisson log-likelihood and allows narrower ranges. Here it is the standard Poisson likelihood.</span><span class="zh"><b>似然。</b>仓库里的拟合把泊松对数似然乘了 0.5，参数范围也更窄。本页用标准的泊松似然。</span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+<div id="tip" hidden></div>
+<script src="model.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>
