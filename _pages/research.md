@@ -41,6 +41,7 @@ Weak gravitational lensing maps carry information about the growth of structure 
   <div class="project-item">
     <div class="project-item-head"><strong>Galaxy-cluster cosmology code</strong><span class="project-item-meta">Dr. Denis Tramonte · Summer 2023</span></div>
     <p>Forward model for cluster number counts; MCMC inference of Ω<sub>m</sub>, σ<sub>8</sub>, H<sub>0</sub> with <code>emcee</code> and <code>Colossus</code>; posteriors with <code>getdist</code>.</p>
+    <p><a href="/research/cluster-counts/">How cluster counts reveal the cosmology: interactive guide</a></p>
   </div>
   <div class="project-item"><div class="project-item-head"><strong>Numerical eigenvalue methods</strong><span class="project-item-meta">Interactive guide</span></div><p>The QR algorithm, shifts and finite differences, one step at a time. <a href="/research/eigenvalue-guide/">Open the guide</a></p></div>
 </div>
@@ -78,6 +79,7 @@ Weak gravitational lensing maps carry information about the growth of structure 
   <div class="project-item">
     <div class="project-item-head"><strong>星系团宇宙学代码</strong><span class="project-item-meta">Dr. Denis Tramonte · 2023 年夏</span></div>
     <p>星系团数目正向模型；用 <code>emcee</code> 和 <code>Colossus</code> 做 Ω<sub>m</sub>、σ<sub>8</sub>、H<sub>0</sub> 的 MCMC 推断，用 <code>getdist</code> 画后验。</p>
+    <p><a href="/research/cluster-counts/">星系团计数互动指南（中英双语）</a></p>
   </div>
   <div class="project-item"><div class="project-item-head"><strong>特征值的数值方法</strong><span class="project-item-meta">互动指南</span></div><p>一步一步看 QR 算法、位移和有限差分。<a href="/research/eigenvalue-guide/">打开互动指南</a></p></div>
 </div>
