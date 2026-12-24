@@ -1,0 +1,298 @@
+---
+layout: default
+title: "Eigenvalue methods: interactive guide"
+description: "Interactive guide to the QR algorithm, shifts and finite difference eigenvalue problems. Type a small matrix and watch it turn into its eigenvalues."
+body_class: eig-page
+extra_css: [/research/eigenvalue-guide/guide.css]
+extra_js: [/research/eigenvalue-guide/eig.js, /research/eigenvalue-guide/guide.js]
+---
+<div class="eg">
+  <header class="eg-panel eg-top">
+    <p class="eg-back"><a href="/research/"><span class="en">← Research</span><span class="zh">← 研究</span></a></p>
+    <h1><span class="en">How a computer finds eigenvalues</span><span class="zh">计算机怎样求特征值</span></h1>
+    <p class="eg-sub">
+      <span class="en">Split a matrix into two factors, multiply them in the opposite order, repeat, and its eigenvalues appear on the diagonal. This guide lets you watch that happen, step by step, on a matrix you choose.</span>
+      <span class="zh">把矩阵分解成两个因子，反过来相乘，不断重复，特征值就会出现在对角线上。你可以自己选一个矩阵，一步一步看它发生。</span>
+    </p>
+    <nav class="eg-nav" id="modnav" aria-label="Modules / 模块">
+      <a href="#start" data-mod="start"><span class="en">0 · Start here</span><span class="zh">0 · 从这里开始</span></a>
+      <a href="#vectors" data-mod="vectors"><span class="en">1 · Eigenvectors</span><span class="zh">1 · 特征向量</span></a>
+      <a href="#qr" data-mod="qr"><span class="en">2 · QR iteration</span><span class="zh">2 · QR 迭代</span></a>
+      <a href="#shifts" data-mod="shifts"><span class="en">3 · Shifts</span><span class="zh">3 · 位移</span></a>
+      <a href="#grid" data-mod="grid"><span class="en">4 · Finite differences</span><span class="zh">4 · 有限差分</span></a>
+    </nav>
+    <noscript><p class="eg-note">This guide needs JavaScript. 本页需要启用 JavaScript。</p></noscript>
+  </header>
+
+  <!-- ═════════ 0 · Start ═════════ -->
+  <section id="panel-start" class="eg-module">
+    <div class="eg-panel">
+      <h2><span class="en">The whole idea in one picture</span><span class="zh">一张图看懂</span></h2>
+      <div class="eg-two">
+        <div class="eg-box">
+          <div class="eg-boxhead">
+            <b><span class="en">QR iteration on a 5 × 5 matrix</span><span class="zh">对一个 5 × 5 矩阵做 QR 迭代</span></b>
+            <button type="button" class="eg-btn small" id="hero-play"></button>
+          </div>
+          <div id="hero-matrix"></div>
+          <p class="eg-cap" id="hero-cap" aria-live="off"></p>
+        </div>
+        <div>
+          <p>
+            <span class="en">An <b>eigenvector</b> of A is a direction that A only stretches: Ax = λx. The stretch factor λ is the <b>eigenvalue</b>. Vibration frequencies, energy levels and the stability of a system are all eigenvalues.</span>
+            <span class="zh">如果 A 作用在某个方向上只会拉伸它，即 Ax = λx，这个方向就是 A 的<b>特征向量</b>，拉伸的倍数 λ 就是<b>特征值</b>。振动频率、能级、系统是否稳定，都是特征值问题。</span>
+          </p>
+          <p>
+            <span class="en">On paper you solve det(A − λI) = 0. For a matrix larger than 4 × 4 there is no general formula for the roots, and tiny rounding errors in the polynomial can move them a lot. So numerical software takes another road: it <b>iterates</b>.</span>
+            <span class="zh">手算时解的是 det(A − λI) = 0。但矩阵大于 4 × 4 时没有通用的求根公式，而且多项式系数上很小的舍入误差就可能让根移动很多。所以数值软件走另一条路：<b>迭代</b>。</span>
+          </p>
+          <p>
+            <span class="en">In the picture, the colour shows the size of each entry. Everything below the diagonal fades away. What stays on the diagonal is the answer.</span>
+            <span class="zh">图中颜色表示每个元素的大小。对角线以下的元素逐渐消失，留在对角线上的就是答案。</span>
+          </p>
+        </div>
+      </div>
+      <div class="eg-flow">
+        <a class="eg-box" href="#vectors"><b><span class="en">1 · Eigenvectors</span><span class="zh">1 · 特征向量</span></b><span class="en">Turn a vector by hand until A only stretches it. Then let power iteration do it for you.</span><span class="zh">用手转动向量，直到 A 只拉伸它；再让幂迭代替你做。</span></a>
+        <a class="eg-box" href="#qr"><b><span class="en">2 · QR iteration</span><span class="zh">2 · QR 迭代</span></b><span class="en">Type a matrix and play the iteration. See how fast each entry fades and why.</span><span class="zh">输入一个矩阵并播放迭代，看每个元素消失得多快，以及为什么。</span></a>
+        <a class="eg-box" href="#shifts"><b><span class="en">3 · Shifts</span><span class="zh">3 · 位移</span></b><span class="en">Subtract the right number first, and hundreds of steps become a handful.</span><span class="zh">先减去一个合适的数，几百步就变成几步。</span></a>
+        <a class="eg-box" href="#grid"><b><span class="en">4 · Finite differences</span><span class="zh">4 · 有限差分</span></b><span class="en">Turn a differential equation into a matrix, refine the grid, and approach the exact eigenvalues.</span><span class="zh">把微分方程变成矩阵，加密网格，逼近精确的特征值。</span></a>
+      </div>
+      <p class="eg-cap">
+        <span class="en">Nothing here is a recording. Every matrix, curve and table is computed in your browser while you use the page.</span>
+        <span class="zh">这里没有预先录好的动画：所有矩阵、曲线和表格都是你使用时在浏览器里现算的。</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═════════ 1 · Eigenvectors ═════════ -->
+  <section id="panel-vectors" class="eg-module" hidden>
+    <div class="eg-panel">
+      <h2><span class="en">Find the directions that A only stretches</span><span class="zh">找出 A 只拉伸、不转动的方向</span></h2>
+      <p class="eg-lead">
+        <span class="en"><b>Drag the blue vector x</b> around the circle. The orange vector is Ax. When the two lie on one line, x is an eigenvector. A symmetric 2 × 2 matrix has two such directions, at right angles.</span>
+        <span class="zh"><b>拖动蓝色向量 x</b> 绕圆转动，橙色向量是 Ax。两者落在同一条直线上时，x 就是特征向量。对称的 2 × 2 矩阵有两个这样的方向，它们互相垂直。</span>
+      </p>
+      <div class="eg-two">
+        <div class="eg-stack">
+          <div class="eg-box">
+            <div id="vec-plane"></div>
+            <div class="eg-legend" id="vec-legend"></div>
+            <div class="eg-sliders" id="vec-sliders"></div>
+          </div>
+          <div class="eg-box">
+            <b><span class="en">Rayleigh quotient r(x) for every direction</span><span class="zh">每个方向上的 Rayleigh 商 r(x)</span></b>
+            <div id="vec-rayleigh"></div>
+            <p class="eg-cap">
+              <span class="en">r(x) = xᵀAx / xᵀx is the best guess for λ that a vector x can give. Its top and bottom are exactly the two eigenvalues. The curve is flat there, so a vector that is slightly wrong still gives a very good eigenvalue.</span>
+              <span class="zh">r(x) = xᵀAx / xᵀx 是向量 x 能给出的对 λ 的最佳估计。曲线的最高点和最低点正好是两个特征值。那里曲线很平，所以向量稍有偏差时，特征值仍然很准。</span>
+            </p>
+          </div>
+        </div>
+        <div class="eg-stack">
+          <div class="eg-box">
+            <b><span class="en">Let an iteration turn the vector</span><span class="zh">让迭代来转动向量</span></b>
+            <div class="eg-pills" id="vec-methods" role="group" aria-label="Method / 方法"></div>
+            <div id="vec-mu"></div>
+            <div class="eg-row">
+              <button type="button" class="eg-btn primary" id="vec-step"><span class="en">One step</span><span class="zh">走一步</span></button>
+              <button type="button" class="eg-btn" id="vec-run"><span class="en">Ten steps</span><span class="zh">走十步</span></button>
+              <button type="button" class="eg-btn" id="vec-reset"><span class="en">New start</span><span class="zh">重新开始</span></button>
+            </div>
+            <p class="eg-cap" id="vec-explain"></p>
+            <p class="eg-read" id="vec-read"></p>
+          </div>
+          <div class="eg-box">
+            <b><span class="en">Angle to the closest eigenvector</span><span class="zh">与最近的特征向量的夹角</span></b>
+            <div id="vec-angle"></div>
+          </div>
+        </div>
+      </div>
+      <div class="eg-three">
+        <div class="eg-box"><b><span class="en">Power iteration</span><span class="zh">幂迭代</span></b><p><span class="en">Each step multiplies the wrong part of x by |λ₂/λ₁|. If the two sizes are close, progress is slow. If λ₂ = −λ₁, it never settles.</span><span class="zh">每一步把 x 中“错误的部分”乘以 |λ₂/λ₁|。两者大小接近时收敛很慢；λ₂ = −λ₁ 时永远不会收敛。</span></p></div>
+        <div class="eg-box"><b><span class="en">Inverse iteration</span><span class="zh">反迭代</span></b><p><span class="en">Use (A − μI)⁻¹ in place of A. The eigenvalue nearest to μ becomes the dominant one, and the closer μ is, the faster it goes.</span><span class="zh">用 (A − μI)⁻¹ 代替 A，离 μ 最近的特征值就成了主导，μ 越接近，收敛越快。</span></p></div>
+        <div class="eg-box"><b><span class="en">Rayleigh quotient iteration</span><span class="zh">Rayleigh 商迭代</span></b><p><span class="en">Update μ to r(x) after every step. For a symmetric matrix the number of correct digits then roughly triples per step. This is the seed of the shifts in module 3.</span><span class="zh">每一步都把 μ 更新为 r(x)。对称矩阵的正确位数每步大约变为三倍。第 3 部分的位移就来自这个想法。</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 2 · QR ═════════ -->
+  <section id="panel-qr" class="eg-module" hidden>
+    <div class="eg-panel">
+      <h2><span class="en">QR iteration: factor, swap, repeat</span><span class="zh">QR 迭代：分解、交换、重复</span></h2>
+      <p class="eg-lead">
+        <span class="en">Write A = QR, with Q orthogonal and R upper triangular. Multiply the factors in the opposite order: RQ. Because RQ = QᵀAQ, the new matrix has <b>the same eigenvalues</b>. Do this again and again and the part below the diagonal goes to zero.</span>
+        <span class="zh">把 A 写成 QR，Q 是正交矩阵，R 是上三角矩阵；再把两个因子反过来相乘得到 RQ。因为 RQ = QᵀAQ，新矩阵的<b>特征值不变</b>。不断重复，对角线以下的部分就趋于零。</span>
+      </p>
+      <div class="eg-two">
+        <div class="eg-box">
+          <b><span class="en">Your matrix</span><span class="zh">你的矩阵</span></b>
+          <div class="eg-pills" id="qr-presets" role="group" aria-label="Examples / 示例"></div>
+          <p class="eg-cap" id="qr-preset-note"></p>
+          <div id="qr-editor"></div>
+          <div class="eg-row">
+            <div class="eg-pills" id="qr-size" role="group" aria-label="Size / 大小"></div>
+            <label class="eg-check"><input type="checkbox" id="qr-sym"> <span class="en">keep symmetric</span><span class="zh">保持对称</span></label>
+            <button type="button" class="eg-btn small" id="qr-random"><span class="en">Random</span><span class="zh">随机</span></button>
+          </div>
+          <p class="eg-error" id="qr-error" role="alert" hidden></p>
+        </div>
+        <div class="eg-box">
+          <div class="eg-boxhead"><b id="qr-title"></b><span class="eg-badge" id="qr-status"></span></div>
+          <div id="qr-matrix"></div>
+          <div class="eg-row eg-player">
+            <button type="button" class="eg-btn primary" id="qr-play"></button>
+            <button type="button" class="eg-btn" id="qr-back" aria-label="Back / 上一步">‹</button>
+            <button type="button" class="eg-btn" id="qr-next" aria-label="Next / 下一步">›</button>
+            <button type="button" class="eg-btn" id="qr-end"><span class="en">End</span><span class="zh">到最后</span></button>
+            <input type="range" id="qr-k" min="0" value="0" step="1" aria-label="Step / 步数">
+          </div>
+          <div class="eg-row">
+            <span class="eg-lab"><span class="en">Speed</span><span class="zh">速度</span></span><div class="eg-pills" id="qr-speed" role="group" aria-label="Speed / 速度"></div>
+          </div>
+          <div class="eg-row">
+            <span class="eg-lab"><span class="en">Shift</span><span class="zh">位移</span></span><div class="eg-pills" id="qr-shift" role="group" aria-label="Shift / 位移"></div>
+          </div>
+          <label class="eg-check"><input type="checkbox" id="qr-hess" checked> <span class="en">first bring A to Hessenberg form (zeros below the first subdiagonal)</span><span class="zh">先把 A 化为 Hessenberg 形式（次对角线以下全为零）</span></label>
+          <p class="eg-cap" id="qr-explain" aria-live="off"></p>
+        </div>
+      </div>
+
+      <div class="eg-box">
+        <b><span class="en">This step under the microscope</span><span class="zh">放大看这一步</span></b>
+        <div class="eg-micro" id="qr-micro"></div>
+      </div>
+
+      <div class="eg-two">
+        <div class="eg-box">
+          <b><span class="en">The diagonal settles on the eigenvalues</span><span class="zh">对角线收敛到特征值</span></b>
+          <div id="qr-diag"></div>
+          <p class="eg-cap"><span class="en">Solid: diagonal entries. Dashed: eigenvalues (for a complex pair, the real part). Click a chart to jump to that step.</span><span class="zh">实线：对角元。虚线：特征值（复数对画的是实部）。点图可以跳到那一步。</span></p>
+        </div>
+        <div class="eg-box">
+          <b><span class="en">The subdiagonal fades (log scale)</span><span class="zh">次对角元变小（对数坐标）</span></b>
+          <div id="qr-sub"></div>
+          <p class="eg-cap"><span class="en">A straight line on this scale means: every step multiplies the entry by the same factor.</span><span class="zh">在对数坐标下是一条直线，意思是每一步都乘以同一个倍数。</span></p>
+        </div>
+      </div>
+      <div class="eg-two">
+        <div class="eg-box">
+          <b><span class="en">Reading the answer off the diagonal</span><span class="zh">从对角线上读出答案</span></b>
+          <div class="eg-scroll"><table class="eg-table" id="qr-values"></table></div>
+        </div>
+        <div class="eg-box">
+          <b><span class="en">How fast each subdiagonal entry shrinks</span><span class="zh">每个次对角元缩小的速度</span></b>
+          <div class="eg-scroll"><table class="eg-table" id="qr-rates"></table></div>
+          <p class="eg-cap" id="qr-rates-note"></p>
+        </div>
+      </div>
+      <div class="eg-three">
+        <div class="eg-box"><b><span class="en">Why it works</span><span class="zh">为什么有效</span></b><p><span class="en">QR iteration is power iteration on all directions at once. Q keeps the directions perpendicular, so they cannot all collapse onto the largest one. That is why the largest eigenvalue usually ends up at the top left.</span><span class="zh">QR 迭代相当于同时对所有方向做幂迭代，而 Q 让这些方向保持垂直，不会全部倒向最大的那个。所以最大的特征值通常出现在左上角。</span></p></div>
+        <div class="eg-box"><b><span class="en">Why Hessenberg first</span><span class="zh">为什么先化为 Hessenberg</span></b><p><span class="en">One QR step on a full n × n matrix costs about n³ operations. On a Hessenberg matrix it costs about n², on a tridiagonal one about n, and the zeros survive every step.</span><span class="zh">对满的 n × n 矩阵，一步 QR 约需 n³ 次运算；对 Hessenberg 矩阵约需 n²，对三对角矩阵约需 n，而且这些零在每一步后都会保留。</span></p></div>
+        <div class="eg-box"><b><span class="en">When a 2 × 2 block stays</span><span class="zh">什么时候会留下 2 × 2 块</span></b><p><span class="en">A real matrix can have a complex conjugate pair of eigenvalues α ± βi. Real arithmetic can never put them on the diagonal, so a 2 × 2 block remains and keeps turning. Its own two eigenvalues are the answer. Try “Complex pair”.</span><span class="zh">实矩阵可以有一对共轭复特征值 α ± βi。实数运算无法把它们放到对角线上，所以会留下一个不断变化的 2 × 2 块，块自己的两个特征值就是答案。试试“复数对”。</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 3 · Shifts ═════════ -->
+  <section id="panel-shifts" class="eg-module" hidden>
+    <div class="eg-panel">
+      <h2><span class="en">Shifts: aim first, then iterate</span><span class="zh">位移：先瞄准，再迭代</span></h2>
+      <p class="eg-lead">
+        <span class="en">Factor A − μI in place of A, then add μ back: A − μI = QR, next A = RQ + μI. The last subdiagonal entry now shrinks by about |λₙ − μ| / |λₙ₋₁ − μ|. If μ is close to λₙ, that factor is almost zero. When the entry is gone, the last eigenvalue is done, and the work goes on with a smaller matrix. This is called <b>deflation</b>.</span>
+        <span class="zh">不直接分解 A，而是分解 A − μI，再把 μ 加回来：A − μI = QR，下一个 A = RQ + μI。最后一个次对角元每步大约乘以 |λₙ − μ| / |λₙ₋₁ − μ|。μ 接近 λₙ 时，这个倍数几乎是零。元素消失后，最后一个特征值就求出来了，接着处理更小的矩阵，这叫做<b>降阶（deflation）</b>。</span>
+      </p>
+      <div class="eg-box">
+        <div class="eg-boxhead"><b><span class="en">Race: three strategies, one matrix</span><span class="zh">比赛：同一个矩阵，三种策略</span></b></div>
+        <div class="eg-pills" id="race-presets" role="group" aria-label="Examples / 示例"></div>
+        <p class="eg-cap"><span class="en">Uses the matrix from module 2, in Hessenberg form. Stronger colour means larger, on a log scale. A tick marks a finished eigenvalue.</span><span class="zh">使用第 2 部分的矩阵（Hessenberg 形式）。颜色越浓数值越大（对数）。对勾表示已经求出的特征值。</span></p>
+        <div class="eg-lanes" id="race-lanes"></div>
+        <div class="eg-row eg-player">
+          <button type="button" class="eg-btn primary" id="race-play"></button>
+          <button type="button" class="eg-btn" id="race-back" aria-label="Back / 上一步">‹</button>
+          <button type="button" class="eg-btn" id="race-next" aria-label="Next / 下一步">›</button>
+          <input type="range" id="race-k" min="0" value="0" step="1" aria-label="Step / 步数">
+          <span class="eg-lab" id="race-read"></span>
+        </div>
+      </div>
+      <div class="eg-two">
+        <div class="eg-box">
+          <div class="eg-boxhead"><b><span class="en">Largest entry still to be removed</span><span class="zh">还没消掉的最大元素</span></b><div class="eg-pills" id="race-zoom" role="group" aria-label="Zoom / 缩放"></div></div>
+          <div id="race-chart"></div>
+          <div class="eg-legend" id="race-legend"></div>
+        </div>
+        <div class="eg-box">
+          <b><span class="en">Last subdiagonal entry, step by step</span><span class="zh">最后一个次对角元，逐步比较</span></b>
+          <div class="eg-scroll"><table class="eg-table" id="race-digits"></table></div>
+          <p class="eg-cap"><span class="en">Read the exponents. Without a shift they grow by a fixed amount per step. With a good shift they double or triple. ✓ means the entry fell below 10⁻¹² of the matrix size and was removed.</span><span class="zh">看指数的变化：没有位移时，每步增加固定的量；位移合适时，每步变为两倍或三倍。✓ 表示元素小于矩阵大小的 10⁻¹²，已被消掉。</span></p>
+        </div>
+      </div>
+      <div class="eg-box">
+        <b><span class="en">What happens when eigenvalues get close?</span><span class="zh">特征值靠得很近时会怎样？</span></b>
+        <p class="eg-cap"><span class="en">A symmetric 4 × 4 matrix with eigenvalues 1, r, r², r³. Move r towards 1 to bring neighbours together, and count the steps until all four are found.</span><span class="zh">一个对称的 4 × 4 矩阵，特征值是 1、r、r²、r³。把 r 调向 1，相邻特征值就靠近，数一数求出全部四个需要多少步。</span></p>
+        <div class="eg-sliders" id="ratio-slider"></div>
+        <div class="eg-two eg-ratio">
+          <div id="ratio-chart"></div>
+          <div class="eg-tiles" id="ratio-tiles"></div>
+        </div>
+      </div>
+      <div class="eg-three">
+        <div class="eg-box"><b><span class="en">Rayleigh quotient shift</span><span class="zh">Rayleigh 商位移</span></b><p><span class="en">μ is the last diagonal entry. It is the Rayleigh quotient of module 1, for the last column of the product of all Q so far, and usually very fast. But it can get stuck: try “−1, 2, −1” above.</span><span class="zh">μ 取最后一个对角元。它就是第 1 部分的 Rayleigh 商，取的向量是目前所有 Q 之积的最后一列，通常非常快，但有时会卡住：试试上面的“−1, 2, −1”。</span></p></div>
+        <div class="eg-box"><b><span class="en">Wilkinson shift</span><span class="zh">Wilkinson 位移</span></b><p><span class="en">μ is the eigenvalue of the last 2 × 2 block that is closest to the last diagonal entry. For symmetric tridiagonal matrices it is proven to converge.</span><span class="zh">μ 取最后一个 2 × 2 块的特征值中更接近最后一个对角元的那个。对于对称三对角矩阵，已证明它一定收敛。</span></p></div>
+        <div class="eg-box"><b><span class="en">Double shift</span><span class="zh">双位移</span></b><p><span class="en">If that 2 × 2 block has a complex conjugate pair μ and μ*, both shifts are used at once. The product (A − μI)(A − μ*I) is real, so no complex numbers are needed. It counts as two steps here.</span><span class="zh">如果这个 2 × 2 块的特征值是共轭复数对 μ、μ*，就同时使用两个位移。乘积 (A − μI)(A − μ*I) 是实矩阵，所以不需要复数运算。这里按两步计算。</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 4 · Finite differences ═════════ -->
+  <section id="panel-grid" class="eg-module" hidden>
+    <div class="eg-panel">
+      <h2><span class="en">From a differential equation to a matrix</span><span class="zh">从微分方程到矩阵</span></h2>
+      <p class="eg-lead">
+        <span class="en">Which numbers λ allow a non-zero solution of <b>−u″ − a(x)u = λu</b> with u(0) = u(1) = 0? This is a particle in a box whose floor has a step: a(x) takes one value near the walls and another in the middle. Replace u″ by differences between neighbouring grid points and the question becomes a matrix eigenvalue problem.</span>
+        <span class="zh">哪些 λ 能让 <b>−u″ − a(x)u = λu</b>、u(0) = u(1) = 0 有非零解？可以把它想成盒子里的粒子，盒底有一个台阶：a(x) 在两侧取一个值，在中间取另一个值。用相邻网格点的差分代替 u″，问题就变成了矩阵的特征值问题。</span>
+      </p>
+      <div class="eg-two">
+        <div class="eg-box">
+          <div class="eg-row eg-player">
+            <button type="button" class="eg-btn primary" id="grid-play"></button>
+            <button type="button" class="eg-btn" id="grid-back" aria-label="Coarser / 更粗">‹</button>
+            <button type="button" class="eg-btn" id="grid-next" aria-label="Finer / 更细">›</button>
+            <input type="range" id="grid-n" min="0" value="0" step="1" aria-label="Grid intervals / 网格区间数">
+            <span class="eg-lab" id="grid-read"></span>
+          </div>
+          <div class="eg-sliders" id="grid-sliders"></div>
+          <div class="eg-row"><span class="eg-lab"><span class="en">a(x) at the jumps</span><span class="zh">跳变点上的 a(x)</span></span><div class="eg-pills" id="grid-rule" role="group" aria-label="Rule / 规则"></div></div>
+          <div class="eg-row"><span class="eg-lab"><span class="en">Solution</span><span class="zh">解</span></span><div class="eg-pills" id="grid-mode" role="group" aria-label="Solution / 解"></div></div>
+          <div id="grid-matrix"></div>
+          <div id="grid-send"></div>
+        </div>
+        <div class="eg-box">
+          <b><span class="en">Solution u(x): grid points and exact curve</span><span class="zh">解 u(x)：网格点与精确曲线</span></b>
+          <div id="grid-u"></div>
+          <div class="eg-legend" id="grid-legend"></div>
+          <b><span class="en">a(x)</span><span class="zh">a(x)</span></b>
+          <div id="grid-a"></div>
+        </div>
+      </div>
+      <div class="eg-tiles" id="grid-tiles"></div>
+      <div class="eg-two">
+        <div class="eg-box">
+          <b><span class="en">Error of the eigenvalue as the grid is refined</span><span class="zh">加密网格时特征值的误差</span></b>
+          <div id="grid-error"></div>
+          <div class="eg-legend" id="grid-error-legend"></div>
+        </div>
+        <div class="eg-box">
+          <b id="grid-table-title"></b>
+          <div class="eg-scroll"><table class="eg-table" id="grid-table"></table></div>
+          <p class="eg-cap"><span class="en">Exact values come from joining the sine and cosine pieces of the solution at x = 1/4 so that u and u′ are continuous.</span><span class="zh">精确值来自解析解：在 x = 1/4 处把两段正弦、余弦解接起来，使 u 和 u′ 连续。</span></p>
+        </div>
+      </div>
+      <div class="eg-three">
+        <div class="eg-box"><b><span class="en">One point decides the order</span><span class="zh">一个点决定精度的阶</span></b><p><span class="en">At a jump, which value should a(x) take? With the inner value the error only halves when the grid spacing is halved. With the mean of the two sides it falls by a factor of four, for no extra work.</span><span class="zh">在跳变点上，a(x) 该取哪个值？取内侧的值，网格间距减半时误差只减半；取两侧的平均值，误差变为四分之一，而且不增加计算量。</span></p></div>
+        <div class="eg-box"><b><span class="en">Many digits, wrong answer</span><span class="zh">位数很多，答案不对</span></b><p><span class="en">The solver finds the eigenvalue of the <i>matrix</i> to about ten digits. The matrix itself is only an approximation. Comparing two grids tells you how many digits you can trust.</span><span class="zh">求解器能把<i>矩阵</i>的特征值算到大约十位，但矩阵本身只是近似。比较两套网格，才知道有几位数字可信。</span></p></div>
+        <div class="eg-box"><b><span class="en">The circle closes</span><span class="zh">回到起点</span></b><p><span class="en">The matrix is symmetric and tridiagonal, the best case for QR iteration with shifts. Choose n = 4 and send the 3 × 3 matrix to module 2.</span><span class="zh">这个矩阵对称且三对角，正是带位移的 QR 迭代最擅长的情形。选 n = 4，把 3 × 3 矩阵送到第 2 部分试试。</span></p></div>
+      </div>
+    </div>
+  </section>
+</div>
