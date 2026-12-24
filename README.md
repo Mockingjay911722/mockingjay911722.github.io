@@ -147,3 +147,6 @@ bundle exec htmlproofer _site --disable-external   # 检查链接（可选）
 ## 图片与地图来源
 示例图片来自 Wikimedia Commons，作者和许可证写在 `_data/places.yml` 和文章的 `cover_credit` 里（CC BY / CC BY-SA 要求署名，换掉之前请保留）。其余照片均由本人拍摄。
 地图底图：Esri Light/Dark Gray Canvas、World Topographic、World Imagery（© Esri, HERE, Garmin, © OpenStreetMap contributors）及 © OpenStreetMap contributors。
+
+## 许可
+© 2025-2026 Siquan Chen 陈思全，保留所有权利。欢迎浏览，但未经同意，请勿使用、修改或分发本站的文字、照片、代码和互动页面。第三方内容（Leaflet、Tailwind CSS、Wikimedia 图片、地图等）仍按各自的许可，详见 [LICENSE](LICENSE)。

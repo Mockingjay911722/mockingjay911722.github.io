@@ -1,0 +1,37 @@
+Copyright (c) 2025-2026 Siquan Chen (GitHub: Mockingjay911722)
+All rights reserved.
+
+This repository and the website built from it are public so that people can
+read them. They are not open source.
+
+You may visit the website and use its interactive pages there, view the
+contents on GitHub, and fork the repository on GitHub to the extent that the
+GitHub Terms of Service allow. Any other use needs written permission from the
+copyright holder first. This includes copying, modifying, publishing or
+distributing any part of the website or this repository, and using it in other
+work, whether commercial or not.
+
+Nothing here limits rights that the law gives you, such as quoting a short
+passage with a citation.
+
+To ask for permission, contact Siquan Chen: https://github.com/Mockingjay911722
+
+This covers the original text, photos, code, styles and interactive pages.
+
+Third-party material
+
+The following material is not covered by this notice and keeps its own terms:
+
+- Leaflet, in assets/vendor/leaflet/: BSD 2-Clause License, see the LICENSE
+  file in that folder.
+- Leaflet.markercluster, in assets/vendor/leaflet.markercluster/: MIT License,
+  see the LICENSE file in that folder.
+- Tailwind CSS, whose generated styles are in research/wst-guide/index.html:
+  MIT License, Copyright (c) Tailwind Labs, Inc., https://tailwindcss.com
+- Photos credited to someone else, such as the Wikimedia Commons images by
+  Basile Morin (CC BY-SA 4.0): the license named in the credit.
+- Map tiles and data from Esri and OpenStreetMap, and Earth elevations from
+  the NOAA ETOPO1 model: the terms of their providers.
+
+The contents are provided "as is", without warranty of any kind. The copyright
+holder is not liable for any damage that results from their use.
