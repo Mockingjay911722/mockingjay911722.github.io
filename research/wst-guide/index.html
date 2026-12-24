@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How the Wavelet Scattering Transform Works · Siquan Chen</title>
+  <meta name="description" content="Interactive guide to the wavelet scattering transform for weak-lensing maps, by Siquan Chen.">
+  <link rel="canonical" href="https://mockingjay911722.github.io/research/wst-guide/">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.collapse{visibility:collapse}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.isolate{isolation:isolate}.mx-auto{margin-left:auto;margin-right:auto}.ml-2{margin-left:.5rem}.ml-3{margin-left:.75rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.\!hidden{display:none!important}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.h-\[120px\]{height:120px}.h-\[130px\]{height:130px}.h-\[140px\]{height:140px}.h-\[150px\]{height:150px}.h-\[155px\]{height:155px}.h-\[170px\]{height:170px}.h-\[180px\]{height:180px}.h-\[185px\]{height:185px}.h-\[200px\]{height:200px}.h-\[210px\]{height:210px}.h-\[220px\]{height:220px}.h-\[230px\]{height:230px}.h-\[240px\]{height:240px}.h-\[250px\]{height:250px}.h-\[260px\]{height:260px}.h-\[280px\]{height:280px}.h-\[285px\]{height:285px}.h-\[300px\]{height:300px}.h-\[320px\]{height:320px}.h-\[330px\]{height:330px}.h-\[340px\]{height:340px}.h-\[420px\]{height:420px}.h-\[64px\]{height:64px}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-14{width:3.5rem}.w-28{width:7rem}.w-48{width:12rem}.w-\[185px\]{width:185px}.w-full{width:100%}.min-w-0{min-width:0}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-\[180px\]{max-width:180px}.max-w-\[220px\]{max-width:220px}.max-w-\[520px\]{max-width:520px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-crosshair{cursor:crosshair}.cursor-pointer{cursor:pointer}.resize{resize:both}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-\[var\(--border\)\]>:not([hidden])~:not([hidden]){border-color:var(--border)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-\[var\(--border\)\]{border-color:var(--border)}.border-\[var\(--chart-2\)\]{border-color:var(--chart-2)}.border-\[var\(--chart-3\)\]{border-color:var(--chart-3)}.border-\[var\(--chart-4\)\]{border-color:var(--chart-4)}.border-\[var\(--error\)\]{border-color:var(--error)}.border-\[var\(--primary\)\]{border-color:var(--primary)}.bg-\[var\(--background\)\]{background-color:var(--background)}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--primary\)\]{background-color:var(--primary)}.bg-red-500\/15{background-color:rgba(239,68,68,.15)}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pb-1{padding-bottom:.25rem}.pb-3{padding-bottom:.75rem}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wider{letter-spacing:.05em}.text-\[var\(--chart-1\)\]{color:var(--chart-1)}.text-\[var\(--chart-2\)\]{color:var(--chart-2)}.text-\[var\(--chart-3\)\]{color:var(--chart-3)}.text-\[var\(--error\)\]{color:var(--error)}.text-\[var\(--foreground\)\]{color:var(--foreground)}.text-\[var\(--muted-foreground\)\]{color:var(--muted-foreground)}.text-\[var\(--primary\)\]{color:var(--primary)}.text-\[var\(--primary-foreground\)\]{color:var(--primary-foreground)}.text-\[var\(--warning\)\]{color:var(--warning)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-\[var\(--primary\)\]{accent-color:var(--primary)}.opacity-80{opacity:.8}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.invert{--tw-invert:invert(100%)}.filter,.invert{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.\[head_end\:i_hdr0\]{head_end:i hdr0}.\[i_hdr1\:i_script\]{i_hdr1:i script}.hover\:border-\[var\(--primary\)\]:hover{border-color:var(--primary)}.hover\:opacity-80:hover{opacity:.8}@media (min-width:640px){.sm\:h-\[275px\]{height:275px}.sm\:h-\[360px\]{height:360px}.sm\:h-\[380px\]{height:380px}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:p-5{padding:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:col-span-2{grid-column:span 2/span 2}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-2{grid-column:span 2/span 2}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  </style>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #d8dee9;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --chart-1: #2a78d6;
+      --chart-2: #eb6834;
+      --chart-3: #1baf7a;
+      --chart-4: #9333ea;
+      --chart-5: #ca8a04;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f1218;
+        --card: #171b24;
+        --border: #2c3444;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --chart-1: #4f9cf9;
+        --chart-2: #f97316;
+        --chart-3: #2dd4bf;
+        --chart-4: #c084fc;
+        --chart-5: #facc15;
+        --warning: #fbbf24;
+        --error: #f87171;
+      }
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 14px; }
+    canvas { display: block; touch-action: none; }
+    .tab-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tab-btn[data-active="false"] {
+      background: var(--card);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .pill-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-btn[data-active="false"] {
+      background: transparent;
+      color: var(--muted-foreground);
+      border-color: var(--border);
+    }
+
+    #subnav .pill-btn[data-active="true"] { box-shadow: 0 0 0 1px var(--primary); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-3 sm:p-5">
+  <p style="margin:0 0 10px"><a href="/research/" style="color:var(--primary)">← Siquan Chen · Research</a></p>
+  <div class="max-w-6xl mx-auto space-y-4">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col gap-3">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Weak-lensing scattering transform · interactive guide</p>
+        <h1 class="text-lg sm:text-xl font-bold mt-0.5">How the wavelet scattering transform turns a weak-lensing map into a few numbers</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">Everything here is a toy illustration or a simulation that runs in your browser. No research data or results are shown.</p>
+      </div>
+      <nav id="modnav" class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist"></nav>
+      <nav id="subnav" class="hidden flex flex-wrap gap-2"></nav>
+    </header>
+
+    <section id="panel-4" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-sm font-bold">What Does the Weak-Lensing Signal <span class="font-mono">κ(x, y)</span> Actually Look Like?</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Light from distant galaxies bends past dark matter &amp; gas along a simulated lightcone. The signal <span class="font-mono">κ(x, y)</span> is <strong>NOT a smooth sine wave</strong> — it is a bumpy, right-skewed landscape of sharp cluster peaks (<span class="font-mono">κ &gt; 0</span>) and wide shallow voids (<span class="font-mono">κ &lt; 0</span>).
+            </p>
+          </div>
+          <button id="wl-play" class="px-3.5 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+            Pause Photons
+          </button>
+        </div>
+
+        <!-- Physics Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex justify-between">
+              <label for="wl-s8" class="font-semibold">Cosmology Amplitude <span class="font-mono">σ₈</span></label>
+              <span id="wl-s8-readout" class="font-mono font-bold">σ₈ = 0.81 (FLAMINGO)</span>
+            </div>
+            <input id="wl-s8" type="range" min="0.55" max="1.10" step="0.01" value="0.81" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-[var(--muted-foreground)]">
+              <span>0.55 (smoother sky)</span>
+              <span>1.10 (clumpier sky)</span>
+            </div>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="font-semibold">Baryonic AGN Feedback (Small Scales)</div>
+            <div class="flex rounded-lg overflow-hidden border border-[var(--border)]">
+              <button class="pill-btn flex-1 py-1.5 border-r cursor-pointer font-medium" data-agn="0" data-active="false">DMO (None)</button>
+              <button class="pill-btn flex-1 py-1.5 border-r cursor-pointer font-medium" data-agn="1" data-active="true">Weak AGN</button>
+              <button class="pill-btn flex-1 py-1.5 cursor-pointer font-medium" data-agn="2" data-active="false">Strong AGN</button>
+            </div>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="font-semibold">Observational Galaxy Shape Noise</div>
+            <div class="flex rounded-lg overflow-hidden border border-[var(--border)]">
+              <button class="pill-btn flex-1 py-1.5 border-r cursor-pointer font-medium" data-noise="0" data-active="true">Noiseless</button>
+              <button class="pill-btn flex-1 py-1.5 cursor-pointer font-medium" data-noise="1" data-active="false">+ Euclid/LSST Noise</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Lightcone / Ray-Tracing Top Stage -->
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex rounded-lg overflow-hidden border border-[var(--border)]">
+              <button class="pill-btn px-3 py-1 border-r cursor-pointer font-semibold" data-wlview="lightcone" data-active="true">A. Past Lightcone &amp; Shells</button>
+              <button class="pill-btn px-3 py-1 cursor-pointer font-semibold" data-wlview="raytrace" data-active="false">B. Halo vs. Void Ray-Tracing</button>
+            </div>
+            <div id="lc-controls" class="flex flex-wrap items-center gap-3">
+              <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
+                <span>Shell <span class="font-mono font-bold text-[var(--foreground)]" id="lc-z-readout">z = 0.50</span></span>
+                <input id="lc-z-slider" type="range" min="0" max="1.5" step="0.01" value="0.50" class="w-28 accent-[var(--primary)]" />
+              </label>
+              <div class="flex rounded-lg overflow-hidden border border-[var(--border)]">
+                <button class="pill-btn px-2 py-0.5 border-r cursor-pointer font-mono" data-lc="0" data-active="true">lc0</button>
+                <button class="pill-btn px-2 py-0.5 border-r cursor-pointer font-mono" data-lc="1" data-active="false">lc1</button>
+                <button class="pill-btn px-2 py-0.5 cursor-pointer font-mono" data-lc="2" data-active="false">lc2</button>
+              </div>
+            </div>
+          </div>
+          <canvas id="canvas-wl-raytrace" class="w-full h-[250px] sm:h-[275px]"></canvas>
+          <p id="lc-caption" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">Snapshot vs. Lightcone:</strong> A simulation <em>snapshot</em> freezes the 1000 Mpc/h box at one time (horizontal line). A <strong>past lightcone</strong> cuts diagonally through time — nearby shells show today's collapsed cosmic web (z≈0), while distant shells show the younger, smoother universe (z≈1.5). Stacking concentric shells weighted by <span class="font-mono">W(χ)</span> produces a full-sky κ map! Switch <span class="font-mono">lc0 → lc1 → lc2</span> to move the virtual observer inside the periodic box.
+          </p>
+        </div>
+
+        <!-- Bottom: 1D Physical Signal Slice + 2D Map + Pixel Distribution of kappa -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+          <div class="lg:col-span-5 bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold">1D Slice of κ(x) Across a Patch (toy)</span>
+              <span class="font-mono text-[var(--muted-foreground)]" id="wl-slice-range">κ ∈ [−0.04, +0.12]</span>
+            </div>
+            <canvas id="canvas-wl-slice" class="w-full h-[180px] rounded"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Notice the asymmetry: <strong class="text-[var(--foreground)]">voids hit a shallow floor</strong> (matter density ρ ≥ 0), while <strong class="text-[var(--foreground)]">clusters form tall narrow spikes</strong>! Turning up AGN blasts gas out and shaves down those narrow cluster peaks.
+            </p>
+          </div>
+
+          <div class="lg:col-span-3 bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold">2D Convergence Map κ(x, y) (toy)</div>
+            <canvas id="canvas-wl-map" width="180" height="180" class="w-full max-w-[180px] mx-auto aspect-square rounded border border-[var(--border)]"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)] text-center">Bright = clusters (κ&gt;0) · Dark = voids (κ&lt;0)</p>
+          </div>
+
+          <div class="lg:col-span-4 bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold">Pixel Histogram of κ (toy map)</span>
+              <span class="font-mono font-bold" id="wl-kappa-skew">skew(κ) = +1.4</span>
+            </div>
+            <canvas id="canvas-wl-hist" class="w-full h-[180px] rounded"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Mean ⟨κ⟩ ≈ 0 and typical amplitude ~1–2% ("weak" lensing). Real κ is <strong class="text-[var(--foreground)]">right-skewed</strong>, which motivates non-Gaussian statistics like the WST. (This map and histogram are a hand-made toy.)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-0" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- 3D Sphere Canvas -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">Curved Sphere Tiled by Square Patches</h2>
+              <p class="text-xs text-[var(--muted-foreground)]"><strong>Click any square patch</strong> to inspect it · Drag globe to spin · Layout is illustrative</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="sphere-gaps" class="pill-btn px-2.5 py-1 rounded-md border text-xs font-semibold cursor-pointer" data-active="false">
+                Show Gaps/Overlaps
+              </button>
+              <button id="sphere-play" class="px-3 py-1 rounded-md border border-[var(--border)] text-xs font-semibold bg-[var(--background)] hover:opacity-80 cursor-pointer">
+                Pause Spin
+              </button>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="flex rounded-lg overflow-hidden border border-[var(--border)]">
+              <button class="pill-btn px-2.5 py-1 border-r cursor-pointer font-medium" data-sky="full" data-active="true">Full Sky (4π sr)</button>
+              <button class="pill-btn px-2.5 py-1 cursor-pointer font-medium" data-sky="half" data-active="false">Half Sky (2π sr)</button>
+            </div>
+            <div class="flex rounded-lg overflow-hidden border border-[var(--border)]">
+              <button class="pill-btn px-2.5 py-1 border-r cursor-pointer font-medium" data-tiling="fib" data-active="true">Fibonacci (3,183)</button>
+              <button class="pill-btn px-2.5 py-1 border-r cursor-pointer font-medium" data-tiling="ring_floor" data-active="false">Rings floor (3,160)</button>
+              <button class="pill-btn px-2.5 py-1 cursor-pointer font-medium" data-tiling="ring_round" data-active="false">Rings round (3,186)</button>
+            </div>
+          </div>
+
+          <div class="w-full flex justify-center bg-[var(--background)] border border-[var(--border)] rounded-lg overflow-hidden">
+            <canvas id="canvas-sphere" class="w-full max-w-[520px] h-[340px] sm:h-[380px] cursor-pointer"></canvas>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+            <span id="sphere-gap-note">Click any patch to inspect its ±1.8° (±256 px) flat tangent grid</span>
+            <span class="font-mono" id="sphere-formula">41,252.96 / 3.6² = 10,000/π = 3,183.10</span>
+          </div>
+        </div>
+
+        <!-- Right column: Zoomed Patch + Numbers -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold" id="patch-title">Selected Patch #1,114 (Tangent Plane)</h3>
+              <span id="patch-center-badge" class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">RA 142.3°, Dec +17.5°</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Hover/click inside the square to see how each pixel <span class="font-mono">(x, y)</span> maps to a sky location within <strong>±1.80° (±256 px)</strong> of the patch center:
+            </p>
+            <div class="flex flex-col sm:flex-row items-start gap-3">
+              <canvas id="canvas-patch-zoom" width="210" height="210" class="w-[185px] h-[185px] rounded-lg border border-[var(--border)] shrink-0 cursor-crosshair"></canvas>
+              <div class="space-y-1.5 text-xs min-w-0 flex-1">
+                <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2 font-mono space-y-1">
+                  <div class="text-[var(--muted-foreground)] font-sans font-semibold">Live Pixel → Sky Mapping</div>
+                  <div id="pz-pixel">Pixel: (256, 256) [±0, ±0 px]</div>
+                  <div id="pz-offset">Offset: Δθx=0.00°, Δθy=0.00°</div>
+                  <div id="pz-radec">Sky: RA 142.30°, Dec +17.50°</div>
+                  <div id="pz-kappa">Value: κ(x, y) = +0.014</div>
+                </div>
+                <p class="text-[var(--muted-foreground)] leading-snug">
+                  <strong>Width:</strong> 3.6° = <strong>±1.8°</strong> = <strong>±256 px</strong> (512 px total, 25.31″/px). Each patch is a different region of the <em>same</em> simulated sky, not an independent realization: neighbours share modes larger than 3.6°. (Map and κ value here are a toy.)
+                </p>
+              </div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold">A typical 8-number <span class="font-mono">S1_iso</span> vector (illustrative)</span>
+                <span class="text-[var(--muted-foreground)] font-mono">made-up values</span>
+              </div>
+              <canvas id="canvas-patch-s1" class="w-full h-[64px]"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+            <h3 class="text-sm font-bold">Why 3,183? &amp; Pixel Budget Check</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+                <div class="text-[var(--muted-foreground)]">Patch Count</div>
+                <div id="metric-patches" class="text-base font-bold font-mono mt-0.5">3,183</div>
+                <div id="metric-patches-sub" class="text-[var(--muted-foreground)] mt-0.5">⌊10,000 / π⌋ (full sky)</div>
+              </div>
+              <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+                <div class="text-[var(--muted-foreground)]">Sky Area Covered</div>
+                <div id="metric-area" class="text-base font-bold font-mono mt-0.5">41,253 deg²</div>
+                <div id="metric-area-sub" class="text-[var(--muted-foreground)] mt-0.5">Full sphere (4π sr)</div>
+              </div>
+              <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+                <div class="text-[var(--muted-foreground)]">Original HEALPix</div>
+                <div class="text-base font-bold font-mono mt-0.5">805.3 M</div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">12 × 8192² diamonds</div>
+              </div>
+              <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+                <div class="text-[var(--muted-foreground)]">Resampled Patches</div>
+                <div id="metric-resampled" class="text-base font-bold font-mono mt-0.5">834.4 M</div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">+3.6% (25.31″ vs 25.77″)</div>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed pt-1">
+              <strong class="text-[var(--foreground)]">Key point:</strong> 3,183 is just an area ratio: 41,253 deg² / (3.6°)² = 10,000/π ≈ 3,183.1. Flat squares cannot tile a sphere exactly, so any layout of 3,183 equal squares leaves gaps and/or overlaps. The Fibonacci and ring layouts here are illustrations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-1" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-sm font-bold">Live 2D Morlet Convolution <span class="font-mono">(I * ψ_{j,l})(x, y)</span> &amp; Complex Modulus <span class="font-mono">|·|</span></h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Slide the wavelet across the cosmic web (click/drag the left map or press Play). Notice how <strong>Re</strong> &amp; <strong>Im</strong> oscillate ± around 0, while <strong>|·|</strong> gives a smooth envelope keeping location (x, y)!
+            </p>
+          </div>
+          <button id="conv-play" class="px-3.5 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+            Pause Scan
+          </button>
+        </div>
+
+        <!-- Sliders -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex justify-between items-center">
+              <label for="slider-j" class="font-semibold">Scale index <span class="font-mono">j</span> (wavelet size ~ 2ʲ pixels)</label>
+              <span id="readout-j" class="font-mono font-bold">j = 3 → 8 px (3.38′)</span>
+            </div>
+            <input id="slider-j" type="range" min="0" max="7" value="3" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-[var(--muted-foreground)]">
+              <span>j=0 (1 px · 0.42′ · finest)</span>
+              <span>j=7 (128 px · 54′ · coarsest)</span>
+            </div>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex justify-between items-center">
+              <label for="slider-l" class="font-semibold">Orientation index <span class="font-mono">l</span> (wavelet angle θₗ)</label>
+              <span id="readout-l" class="font-mono font-bold">l = 2 → θ = 45.0°</span>
+            </div>
+            <input id="slider-l" type="range" min="0" max="7" value="2" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-[var(--muted-foreground)]">
+              <span>l=0 (0°)</span>
+              <span>l=2 (45°)</span>
+              <span>l=4 (90°)</span>
+              <span>l=7 (157.5°)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Maps Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>Input Map κ(x, y)</span>
+              <span class="font-mono text-[var(--muted-foreground)]" id="probe-xy">(x, y)</span>
+            </div>
+            <canvas id="canvas-map" width="220" height="220" class="w-full aspect-square rounded-lg border border-[var(--border)] cursor-crosshair"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">Wavelet stencil ψ slides over every pixel (x, y)</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>Real: Re(I * ψ)</span>
+              <span class="font-mono text-[var(--muted-foreground)]" id="probe-re">0.00</span>
+            </div>
+            <canvas id="canvas-re" width="220" height="220" class="w-full aspect-square rounded-lg border border-[var(--border)]"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">Even part: + and − stripes average to <strong>exactly 0</strong> over a periodic patch (ψ has zero mean)</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>Imag: Im(I * ψ)</span>
+              <span class="font-mono text-[var(--muted-foreground)]" id="probe-im">0.00</span>
+            </div>
+            <canvas id="canvas-im" width="220" height="220" class="w-full aspect-square rounded-lg border border-[var(--border)]"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">Sine response: 90° shifted — catches crests Re misses</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>Modulus: |I * ψ|</span>
+              <span class="font-mono font-bold" id="probe-mod">0.00</span>
+            </div>
+            <canvas id="canvas-mod" width="220" height="220" class="w-full aspect-square rounded-lg border border-[var(--border)]"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">√(Re²+Im²) ≥ 0: smooth envelope! <strong>(x, y) still kept!</strong></p>
+          </div>
+        </div>
+
+        <!-- 1D Wavelet vs Fourier & Envelope Explainer -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold">Why "Wavelet" ("Little Wave")? vs. Fourier</span>
+              <span class="font-mono text-[var(--muted-foreground)]" id="wavelet-width-badge">width ∝ 2³ = 8 px</span>
+            </div>
+            <canvas id="canvas-1d-wavelet" class="w-full h-[140px] rounded"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Fourier waves run forever (no location info). A Morlet wavelet multiplies a wave by a Gaussian window (standard choice: width σ = 0.8·2ʲ px, carrier wavelength (8/3)·2ʲ px), so it probes <em>both size and location</em>. At j = 7, the largest scale here, the carrier wavelength (≈ 341 px) is two-thirds of the 512-px patch, so only a few ripples fit. (This demo map is a 64 × 64 toy with its own visual scales.)
+            </p>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold">1D Slice Through Cursor Row: Re vs. Im vs. |·|</span>
+              <span class="font-mono text-[var(--muted-foreground)]" id="slice-means">mean(Re)≈0 | mean(|·|)&gt;0</span>
+            </div>
+            <canvas id="canvas-1d-slice" class="w-full h-[140px] rounded"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Averaging Re gives ~0 because positive &amp; negative ripples cancel. Taking <strong class="text-[var(--foreground)]">√(Re² + Im²)</strong> removes fast ripples and keeps a smooth positive amplitude envelope.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-2" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-sm font-bold">How 512 × 512 = 262,144 Pixels Become 8 Numbers (<span class="font-mono">S1_iso</span>)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Step through the pipeline to see <strong>exactly which step erases sky location (x, y)</strong> and turns a 2D map into a data vector.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="pipe-play" class="px-3.5 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+              Auto-Play Steps
+            </button>
+          </div>
+        </div>
+
+        <!-- Step selector buttons -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+          <button class="pill-btn p-2.5 rounded-lg border text-left cursor-pointer" data-stage="0" data-active="true">
+            <div class="font-bold">0. Input Map</div>
+            <div class="font-mono opacity-80">(512, 512)</div>
+          </button>
+          <button class="pill-btn p-2.5 rounded-lg border text-left cursor-pointer" data-stage="1" data-active="false">
+            <div class="font-bold">1. Convolve * ψ</div>
+            <div class="font-mono opacity-80">(8, 8, 512, 512)</div>
+          </button>
+          <button class="pill-btn p-2.5 rounded-lg border text-left cursor-pointer" data-stage="2" data-active="false">
+            <div class="font-bold">2. Modulus |·|</div>
+            <div class="font-mono opacity-80">(8, 8, 512, 512)</div>
+          </button>
+          <button class="pill-btn p-2.5 rounded-lg border text-left cursor-pointer" data-stage="3" data-active="false">
+            <div class="font-bold">3. Avg over x,y</div>
+            <div class="font-mono opacity-80">(8, 8) → S1</div>
+          </button>
+          <button class="pill-btn p-2.5 rounded-lg border text-left cursor-pointer" data-stage="4" data-active="false">
+            <div class="font-bold">4. Avg over l</div>
+            <div class="font-mono opacity-80">(8,) → S1_iso</div>
+          </button>
+        </div>
+
+        <!-- Animated Pipeline Canvas -->
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2">
+          <canvas id="canvas-pipeline" class="w-full h-[330px] sm:h-[360px]"></canvas>
+        </div>
+
+        <!-- Status badges showing what is KEPT vs ERASED -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-[var(--muted-foreground)] font-semibold">Spatial Location (x, y)</div>
+            <div id="status-xy" class="text-sm font-bold mt-1">KEPT — 262,144 pixels</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-[var(--muted-foreground)] font-semibold">Orientation Angle l (0..7)</div>
+            <div id="status-l" class="text-sm font-bold mt-1">Not separated yet</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-[var(--muted-foreground)] font-semibold">Data Form for 1 Patch</div>
+            <div id="status-form" class="text-sm font-bold mt-1">2D Sky Image (Map)</div>
+          </div>
+        </div>
+
+        <p id="stage-explain" class="text-xs text-[var(--muted-foreground)] leading-relaxed bg-[var(--background)] border border-[var(--border)] rounded-lg p-3"></p>
+      </div>
+    </section>
+
+    <section id="panel-7" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div class="max-w-3xl">
+            <h2 class="text-sm font-bold">Live 2nd-Order Scattering Cascade: How <span class="font-mono">S2, s21, s22</span> See Filaments &amp; Clustering</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              1st-order <span class="font-mono">S1</span> averages the envelope <span class="font-mono">|I ∗ ψ₁|</span> immediately. For 2nd-order <span class="font-mono">S2</span>, we keep that envelope map and filter it a <strong>second time</strong> with a coarser wavelet <span class="font-mono">ψ₂</span> (<span class="font-mono">j₂ ≥ j₁</span>) rotated by relative angle <span class="font-mono">Δl</span> — measuring how small clumps are grouped into large filaments! Computed live with 2D FFTs in your browser.
+            </p>
+          </div>
+          <button id="s2-play" class="px-3.5 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+            Auto-Rotate Δl
+          </button>
+        </div>
+
+        <!-- Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="font-semibold">Synthetic Test Sky (Matched Variance)</div>
+            <div class="flex rounded-lg overflow-hidden border border-[var(--border)]">
+              <button class="pill-btn flex-1 py-1.5 border-r cursor-pointer font-medium" data-s2map="filaments" data-active="true">Filaments</button>
+              <button class="pill-btn flex-1 py-1.5 border-r cursor-pointer font-medium" data-s2map="blobs" data-active="false">Cluster Blobs</button>
+              <button class="pill-btn flex-1 py-1.5 cursor-pointer font-medium" data-s2map="gauss" data-active="false">Gaussian</button>
+            </div>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex justify-between">
+              <label for="s2-j1" class="font-semibold">Fine scale <span class="font-mono">j₁</span></label>
+              <span id="s2-j1-out" class="font-mono font-bold">j₁ = 1</span>
+            </div>
+            <input id="s2-j1" type="range" min="1" max="4" value="1" class="w-full accent-[var(--primary)]" />
+            <div class="text-[var(--muted-foreground)]">Extracts small clumps/edges first</div>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex justify-between">
+              <label for="s2-j2" class="font-semibold">Coarse scale <span class="font-mono">j₂ ≥ j₁</span></label>
+              <span id="s2-j2-out" class="font-mono font-bold">j₂ = 3</span>
+            </div>
+            <input id="s2-j2" type="range" min="1" max="5" value="3" class="w-full accent-[var(--primary)]" />
+            <div class="text-[var(--muted-foreground)]">Measures clustering across larger scale</div>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex justify-between">
+              <label for="s2-dl" class="font-semibold">Relative angle <span class="font-mono">Δl = l₂ − l₁</span></label>
+              <span id="s2-dl-out" class="font-mono font-bold">Δl = 0 (0° parallel)</span>
+            </div>
+            <input id="s2-dl" type="range" min="0" max="7" value="0" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-[var(--muted-foreground)]">
+              <span>0 (∥ 0°)</span>
+              <span>4 (⊥ 90°)</span>
+              <span>7 (157.5°)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Live Cascade Panels -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>1. Input Map I(x, y)</span>
+              <span class="font-mono text-[var(--muted-foreground)]">var = 1.00</span>
+            </div>
+            <canvas id="canvas-s2-in" width="200" height="200" class="w-full aspect-square rounded-lg border border-[var(--border)]"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">Compare Filaments vs Blobs vs Gaussian (same total variance!)</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>2. Envelope |I ∗ ψ_{j₁,l₁}|</span>
+              <span class="font-mono text-[var(--muted-foreground)]" id="s2-val-s1">S1 = —</span>
+            </div>
+            <canvas id="canvas-s2-u1" width="200" height="200" class="w-full aspect-square rounded-lg border border-[var(--border)]"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">Spatial map of fine-scale (j₁) energy — location (x,y) still intact!</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>3. 2nd Order ||I∗ψ₁| ∗ ψ₂|</span>
+              <span class="font-mono font-bold text-[var(--chart-2)]" id="s2-val-s2">S2 = —</span>
+            </div>
+            <canvas id="canvas-s2-u2" width="200" height="200" class="w-full aspect-square rounded-lg border border-[var(--border)]"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">Filtered again at scale j₂, angle l₁+Δl; averaging gives S2(j₁,j₂,Δl)</p>
+          </div>
+
+          <div class="space-y-1.5 flex flex-col">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>4. S2(Δl) &amp; Reduced Ratios</span>
+              <span class="font-mono text-[var(--muted-foreground)]">live FFT</span>
+            </div>
+            <div class="flex-1 bg-[var(--background)] border border-[var(--border)] rounded-lg p-2 flex flex-col justify-between gap-2">
+              <canvas id="canvas-s2-curve" class="w-full h-[120px]"></canvas>
+              <div class="grid grid-cols-2 gap-1.5 text-xs font-mono">
+                <div class="bg-[var(--card)] border border-[var(--border)] rounded p-1.5">
+                  <div class="text-[var(--muted-foreground)] font-sans">Sparsity s21</div>
+                  <div id="s2-val-s21" class="font-bold text-[var(--chart-1)]">—</div>
+                </div>
+                <div class="bg-[var(--card)] border border-[var(--border)] rounded p-1.5">
+                  <div class="text-[var(--muted-foreground)] font-sans">Shape s22 (∥/⊥)</div>
+                  <div id="s2-val-s22" class="font-bold text-[var(--chart-2)]">—</div>
+                </div>
+              </div>
+            </div>
+            <p id="s2-explain" class="text-xs text-[var(--muted-foreground)]"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-3" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div class="max-w-3xl">
+            <h2 class="text-sm font-bold">Why Large-Scale <span class="font-mono">S₁</span> Is Skewed Even for a Gaussian Sky — a Live Simulation</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              A patch only contains finitely many Fourier modes, and the scale-<span class="font-mono">j</span> wavelet only listens to a ring <span class="font-mono">A_j</span> of them.
+              At <span class="font-mono">j=7</span> (128-px filter) the ring is centred on |n| ≈ 1.5 cycles per patch and only a handful of independent modes are left, so <span class="font-mono">S₁(7)</span> is essentially the size of the patch's few largest ripples — a Rayleigh-like, right-skewed number <strong>even for a perfectly Gaussian sky</strong>.
+              At <span class="font-mono">j=1</span> tens of thousands of modes contribute and the central limit theorem keeps <span class="font-mono">S₁</span> symmetric.
+              Everything below is computed in your browser with real FFTs and Morlet filters — not drawn by hand.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="mc-resample" class="px-3.5 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+              New random skies
+            </button>
+            <button id="mc-stop" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">
+              Stop
+            </button>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex justify-between">
+              <label for="mc-j" class="font-semibold">Wavelet scale <span class="font-mono">j</span></label>
+              <span id="mc-j-readout" class="font-mono font-bold">j = 7</span>
+            </div>
+            <input id="mc-j" type="range" min="0" max="7" value="7" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-[var(--muted-foreground)]">
+              <span>j=0 (slow: big FFTs)</span>
+              <span>j=7 (fast)</span>
+            </div>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="font-semibold">Simulated sky κ(x, y)</div>
+            <div class="flex rounded-lg overflow-hidden border border-[var(--border)]">
+              <button class="pill-btn flex-1 py-1.5 border-r cursor-pointer font-medium" data-field="gauss" data-active="true">Gaussian</button>
+              <button class="pill-btn flex-1 py-1.5 border-r cursor-pointer font-medium" data-field="nonlin" data-active="false">Right-skewed toy</button>
+              <button class="pill-btn flex-1 py-1.5 cursor-pointer font-medium" data-field="left" data-active="false">Mirror (−κ)</button>
+            </div>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="font-semibold">Patch edges</div>
+            <div class="flex rounded-lg overflow-hidden border border-[var(--border)]">
+              <button class="pill-btn flex-1 py-1.5 border-r cursor-pointer font-medium" data-crop="1" data-active="true">Cut from bigger sky</button>
+              <button class="pill-btn flex-1 py-1.5 cursor-pointer font-medium" data-crop="0" data-active="false">Periodic box</button>
+            </div>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="font-semibold">Patch width (same pixel size)</div>
+            <div class="flex rounded-lg overflow-hidden border border-[var(--border)]">
+              <button class="pill-btn flex-1 py-1.5 border-r cursor-pointer font-medium" data-psize="1" data-active="true">3.6°</button>
+              <button class="pill-btn flex-1 py-1.5 border-r cursor-pointer font-medium" data-psize="2" data-active="false">7.2° (4× modes)</button>
+              <button class="pill-btn flex-1 py-1.5 cursor-pointer font-medium" data-psize="4" data-active="false">14.4° (16×)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Live Canvases -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+          <div class="lg:col-span-3 bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold">1. Fourier modes the wavelet hears: <span class="font-mono">A_j</span></div>
+            <canvas id="canvas-mc-grid" width="220" height="220" class="w-full max-w-[220px] mx-auto aspect-square rounded"></canvas>
+            <p id="mc-grid-caption" class="text-xs text-[var(--muted-foreground)]"></p>
+          </div>
+
+          <div class="lg:col-span-4 bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold">2. Pixel histogram of the simulated sky</span>
+              <span id="mc-field-skew" class="font-mono font-bold"></span>
+            </div>
+            <canvas id="canvas-mc-single" class="w-full h-[220px] rounded"></canvas>
+            <p id="mc-single-caption" class="text-xs text-[var(--muted-foreground)]"></p>
+          </div>
+
+          <div class="lg:col-span-5 bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold">3. <span class="font-mono">S₁^iso(j)</span> across simulated patches</span>
+              <span id="mc-skew-readout" class="font-mono font-bold"></span>
+            </div>
+            <canvas id="canvas-mc-hist" class="w-full h-[220px] rounded"></canvas>
+            <div id="mc-hist-caption" class="text-xs text-[var(--muted-foreground)] font-mono leading-relaxed"></div>
+          </div>
+        </div>
+
+        <details class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+          <summary class="font-semibold cursor-pointer text-[var(--foreground)]">Assumptions behind this simulation (read before using the numbers)</summary>
+          <ul class="list-disc pl-5 mt-2 space-y-1">
+            <li>Filters: standard Morlet as in Sihao Cheng's <span class="font-mono">scattering_transform</span> — width σ = 0.8·2ʲ px, centre ξ = (3π/4)·2⁻ʲ rad/px, slant 4/L, L = 8, zero-mean corrected. The scale index starts at j = 0, as in that package.</li>
+            <li>Gaussian sky: power spectrum C ∝ ℓ<sup>−1.2</sup> (roughly the lensing slope at ℓ ≈ 100–1000). The skewness of S₁ depends mainly on the number of modes, only weakly on the slope.</li>
+            <li>“Right-skewed toy” = shifted log-normal, κ ∝ exp(0.45 g − 0.45²/2) − 1. It is a cartoon of non-linear structure, not a cosmological simulation.</li>
+            <li>Speed trick: the field is simulated on a smaller grid that keeps every Fourier mode the scale-j filter can hear (the pixel scale is coarser; the patch size is unchanged).</li>
+            <li>Error bars: ±2 standard errors, SE(γ₁) ≈ √(6/N). The simulated skies here are independent of each other.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="panel-10" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="pb-3 border-b border-[var(--border)]">
+          <h2 class="text-sm font-bold">The Skew-Normal family: location ξ ≠ mode M₀ ≠ mean μ</h2>
+          <p class="text-xs text-[var(--muted-foreground)] max-w-4xl mt-1">
+            Azzalini's Skew-Normal adds one <b>slant</b> parameter α per coordinate to a Gaussian: f(x) = 2 φ(x) Φ(αx). α = 0 gives back the Gaussian, so the Gaussian is <b>nested</b> inside it.
+            This page shows three of its properties: where the mode and the mean sit, how large the skewness can get, and why the joint slant is not the marginal slant.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold">A. One dimension: SN(0, 1, α)</div>
+            <div class="flex items-center gap-2 text-xs">
+              <span>α</span><input id="sn1-alpha" type="range" min="-10" max="10" step="0.1" value="4" class="flex-1">
+              <span id="sn1-alpha-v" class="font-mono w-14 text-right">+4.0</span>
+            </div>
+            <canvas id="canvas-sn1" class="w-full h-[230px] rounded"></canvas>
+            <div id="sn1-readout" class="text-xs font-mono"></div>
+            <canvas id="canvas-sn1-skew" class="w-full h-[130px] rounded"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">Lower plot: skewness of SN(α) against α. It saturates at <b>±0.9953</b> however large α gets: a sample with |γ₁| above that has no Skew-Normal.</p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold">B. Two dimensions: SN₂(ξ, Ω, α), an example</div>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <label>α₁ <input id="sn2-a1" type="range" min="-8" max="8" step="0.1" value="4" class="w-full"></label>
+              <label>α₂ <input id="sn2-a2" type="range" min="-8" max="8" step="0.1" value="2" class="w-full"></label>
+              <label>ρ of Ω <input id="sn2-rho" type="range" min="-0.9" max="0.9" step="any" value="0.5" class="w-full"></label>
+            </div>
+            <canvas id="canvas-sn2" class="w-full h-[300px] rounded"></canvas>
+            <div id="sn2-readout" class="text-xs font-mono"></div>
+            <button id="sn2-reset" class="px-2.5 py-1 rounded border border-[var(--border)] text-xs cursor-pointer">Reset the example</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[var(--muted-foreground)]">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3"><b class="text-[var(--foreground)]">ξ is not the mode, Ω is not the covariance.</b> μ = ξ + b ω δ with b = √(2/π), and Σ = Ω − b²(ωδ)(ωδ)ᵀ. For right skew the three points lie on one line in the order ξ, M₀, μ.</div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3"><b class="text-[var(--foreground)]">Joint slant ≠ marginal slant.</b> The marginal of coordinate j is again Skew-Normal with slant α<sub>(j)</sub> = δ<sub>j</sub>/√(1−δ<sub>j</sub>²), δ = Ω̄α/√(1+αᵀΩ̄α). Compare the sliders with the marginal slants printed under the plot. A joint slant can even be negative while that margin is right-skewed.</div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3"><b class="text-[var(--foreground)]">One skew direction.</b> An SN<sub>d</sub> vector is ξ + ω(δ|U₀| + U₁) with a <i>single</i> half-normal |U₀|. All asymmetry points along ωδ. Try α₂ = −α₁: the contours stay skewed along one direction only.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-17" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="pb-3 border-b border-[var(--border)]">
+          <h2 class="text-sm font-bold">How many simulations does a covariance need? Plain inverse, Hartlap, Sellentin–Heavens t</h2>
+          <p class="text-xs text-[var(--muted-foreground)] max-w-4xl mt-1">
+            A made-up Gaussian problem with d = 7 data points that share one unknown amplitude θ. The covariance is estimated from only N<sub>s</sub> simulated data vectors.
+            The Hartlap factor h = (N<sub>s</sub> − d − 2)/(N<sub>s</sub> − 1) widens every posterior by h<sup>−1/2</sup>; the t-likelihood marginalises over the unknown covariance and has heavier tails.
+            Every number on this page is computed in your browser from random draws.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold">A. Coverage of the 68.3% interval against N<sub>s</sub></div>
+            <canvas id="canvas-cov-curve" class="w-full h-[240px] rounded"></canvas>
+            <p class="text-xs text-[var(--muted-foreground)]">A noisy covariance inverted directly gives error bars that are too small, so the interval covers the truth too rarely. Both corrections help but are not exact when N<sub>s</sub> is close to d: a noisy Σ̂ also weights the data points wrongly. With many simulations all three agree.</p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold">B. Try it: estimate Σ from N<sub>s</sub> simulated vectors</div>
+            <div class="flex items-center gap-2 text-xs">
+              <span>N<sub>s</sub></span><input id="cov-ns" type="range" min="10" max="300" step="1" value="20" class="flex-1">
+              <span id="cov-ns-v" class="font-mono whitespace-nowrap text-right"></span>
+              <button id="cov-run" class="px-3 py-1 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Run 300 trials</button>
+            </div>
+            <canvas id="canvas-cov-live" class="w-full h-[200px] rounded"></canvas>
+            <div id="cov-readout" class="text-xs font-mono"></div>
+            <p class="text-xs text-[var(--muted-foreground)]">Each trial draws N<sub>s</sub> vectors, estimates Σ̂, and scores 40 new vectors. The bars show the coverage of the three variants; the dashed line is nominal.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[var(--muted-foreground)]">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3"><b class="text-[var(--foreground)]">Fisher forecast</b>: F = ∂μᵀ Σ⁻¹ ∂μ. Depends only on mean and covariance, so it is blind to the shape of the distribution.</div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3"><b class="text-[var(--foreground)]">Compression</b>: one number per parameter can keep the Fisher information, which greatly reduces the number of simulations a covariance needs.</div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3"><b class="text-[var(--foreground)]">Simulation-based inference</b>: learns the likelihood from (θ, y) pairs and handles skewness automatically, but needs simulations that vary θ.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <script src="guide.js"></script>
+</body>
+</html>

@@ -19,6 +19,8 @@ Weak gravitational lensing maps carry information about the growth of structure 
 - Designing multi-scale scattering statistics that are sensitive to non-linear growth and baryonic feedback.
 - Goal: a first-author paper / arXiv preprint.
 
+<a class="btn" href="/research/wst-guide/">How the scattering transform works: interactive guide</a>
+
 <!-- TODO: add supervisor name(s) and a figure, e.g. ![ST coefficients](/assets/img/research/st.png) -->
 
 ## Earlier projects
@@ -54,6 +56,8 @@ Weak gravitational lensing maps carry information about the growth of structure 
 - 把 HEALPix 全天图投影成平直天区小块（约 0.43′ 像素），区分 PSF、高斯平滑和小波足迹，并满足 Nyquist 采样。
 - 设计对非线性结构增长和重子反馈敏感的多尺度散射统计量。
 - 目标：一篇一作论文 / arXiv 预印本。
+
+<a class="btn" href="/research/wst-guide/">散射变换互动指南（英文）</a>
 
 ## 以往项目
 
