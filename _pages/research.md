@@ -34,6 +34,7 @@ Weak gravitational lensing maps carry information about the growth of structure 
   <div class="project-item">
     <div class="project-item-head"><strong>Solar physics research internship</strong><span class="project-item-meta">Chinese Academy of Sciences · Jul 2025</span></div>
     <p>Multi-wavelength observations; numerical modelling of magnetic reconnection, energy conversion and eruptive plasma dynamics.</p>
+    <p><a href="/research/solar-eruptions/">Where a solar eruption gets its energy: interactive guide</a></p>
   </div>
   <div class="project-item">
     <div class="project-item-head"><strong>Stellar population evolution (BSc thesis)</strong><span class="project-item-meta">University of Liverpool · 2024 – 2025</span></div>
@@ -74,6 +75,7 @@ Weak gravitational lensing maps carry information about the growth of structure 
   <div class="project-item">
     <div class="project-item-head"><strong>太阳物理科研实习</strong><span class="project-item-meta">中国科学院 · 2025.07</span></div>
     <p>多波段观测数据分析；太阳磁重联、能量转换和爆发等离子体动力学的数值建模。</p>
+    <p><a href="/research/solar-eruptions/">太阳爆发的能量从哪里来：互动指南</a></p>
   </div>
   <div class="project-item">
     <div class="project-item-head"><strong>恒星族群演化模拟（本科毕设）</strong><span class="project-item-meta">利物浦大学 · 2024 – 2025</span></div>
