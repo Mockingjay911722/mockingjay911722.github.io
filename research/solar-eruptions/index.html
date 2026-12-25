@@ -1,0 +1,190 @@
+---
+layout: default
+title: "Solar eruptions: an interactive guide"
+description: See the Sun in different wavelengths, twist the magnetic field above sunspots, and watch magnetic reconnection release energy. By Siquan Chen.
+body_class: solar-guide
+extra_css: [/research/solar-eruptions/style.css]
+extra_js: [/research/solar-eruptions/model.js, /research/solar-eruptions/guide.js]
+---
+<p class="se-back"><a href="/research/">← <span class="en">Research</span><span class="zh">研究</span></a></p>
+
+<header class="se-card">
+  <p class="se-kicker"><span class="en">Solar physics · interactive guide</span><span class="zh">太阳物理 · 互动指南</span></p>
+  <h1><span class="en">Where does the energy of a solar eruption come from?</span><span class="zh">太阳爆发的能量从哪里来？</span></h1>
+  <p class="se-sub"><span class="en">From the magnetic field above sunspots. Look at the Sun in different wavelengths, twist its magnetic field to store energy, then let the field lines reconnect and release it. The magnetic field and the plasma are calculated in your browser.</span><span class="zh">来自太阳黑子上方的磁场。先用不同波段看太阳，再扭转磁场把能量存起来，最后让磁力线重联，把能量放出来。磁场和等离子体都在你的浏览器里实时计算。</span></p>
+  <div class="se-tabs" role="tablist" aria-label="Sections / 章节">
+    <button type="button" role="tab" id="tab-look" aria-controls="panel-look" aria-selected="true"><span class="en">1 · Look</span><span class="zh">1 · 观测</span></button>
+    <button type="button" role="tab" id="tab-store" aria-controls="panel-store" aria-selected="false" tabindex="-1"><span class="en">2 · Store energy</span><span class="zh">2 · 储存能量</span></button>
+    <button type="button" role="tab" id="tab-release" aria-controls="panel-release" aria-selected="false" tabindex="-1"><span class="en">3 · Release it</span><span class="zh">3 · 释放能量</span></button>
+    <button type="button" role="tab" id="tab-limits" aria-controls="panel-limits" aria-selected="false" tabindex="-1"><span class="en">4 · What is simplified</span><span class="zh">4 · 做了哪些简化</span></button>
+  </div>
+</header>
+
+<section class="se-panel" id="panel-look" role="tabpanel" aria-labelledby="tab-look">
+  <div class="se-card">
+    <div class="se-head">
+      <div>
+        <h2><span class="en">Same Sun, different temperatures</span><span class="zh">同一个太阳，不同的温度</span></h2>
+        <p><span class="en">Each channel of a solar telescope mostly records plasma near one or two temperatures. Pick a channel and see which parts of the same scene light up. The numbers are wavelengths in ångström, and the colours are not real: they only tell the channels apart.</span><span class="zh">太阳望远镜的每个通道主要记录一两个温度附近的等离子体。换一个通道，看同一个场景里哪些部分会亮起来。数字是波长，单位是埃；颜色不是真实颜色，只用来区分通道。</span></p>
+      </div>
+      <button type="button" class="se-ghost" id="flare" aria-pressed="false"></button>
+    </div>
+    <div class="se-pills se-channels" id="channels" role="group" aria-label="Channel / 通道"></div>
+    <canvas id="scene" class="se-scene" role="img" aria-label="Drawing of the edge of the Sun; the visible parts are listed below / 太阳边缘示意图，可见的部分见下方文字"></canvas>
+    <p class="se-say" id="scene-say" aria-live="polite"></p>
+  </div>
+  <div class="se-card">
+    <h2><span class="en">What the channel is sensitive to</span><span class="zh">这个通道对什么温度敏感</span></h2>
+    <p class="se-note"><span class="en">The curve is the channel, and the marks are the parts of the scene. A part is bright where the curve is high.</span><span class="zh">曲线代表通道，竖线是场景里的各个部分。曲线高的地方，对应的部分就亮。</span></p>
+    <canvas id="response" class="se-response" role="img" aria-label="Sensitivity of the channel against temperature / 通道灵敏度随温度的变化"></canvas>
+    <div class="se-try">
+      <strong><span class="en">Try this</span><span class="zh">试一试</span></strong>
+      <ul>
+        <li><span class="en">Go from 4500 to 304, 171 and 211. You move from the surface, at about 5,800 K, to a corona hotter than a million kelvin.</span><span class="zh">依次选 4500、304、171、211。你会从约 5800 K 的表面，一直看到超过一百万开的日冕。</span></li>
+        <li><span class="en">Start a flare and compare 171, 193 and 131. The 193 channel has a second peak near 20 million kelvin, so it shows the ordinary corona and the hottest flare plasma together.</span><span class="zh">打开耀斑，比较 171、193 和 131。193 在约两千万开还有第二个峰，所以它同时显示普通的日冕和耀斑里最热的等离子体。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="se-panel" id="panel-store" role="tabpanel" aria-labelledby="tab-store" hidden>
+  <div class="se-card">
+    <div class="se-head">
+      <div>
+        <h2><span class="en">Twist the field above the sunspots</span><span class="zh">扭转黑子上方的磁场</span></h2>
+        <p><span class="en">The magnetic field is measured best at the surface, so the field in the corona is usually calculated upwards from there. Drag the sunspots on the map, turn the 3D view, and add twist. Without twist the field has the least energy it can have for this map. Everything above that is stored energy.</span><span class="zh">磁场在太阳表面测得最准，所以日冕里的磁场通常是从表面往上算出来的。拖动图上的黑子，转动三维视图，再加上扭转。没有扭转时，磁场的能量是这张图对应的最小值，多出来的就是储存的能量。</span></p>
+      </div>
+      <div class="se-pills" id="presets" role="group" aria-label="Sunspots / 黑子">
+        <button type="button" data-preset="pair"><span class="en">One pair</span><span class="zh">一对</span></button><button type="button" data-preset="uneven"><span class="en">Uneven pair</span><span class="zh">大小不同</span></button><button type="button" data-preset="four"><span class="en">Two pairs</span><span class="zh">两对</span></button>
+      </div>
+    </div>
+    <div class="se-field">
+      <div>
+        <h3><span class="en">Surface map, from above</span><span class="zh">表面磁场图（俯视）</span></h3>
+        <div class="se-map" id="map-box"><canvas id="map" aria-hidden="true"></canvas></div>
+        <p class="se-legend"><span><i class="se-swatch plus"></i><span class="en">field points up</span><span class="zh">磁场向上</span></span><span><i class="se-swatch minus"></i><span class="en">field points down</span><span class="zh">磁场向下</span></span></p>
+      </div>
+      <div>
+        <h3><span class="en">Field lines in 3D</span><span class="zh">三维磁力线</span></h3>
+        <canvas id="view" class="se-view" tabindex="0" role="img" aria-label="Magnetic field lines above the map; drag or use the arrow keys to turn / 图上方的磁力线，拖动或用方向键转动"></canvas>
+      </div>
+    </div>
+    <div class="se-controls">
+      <div class="se-box">
+        <div class="se-row"><label for="twist"><span class="en">Twist</span><span class="zh">扭转</span></label><output id="twist-out" for="twist"></output></div>
+        <input id="twist" type="range" min="-95" max="95" step="1" value="60">
+        <div class="se-row se-small"><span><span class="en">one way</span><span class="zh">一个方向</span></span><span>0</span><span><span class="en">the other way</span><span class="zh">另一个方向</span></span></div>
+      </div>
+      <div class="se-box se-tile"><span><span class="en">Stored energy, compared with the lowest energy</span><span class="zh">储存的能量（与最低能量相比）</span></span><b id="stored"></b></div>
+      <div class="se-box se-check"><label><input type="checkbox" id="ghost" checked> <span class="en">Also show the field without twist (dashed)</span><span class="zh">同时显示没有扭转的磁场（虚线）</span></label></div>
+    </div>
+    <div class="se-try">
+      <strong><span class="en">Try this</span><span class="zh">试一试</span></strong>
+      <ul>
+        <li><span class="en">Move the twist from 0 to one side. The loops turn sideways and rise higher. The map stays the same, but the energy goes up.</span><span class="zh">把扭转从 0 拉到一边。磁力线环会转向一侧，并且越升越高。表面磁场图没有变，能量却增加了。</span></li>
+        <li><span class="en">Pull the two spots a little further apart at the same twist. The stored share goes up, because twist matters more for larger loops.</span><span class="zh">保持扭转不变，把两个黑子稍微拉远。储存的能量占比会提高，因为扭转对大的磁力线环影响更大。</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="se-card">
+    <h2><span class="en">The equation behind it</span><span class="zh">背后的方程</span></h2>
+    <div class="se-eq"><p>∇ × <b>B</b> = α <b>B</b></p></div>
+    <p><span class="en">In much of the corona the magnetic pressure is far larger than the gas pressure, so the field has to balance itself. The electric current then runs along the field lines, and α says how strongly. With α = 0 there is no current (a potential field). With the same α everywhere the field is called linear force-free, which is what this page solves [2]. If α changes from place to place it is nonlinear force-free, the more realistic model used for active regions [3].</span><span class="zh">在日冕的大部分区域，磁压远大于气体压，磁场只能靠自己保持平衡。这时电流沿着磁力线流动，α 表示电流有多强。α = 0 时没有电流，叫势场。α 处处相同时叫线性无力场，也就是这一页求解的情形 [2]。α 随位置变化时叫非线性无力场，更接近真实的活动区 [3]。</span></p>
+  </div>
+</section>
+
+<section class="se-panel" id="panel-release" role="tabpanel" aria-labelledby="tab-release" hidden>
+  <div class="se-card">
+    <div class="se-head">
+      <div>
+        <h2><span class="en">Let the field lines reconnect</span><span class="zh">让磁力线重联</span></h2>
+        <p><span class="en">Above and below the middle, the field points in opposite directions. In between there is a thin sheet of electric current. Where the sheet has resistance, field lines break and join in a new way. The new lines are sharply bent, and they snap back and throw plasma out to both sides.</span><span class="zh">中线上下的磁场方向相反，中间夹着一层很薄的电流片。电流片有电阻的地方，磁力线会断开并重新连接。新的磁力线弯得很厉害，会像弹弓一样弹回去，把等离子体向两侧抛出。</span></p>
+      </div>
+      <div class="se-play">
+        <button type="button" class="se-primary" id="play"></button>
+        <button type="button" class="se-ghost" id="keep"></button>
+      </div>
+    </div>
+    <div class="se-controls two">
+      <div class="se-box">
+        <div class="se-row"><span class="se-label" id="patch-label"><span class="en">Where is the resistance?</span><span class="zh">电阻在哪里？</span></span></div>
+        <div class="se-pills" role="group" aria-labelledby="patch-label">
+          <button type="button" data-patch="1"><span class="en">Extra in the middle</span><span class="zh">中间额外加强</span></button><button type="button" data-patch="0"><span class="en">Same everywhere</span><span class="zh">处处相同</span></button>
+        </div>
+      </div>
+      <div class="se-box">
+        <div class="se-row"><label for="lundquist"><span class="en">How well the plasma conducts (S)</span><span class="zh">等离子体的导电能力（S）</span></label><output id="lundquist-out" for="lundquist"></output></div>
+        <input id="lundquist" type="range" min="200" max="2000" step="100" value="1000">
+        <div class="se-row se-small"><span><span class="en">200 (more resistance)</span><span class="zh">200（电阻大）</span></span><span><span class="en">2,000 (less)</span><span class="zh">2000（电阻小）</span></span></div>
+      </div>
+    </div>
+    <canvas id="sheet" class="se-sheet" role="img" aria-label="Magnetic field lines and electric current around the sheet; the values are in the tiles below / 电流片附近的磁力线和电流，数值见下方"></canvas>
+    <p class="se-legend">
+      <span><i class="se-key before"></i><span class="en">not yet reconnected</span><span class="zh">还没重联</span></span>
+      <span><i class="se-key after"></i><span class="en">reconnected</span><span class="zh">已经重联</span></span>
+      <span><i class="se-swatch current"></i><span class="en">electric current</span><span class="zh">电流</span></span>
+      <span><label><input type="checkbox" id="arrows" checked> <span class="en">Flow of the plasma (arrows)</span><span class="zh">等离子体的流动（箭头）</span></label></span>
+    </p>
+    <div class="se-row"><label for="time"><span class="en">Time</span><span class="zh">时间</span></label><output id="time-out" for="time"></output></div>
+    <input id="time" type="range" min="0" max="128" step="1" value="0">
+    <div class="se-tiles">
+      <div><span><span class="en">Reconnected flux</span><span class="zh">重联的磁通</span></span><b id="tile-flux"></b></div>
+      <div><span><span class="en">Fastest flow, compared with the Alfvén speed</span><span class="zh">最快的流速（与 Alfvén 速度相比）</span></span><b id="tile-jet"></b></div>
+      <div><span><span class="en">Magnetic energy released</span><span class="zh">释放的磁能</span></span><b id="tile-energy"></b></div>
+    </div>
+  </div>
+  <div class="se-card">
+    <div class="se-charts">
+      <div>
+        <h3><span class="en">How much has reconnected</span><span class="zh">重联了多少</span></h3>
+        <canvas id="chart-flux" class="se-chart" role="img" aria-label="Reconnected flux over time / 重联磁通随时间的变化"></canvas>
+      </div>
+      <div>
+        <h3><span class="en">Where the released energy went</span><span class="zh">释放的能量去了哪里</span></h3>
+        <canvas id="chart-energy" class="se-chart" role="img" aria-label="Heat and motion over time / 热能和动能随时间的变化"></canvas>
+      </div>
+    </div>
+    <div class="se-try">
+      <strong><span class="en">Try this</span><span class="zh">试一试</span></strong>
+      <ul>
+        <li><span class="en">Keep this run, then switch to “Same everywhere”. The flux now reconnects several times more slowly, and the jets are weaker.</span><span class="zh">先保留这次结果，再切换到“处处相同”。重联慢了好几倍，喷流也更弱。</span></li>
+        <li><span class="en">Raise S with the extra patch switched on. Less resistance in the rest of the plasma does not slow the reconnection down. A small region of high resistance is enough to keep it fast [4].</span><span class="zh">保持中间加强，再提高 S。其他地方的电阻变小，重联并没有变慢。只要有一小块高电阻区域，重联就能保持很快 [4]。</span></li>
+        <li><span class="en">Compare the heat in both cases. A resistive sheet also spreads and heats up slowly everywhere, even where nothing reconnects.</span><span class="zh">比较两种情况下的热能。有电阻的电流片本身也会慢慢变厚、发热，没有重联的地方也一样。</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="se-card">
+    <h2><span class="en">The equations it solves</span><span class="zh">求解的方程</span></h2>
+    <div class="se-eq">
+      <p>∂ψ/∂t + <b>v</b> · ∇ψ = η ∇²ψ</p>
+      <p>∂ω/∂t + <b>v</b> · ∇ω = <b>B</b> · ∇J + ν ∇²ω</p>
+    </div>
+    <p><span class="en">This is magnetohydrodynamics in two dimensions for a plasma of constant density. Lines of constant ψ are the field lines, ω is the rotation of the flow, J the electric current, η the resistivity and ν the viscosity. Without η the field lines would move with the plasma and could never reconnect. The Lundquist number is S = L v<sub>A</sub> / η, and here ν = η outside the patch.</span><span class="zh">这是密度不变的二维磁流体力学。ψ 的等值线就是磁力线，ω 是流动的旋转，J 是电流，η 是电阻率，ν 是粘性。如果没有 η，磁力线会一直跟着等离子体走，永远不会重联。Lundquist 数是 S = L v<sub>A</sub> / η，在加强区以外取 ν = η。</span></p>
+    <p><span class="en">Time is counted in L / v<sub>A</sub>, the time an Alfvén wave needs to go from the sheet to the wall. With L = 50,000 km and v<sub>A</sub> = 1,000 km/s, one unit would be 50 seconds.</span><span class="zh">时间以 L / v<sub>A</sub> 为单位，也就是 Alfvén 波从电流片走到边界的时间。如果 L = 5 万 km、v<sub>A</sub> = 1000 km/s，一个单位就是 50 秒。</span></p>
+  </div>
+</section>
+
+<section class="se-panel" id="panel-limits" role="tabpanel" aria-labelledby="tab-limits" hidden>
+  <div class="se-card">
+    <h2><span class="en">What this guide leaves out</span><span class="zh">这份指南省略了什么</span></h2>
+    <div class="se-limits">
+      <div class="se-box"><h3><span class="en">The scene is a drawing</span><span class="zh">场景是画出来的</span></h3><p><span class="en">The peak temperatures of the channels are published values [1]. The width of each curve, the shapes and the temperatures of the parts are typical or chosen values. Real channels also respond weakly to other temperatures.</span><span class="zh">各通道的峰值温度是已发表的数值 [1]。曲线的宽度、形状和各部分的温度是典型值或设定值。真实的通道对其他温度也有微弱的响应。</span></p></div>
+      <div class="se-box"><h3><span class="en">The sunspots are invented</span><span class="zh">黑子是虚构的</span></h3><p><span class="en">They are smooth round spots, not an observed region. The map repeats at its edges, and the same α holds everywhere, while in a real active region it varies [3].</span><span class="zh">它们是平滑的圆斑，不是观测到的活动区。图的边缘是周期重复的，α 处处相同，而真实活动区里 α 会变化 [3]。</span></p></div>
+      <div class="se-box"><h3><span class="en">Steps 2 and 3 are separate</span><span class="zh">第 2 步和第 3 步是分开的</span></h3><p><span class="en">The twisted field does not erupt by itself here. How a slowly stressed field suddenly becomes unstable is a research question of its own.</span><span class="zh">这里扭转的磁场不会自己爆发。缓慢积累能量的磁场怎样突然失稳，本身就是一个研究课题。</span></p></div>
+      <div class="se-box"><h3><span class="en">The corona conducts far better</span><span class="zh">日冕的导电能力强得多</span></h3><p><span class="en">Its S is around 10¹³, and here it is at most 2,000. Above about 10⁴ long sheets break up into chains of magnetic islands [5], which this page cannot show.</span><span class="zh">日冕的 S 约为 10¹³，这里最多 2000。S 超过约 10⁴ 时，长电流片会碎成一串磁岛 [5]，这一页无法显示。</span></p></div>
+      <div class="se-box"><h3><span class="en">The extra resistance is put in by hand</span><span class="zh">额外的电阻是人为加上的</span></h3><p><span class="en">In the Sun it has to come from small-scale physics that these equations do not contain.</span><span class="zh">在太阳上，它必须来自这些方程没有包含的小尺度物理过程。</span></p></div>
+      <div class="se-box"><h3><span class="en">A flat, closed box</span><span class="zh">平面的封闭盒子</span></h3><p><span class="en">There is no gravity, no change of density, no cooling and no solar surface. The two jets meet at the sides because the box repeats there, and reconnection stops when little field is left to reconnect.</span><span class="zh">没有重力，密度不变，没有冷却，也没有太阳表面。盒子左右周期重复，所以两股喷流会在两侧相遇；剩下的磁场不多时，重联就会停下来。</span></p></div>
+    </div>
+  </div>
+  <div class="se-card">
+    <h2><span class="en">Where it comes from</span><span class="zh">来源</span></h2>
+    <p><span class="en">The three topics are those of my solar physics internship at the Chinese Academy of Sciences in July 2025: observations in many wavelengths, models of the coronal magnetic field, and simulations of reconnection. I wrote the calculations on this page separately for the browser. No code, data or results from the internship are used.</span><span class="zh">这三个主题来自我 2025 年 7 月在中国科学院的太阳物理实习：多波段观测、日冕磁场模型和磁重联模拟。这一页的计算是另外为浏览器写的，没有使用实习中的代码、数据或结果。</span></p>
+    <ol class="se-refs">
+      <li>Lemen, J. R., et al. (2012). <a href="https://doi.org/10.1007/s11207-011-9776-8" target="_blank" rel="noopener noreferrer">The Atmospheric Imaging Assembly (AIA) on the Solar Dynamics Observatory (SDO)</a>. <i>Solar Physics</i> 275, 17.</li>
+      <li>Alissandrakis, C. E. (1981). On the computation of constant α force-free magnetic field. <i>A&amp;A</i> 100, 197.</li>
+      <li>Wiegelmann, T., &amp; Sakurai, T. (2012). <a href="https://arxiv.org/abs/1208.4693" target="_blank" rel="noopener noreferrer">Solar force-free magnetic fields</a>. <i>Living Reviews in Solar Physics</i> 9, 5.</li>
+      <li>Biskamp, D., &amp; Schwarz, E. (2001). <a href="https://doi.org/10.1063/1.1412600" target="_blank" rel="noopener noreferrer">Localization, the clue to fast magnetic reconnection</a>. <i>Physics of Plasmas</i> 8, 4729.</li>
+      <li>Ji, H., &amp; Daughton, W. (2011). <a href="https://arxiv.org/abs/1109.0756" target="_blank" rel="noopener noreferrer">Phase diagram for magnetic reconnection in heliophysical, astrophysical, and laboratory plasmas</a>. <i>Physics of Plasmas</i> 18, 111207.</li>
+    </ol>
+  </div>
+</section>
