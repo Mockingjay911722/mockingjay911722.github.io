@@ -23,7 +23,7 @@ POINTS += [tuple(p) for p in rng.uniform((60, 0.2, 0.6), (80, 0.4, 1.0), size=(3
 
 
 def reference(h0, om0, sigma8):
-    """dN/dz on a fine grid, as in src/cluster_number_counts.py but with D and c/H both in Mpc/h."""
+    """dN/dz on a fine grid, the calculation of src/cluster_number_counts.py."""
     cosmo = cosmology.setCosmology("check", {
         "flat": True, "H0": h0, "Om0": om0, "Ob0": 0.05, "sigma8": sigma8, "ns": 0.96, "persistence": ""})
     redshifts = np.linspace(0, 2, BINS * 16 + 1)

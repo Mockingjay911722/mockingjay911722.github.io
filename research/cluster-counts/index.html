@@ -302,15 +302,14 @@
       </div>
     </div>
     <div class="box">
-      <h3><span class="en">Why the numbers differ from the code repository</span><span class="zh">为什么和代码仓库里的数不同</span></h3>
+      <h3><span class="en">How this page differs from the code repository</span><span class="zh">和代码仓库有什么不同</span></h3>
       <p class="small">
-        <span class="en">The model comes from my <a href="https://github.com/Mockingjay911722/Cluster-Number-Counts">Cluster-Number-Counts</a> project. Its README gives about 1,050 clusters for the reference universe. This page gives about 733.</span>
-        <span class="zh">模型来自我的 <a href="https://github.com/Mockingjay911722/Cluster-Number-Counts">Cluster-Number-Counts</a> 项目。仓库 README 给出参考宇宙约有 1,050 个星系团，本页约为 733 个。</span>
+        <span class="en">The model comes from my <a href="https://github.com/Mockingjay911722/Cluster-Number-Counts">Cluster-Number-Counts</a> project. Integrated over redshift, both give about 735 clusters for the reference universe. Two things are done differently here.</span>
+        <span class="zh">模型来自我的 <a href="https://github.com/Mockingjay911722/Cluster-Number-Counts">Cluster-Number-Counts</a> 项目。对红移积分后，两边的参考宇宙都约有 735 个星系团。有两处做法不同。</span>
       </p>
       <ul class="small">
-        <li><span class="en"><b>Units.</b> The script combines distances in Mpc/h with H<sub>0</sub> per Mpc. That makes the count 1/h = 1.43 times too high and exaggerates the effect of H<sub>0</sub>. Here both use Mpc/h.</span><span class="zh"><b>单位。</b>原脚本把以 Mpc/h 为单位的距离和以 Mpc 为单位的 H<sub>0</sub> 混在一起用，个数因此偏高 1/h = 1.43 倍，H<sub>0</sub> 的影响也被放大。本页统一用 Mpc/h。</span></li>
-        <li><span class="en"><b>Counts.</b> The figures there add up dN/dz at the sampled redshifts, which gives a shape but not a number of clusters. Here dN/dz is integrated over each bin.</span><span class="zh"><b>个数。</b>仓库里的图把各采样红移处的 dN/dz 直接相加，只能看形状，不是星系团个数。本页对每个区间积分。</span></li>
-        <li><span class="en"><b>Likelihood.</b> The fit there halves the Poisson log-likelihood and allows narrower ranges. Here it is the standard Poisson likelihood.</span><span class="zh"><b>似然。</b>仓库里的拟合把泊松对数似然乘了 0.5，参数范围也更窄。本页用标准的泊松似然。</span></li>
+        <li><span class="en"><b>Bar chart.</b> The chart there adds up dN/dz at the sampled redshifts, which shows a shape but not a number of clusters. Here dN/dz is integrated over each bin.</span><span class="zh"><b>柱状图。</b>仓库里的计数图把各采样红移处的 dN/dz 直接相加，只能看形状，不是星系团个数。本页对每个区间积分。</span></li>
+        <li><span class="en"><b>Fit.</b> Both use the Poisson likelihood of the integrated counts. The fit there has 15 redshift bins and allows narrower parameter ranges. Here there are 20 bins, and the ranges are those of the sliders.</span><span class="zh"><b>拟合。</b>两边都用积分后的个数和泊松似然。仓库用 15 个红移区间，参数范围更窄；本页用 20 个区间，参数范围和滑块相同。</span></li>
       </ul>
     </div>
   </section>
